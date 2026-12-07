@@ -187,10 +187,10 @@ Make sure GitHub notifications for this repository reach your email (Settings �
 
 ## The companions
 
-A companion lives behind the content on every page. Visitors choose one from the 🐉/🐺/🌸
-button in the top bar (Dragon, Lone wolf, Wishes, or Off); the choice is remembered.
-Peacock, Kung fu panda, Minion mayhem and Journey are no longer in the menu, but their files are
-kept (`peacock.js`, `panda.js`, `field.js`, `journey.js`); to bring one back, copy its button back
+A companion lives behind the content on every page. Visitors choose one from the 🐉/🐺
+button in the top bar (Dragon, Lone wolf, or Off); the choice is remembered.
+Wishes, Peacock, Kung fu panda, Minion mayhem and Journey are no longer in the menu, but their files are
+kept (`garden.js`, `peacock.js`, `panda.js`, `field.js`, `journey.js`); to bring one back, copy its button back
 into `templates/partials/nav.html`. A visitor whose saved choice is one of them gets the Dragon.
 The 👁️ button after the language switch hides the whole page so only the companion behind it
 is left; the "Show the page" button in the corner, or Esc, brings the page back.
