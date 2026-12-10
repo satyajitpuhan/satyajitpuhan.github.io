@@ -1,7 +1,19 @@
 {
-  "total": 63,
+  "total": 64,
   "updated": "2026-12-10",
   "papers": [
+    {
+      "inspire": "3240234",
+      "title": "Leading-twist transverse distribution amplitudes of vector ρ, K* and ϕ mesons within QCD sum rules",
+      "authors": "W. Luo et al.",
+      "date": "2026-12-09",
+      "reference": "arXiv:2612.14503",
+      "arxiv": "2612.14503",
+      "doi": "",
+      "cites": [
+        "3108526"
+      ]
+    },
     {
       "inspire": "3230094",
       "title": "Generalized transverse-momentum-dependent parton distributions of a photon and orbital angular momentum",
@@ -140,18 +152,6 @@
       "doi": "10.1103/hq19-dn7s",
       "cites": [
         "2706491"
-      ]
-    },
-    {
-      "inspire": "3190873",
-      "title": "In-medium properties of D and D* mesons in magnetized isospin asymmetric nuclear matter",
-      "authors": "S. Sharma et al.",
-      "date": "2026-08-13",
-      "reference": "arXiv:2608.12834",
-      "arxiv": "2608.12834",
-      "doi": "",
-      "cites": [
-        "2916907"
       ]
     }
   ]

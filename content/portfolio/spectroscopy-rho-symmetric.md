@@ -14,7 +14,7 @@ categories = ["Journal Article"]
 arxiv = "2601.11082"
 doi = "10.1103/mhyf-cqzx"
 inspire = "3108526"
-citations = 3
+citations = 4
 +++
 
 **Authors:** Anshu Gautam, Tanisha, S. Puhan, A. Kumar, and H. Dahiya  
