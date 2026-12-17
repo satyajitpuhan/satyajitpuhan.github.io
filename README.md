@@ -188,7 +188,7 @@ Make sure GitHub notifications for this repository reach your email (Settings ‚Ü
 ## The companions
 
 A companion lives behind the content on every page. The top-bar companion menu offers
-Dragon, Lone wolf, and Off. The choice is remembered.
+Dragon, Lone wolf, Odisha at sunset, and Off. The choice is remembered.
 Wishes (both its Claude and its Codex version), Sunrise, Peacock, Kung fu panda, Minion mayhem and
 Journey are no longer in the menu, but their files are kept (`garden.js`, `wishes-canyon.js`,
 `sunrise.js`, `peacock.js`, `panda.js`, `field.js`, `journey.js`); to bring one back, copy its button
@@ -208,6 +208,8 @@ is left; the "Show the page" button in the corner, or Esc, brings the page back.
   In the dark theme snow drifts down through the moonlight and its breath smokes in the cold.
   The wolf is one furred mesh sculpted in code and skinned to a skeleton; its paws are placed by
   inverse kinematics, so they stay planted on the ground in the walk, the trot and the gallop.
+* **Odisha at sunset** (`static/js/odisha-evening.js`) shows a coastal hilltop home, a sleeping dog,
+  and a second dog walking the terrace as light moves across the water. It runs on a 2D canvas.
 * **Wishes (Claude)** is the animated canyon garden and caf√© from `static/js/garden.js`.
 * **Wishes (Codex)** shows the canyon terrace as a photorealistic scene with a slowly moving
   camera and drifting rose petals. It uses a compressed image and a 2D canvas, can run without
