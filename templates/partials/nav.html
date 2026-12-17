@@ -49,8 +49,15 @@
                   data-src="{{ get_url(path='js/wolf.js', cachebust=true) }}">
             <span aria-hidden="true">🐺</span>{% if lang == 'or' %}ଏକାକୀ ଗଧିଆ{% else %}Lone wolf{% endif %}
           </button>
-          {#- Wishes, Sunrise, Peacock, Kung fu panda, Minion mayhem and Journey (js/garden.js, sunrise.js,
-              peacock.js, panda.js, field.js, journey.js) are kept but hidden from the menu -#}
+          <button role="menuitemradio" aria-checked="false" data-companion-pick="garden" data-icon="🌸"
+                  data-src="{{ get_url(path='js/garden.js', cachebust=true) }}">
+            <span aria-hidden="true">🌸</span>{% if lang == 'or' %}ୱିଶେସ୍ (Claude){% else %}Wishes (Claude){% endif %}
+          </button>
+          <button role="menuitemradio" aria-checked="false" data-companion-pick="wishes-canyon" data-icon="🌄"
+                  data-src="{{ get_url(path='js/wishes-canyon.js', cachebust=true) }}"
+                  data-companion-photo="{{ get_url(path='images/companions/wishes-canyon.webp', cachebust=true) }}">
+            <span aria-hidden="true">🌄</span>{% if lang == 'or' %}ୱିଶେସ୍ (Codex){% else %}Wishes (Codex){% endif %}
+          </button>
           <button role="menuitemradio" aria-checked="false" data-companion-pick="off">
             <span aria-hidden="true">✕</span>{% if lang == 'or' %}ବନ୍ଦ{% else %}Off{% endif %}
           </button>
