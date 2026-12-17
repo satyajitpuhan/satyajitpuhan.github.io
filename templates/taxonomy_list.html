@@ -3,6 +3,7 @@
 {% block content %}
 <header class="page-head">
   <div class="page-head__glow" aria-hidden="true"></div>
+  {% include "partials/feynman.html" %}
   <div class="wrap">
     <nav class="crumbs"><a href="{{ get_url(path='/', lang=lang) }}">{{ trans(key='home', lang=lang) }}</a> › <span>{{ taxonomy.name }}</span></nav>
     <h1 class="h-1">{{ taxonomy.name | capitalize }}</h1>

@@ -7,6 +7,7 @@
 
 <header class="page-head">
   <div class="page-head__glow" aria-hidden="true"></div>
+  {% include "partials/feynman.html" %}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ get_url(path='/', lang=lang) }}">{{ trans(key='home', lang=lang) }}</a> › <span>{{ trans(key='visualizations', lang=lang) }}</span></nav>
     <p class="eyebrow eyebrow--plain">{% if lang == 'or' %}ଇଣ୍ଟରାକ୍ଟିଭ୍ ପଦାର୍ଥ ବିଜ୍ଞାନ ଲ୍ୟାବ୍{% else %}Interactive physics lab{% endif %}</p>
