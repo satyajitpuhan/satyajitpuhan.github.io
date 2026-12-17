@@ -1,6 +1,7 @@
 {# Shared page header for the standalone overview pages. #}
 <header class="page-head">
   <div class="page-head__glow" aria-hidden="true"></div>
+  {% include "partials/feynman.html" %}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="{{ get_url(path='/', lang=lang) }}">{{ trans(key='home', lang=lang) }}</a> › <span>{{ section.title }}</span>

@@ -9,6 +9,10 @@ button_url  = "contact"
 image       = "images/hero/portrait.webp"
 
 [[gallery]]
+image = "images/gallery/at-my-desk.webp"
+caption = "At my desk"
+
+[[gallery]]
 image = "images/gallery/defense-presenting-qcd.webp"
 caption = "PhD Final Defense — Perturbative & Non-perturbative QCD, NIT Jalandhar (2nd April, 2026)"
 
