@@ -49,6 +49,12 @@
                   data-src="{{ get_url(path='js/wolf.js', cachebust=true) }}">
             <span aria-hidden="true">🐺</span>{% if lang == 'or' %}ଏକାକୀ ଗଧିଆ{% else %}Lone wolf{% endif %}
           </button>
+          <button role="menuitemradio" aria-checked="false" data-companion-pick="odisha-evening" data-icon="🌅"
+                  data-src="{{ get_url(path='js/odisha-evening.js', cachebust=true) }}"
+                  data-companion-photo="{{ get_url(path='images/companions/odisha-evening.webp', cachebust=true) }}"
+                  data-companion-sprite="{{ get_url(path='images/companions/odisha-evening-dog.webp', cachebust=true) }}">
+            <span aria-hidden="true">🌅</span>{% if lang == 'or' %}ଓଡ଼ିଶାର ସନ୍ଧ୍ୟା{% else %}Odisha at sunset{% endif %}
+          </button>
           {#- Wishes in both versions (js/garden.js by Claude; js/wishes-canyon.js by Codex, whose button also
               needs data-companion-photo set to images/companions/wishes-canyon.webp), Sunrise, Peacock,
               Kung fu panda, Minion mayhem and Journey (sunrise.js, peacock.js, panda.js, field.js, journey.js)

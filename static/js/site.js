@@ -636,12 +636,13 @@
       var name = want, mine = ++token, cv = document.createElement('canvas');
       current = name; canvas = cv;
       var choice = pick(name), photo = choice.getAttribute('data-companion-photo');
+      var sprite = choice.getAttribute('data-companion-sprite');
       cv.className = photo ? 'companion-canvas companion-canvas--photo' : 'companion-canvas';
       cv.setAttribute('aria-hidden', 'true');
       document.body.insertBefore(cv, document.body.firstChild);
       load(choice.getAttribute('data-src')).then(function (m) {
         if (mine !== token) { cv.remove(); return; }       // switched again while it was loading
-        inst = m.start(cv, { theme: theme(), photo: photo,
+        inst = m.start(cv, { theme: theme(), photo: photo, sprite: sprite,
           onReady: function () { if (mine === token) cv.classList.add('is-on'); },
           onSlow: function () { if (mine === token) { halt(); want = 'off'; show(); } } });   // not saved: a faster moment may cope
       }).catch(function () {
