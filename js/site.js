@@ -539,6 +539,24 @@
     start();
   })();
 
+  /* ---- 13b. a soft light follows the pointer across cards (CSS reads --mx/--my) */
+  (function spotlight() {
+    if (reduced || !(window.matchMedia && window.matchMedia('(hover: hover)').matches)) return;
+    var sel = '.card, .news-item, .person, .plan', cur = null, x = 0, y = 0, raf = 0;
+    function paint() {
+      raf = 0;
+      if (!cur) return;
+      var r = cur.getBoundingClientRect();
+      cur.style.setProperty('--mx', (x - r.left) + 'px');
+      cur.style.setProperty('--my', (y - r.top) + 'px');
+    }
+    on(document, 'pointermove', function (e) {
+      cur = e.target && e.target.closest ? e.target.closest(sel) : null;
+      x = e.clientX; y = e.clientY;
+      if (cur && !raf) raf = requestAnimationFrame(paint);
+    }, { passive: true });
+  })();
+
   /* ---- 14. CV download: the resume page has a print stylesheet --------- */
   $$('[data-print]').forEach(function (b) {
     on(b, 'click', function () {
