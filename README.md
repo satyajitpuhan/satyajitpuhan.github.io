@@ -188,7 +188,7 @@ Make sure GitHub notifications for this repository reach your email (Settings â†
 ## The companions
 
 A companion lives behind the content on every page. The top-bar companion menu offers
-Dragon, Lone wolf, Odisha at sunset, and Off. The choice is remembered.
+Dragon, Jade dragon (Codex), Lone wolf, Odisha at sunset, and Off. The choice is remembered.
 Wishes (both its Claude and its Codex version), Sunrise, Peacock, Kung fu panda, Minion mayhem and
 Journey are no longer in the menu, but their files are kept (`garden.js`, `wishes-canyon.js`,
 `sunrise.js`, `peacock.js`, `panda.js`, `field.js`, `journey.js`); to bring one back, copy its button
@@ -198,6 +198,9 @@ is left; the "Show the page" button in the corner, or Esc, brings the page back.
 
 * **Dragon** (`static/js/dragon.js`): an Eastern dragon that swims across the page, sometimes
   circles the mouse, and now and then opens its jaws.
+* **Jade dragon (Codex)** swims across the viewport using animated jade-scale artwork.
+  It follows gentle pointer movements, works without WebGL, and stays still in reduced motion.
+  The full-screen comparison control switches directly between the two dragons.
 * **Lone wolf** (`static/js/wolf.js`): a big black wolf with glowing amber eyes, an old scar
   across one eye and a torn ear, lit by a cold moon so its outline shows on the dark page. It
   prowls with its head low, stops to sniff the ground or stare out at you, and now and then sits

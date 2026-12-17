@@ -596,7 +596,7 @@
   })();
 
   /* ---- 16. Companion scenes are loaded on demand and run behind the page.
-         The photo scene works in 2D when WebGL is unavailable. ---- */
+         The photo and image-based scenes also work without WebGL. ---- */
   (function companion() {
     var box = $('[data-companion]');
     if (!box || !window.Promise) return;
@@ -604,7 +604,8 @@
     var gl = null, soft = false;
     try { var c = document.createElement('canvas'); gl = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) {}
     if (!gl) picks.forEach(function (b) {
-      if (b.hasAttribute('data-src') && !b.hasAttribute('data-companion-photo')) b.hidden = true;
+      if (b.hasAttribute('data-src') && !b.hasAttribute('data-companion-photo')
+          && !b.hasAttribute('data-companion-art')) b.hidden = true;
     });
     if (gl) try {                                          // software rendering (no GPU): don't start one uninvited
       var dbg = gl.getExtension('WEBGL_debug_renderer_info');
@@ -636,13 +637,16 @@
       var name = want, mine = ++token, cv = document.createElement('canvas');
       current = name; canvas = cv;
       var choice = pick(name), photo = choice.getAttribute('data-companion-photo');
+      var art = choice.getAttribute('data-companion-art');
       var sprite = choice.getAttribute('data-companion-sprite');
-      cv.className = photo ? 'companion-canvas companion-canvas--photo' : 'companion-canvas';
+      cv.className = 'companion-canvas';
+      if (photo) cv.classList.add('companion-canvas--photo');
+      if (art) cv.classList.add('companion-canvas--art');
       cv.setAttribute('aria-hidden', 'true');
       document.body.insertBefore(cv, document.body.firstChild);
       load(choice.getAttribute('data-src')).then(function (m) {
         if (mine !== token) { cv.remove(); return; }       // switched again while it was loading
-        inst = m.start(cv, { theme: theme(), photo: photo, sprite: sprite,
+        inst = m.start(cv, { theme: theme(), photo: photo, art: art, sprite: sprite,
           onReady: function () { if (mine === token) cv.classList.add('is-on'); },
           onSlow: function () { if (mine === token) { halt(); want = 'off'; show(); } } });   // not saved: a faster moment may cope
       }).catch(function () {
@@ -698,14 +702,14 @@
     var compare = document.createElement('button');
     compare.type = 'button'; compare.className = 'bg-only-exit bg-only-compare'; compare.hidden = true;
     document.body.appendChild(compare);
-    var original = $('[data-companion-pick="garden"]', box);
-    var canyon = $('[data-companion-pick="wishes-canyon"]', box);
     var comparisonTarget;
     function syncComparison() {
       comparisonTarget = null;
-      if (root.classList.contains('bg-only') && original && canyon && !original.hidden && !canyon.hidden) {
-        if (original.getAttribute('aria-checked') === 'true') comparisonTarget = canyon;
-        if (canyon.getAttribute('aria-checked') === 'true') comparisonTarget = original;
+      if (root.classList.contains('bg-only')) {
+        var selected = $('[data-companion-pick][aria-checked="true"]', box);
+        var pair = selected && selected.getAttribute('data-companion-compare');
+        var other = pair && $('[data-companion-pick="' + pair + '"]', box);
+        if (other && !other.hidden) comparisonTarget = other;
       }
       compare.hidden = !comparisonTarget;
       if (comparisonTarget) {
