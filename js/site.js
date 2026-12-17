@@ -595,18 +595,18 @@
     on(document, 'keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-open')) close(); });
   })();
 
-  /* ---- 16. companions: a 3D dragon (dragon.js) or a kung fu panda (panda.js) living
-         behind the content. Fetched only once the page has loaded and gone idle. Off by
-         default for reduced motion, Save-Data and software-only WebGL; the visitor picks
-         one from the nav menu and the choice is remembered. */
+  /* ---- 16. Companion scenes are loaded on demand and run behind the page.
+         The photo scene works in 2D when WebGL is unavailable. ---- */
   (function companion() {
     var box = $('[data-companion]');
     if (!box || !window.Promise) return;
     var btn = $('[data-companion-toggle]', box), menu = $('.companion__menu', box), picks = $$('[data-companion-pick]', box);
     var gl = null, soft = false;
     try { var c = document.createElement('canvas'); gl = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) {}
-    if (!gl) return;                                       // menu stays hidden
-    try {                                                  // software rendering (no GPU): don't start one uninvited
+    if (!gl) picks.forEach(function (b) {
+      if (b.hasAttribute('data-src') && !b.hasAttribute('data-companion-photo')) b.hidden = true;
+    });
+    if (gl) try {                                          // software rendering (no GPU): don't start one uninvited
       var dbg = gl.getExtension('WEBGL_debug_renderer_info');
       soft = /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
       var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
@@ -620,7 +620,8 @@
       if (!saved && localStorage.getItem('sp-dragon')) saved = localStorage.getItem('sp-dragon') === 'on' ? 'dragon' : 'off';   // older setting
     } catch (e) {}
     var saveData = navigator.connection && navigator.connection.saveData;
-    var want = saved && pick(saved) ? saved : (reduced || saveData || soft ? 'off' : 'dragon');
+    var savedPick = saved && pick(saved);
+    var want = savedPick && !savedPick.hidden ? saved : (reduced || saveData || !gl || soft ? 'off' : 'dragon');
     var inst = null, canvas = null, current = null, token = 0, root = document.documentElement;
     function theme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
     function show() {
@@ -634,11 +635,14 @@
       halt();
       var name = want, mine = ++token, cv = document.createElement('canvas');
       current = name; canvas = cv;
-      cv.className = 'companion-canvas'; cv.setAttribute('aria-hidden', 'true');
+      var choice = pick(name), photo = choice.getAttribute('data-companion-photo');
+      cv.className = photo ? 'companion-canvas companion-canvas--photo' : 'companion-canvas';
+      cv.setAttribute('aria-hidden', 'true');
       document.body.insertBefore(cv, document.body.firstChild);
-      load(pick(name).getAttribute('data-src')).then(function (m) {
+      load(choice.getAttribute('data-src')).then(function (m) {
         if (mine !== token) { cv.remove(); return; }       // switched again while it was loading
-        inst = m.start(cv, { theme: theme(), onReady: function () { cv.classList.add('is-on'); },
+        inst = m.start(cv, { theme: theme(), photo: photo,
+          onReady: function () { if (mine === token) cv.classList.add('is-on'); },
           onSlow: function () { if (mine === token) { halt(); want = 'off'; show(); } } });   // not saved: a faster moment may cope
       }).catch(function () {
         if (mine !== token) return;
@@ -690,10 +694,39 @@
     var exit = document.createElement('button');
     exit.type = 'button'; exit.className = 'bg-only-exit'; exit.hidden = true;
     document.body.appendChild(exit);
+    var compare = document.createElement('button');
+    compare.type = 'button'; compare.className = 'bg-only-exit bg-only-compare'; compare.hidden = true;
+    document.body.appendChild(compare);
+    var original = $('[data-companion-pick="garden"]', box);
+    var canyon = $('[data-companion-pick="wishes-canyon"]', box);
+    var comparisonTarget;
+    function syncComparison() {
+      comparisonTarget = null;
+      if (root.classList.contains('bg-only') && original && canyon && !original.hidden && !canyon.hidden) {
+        if (original.getAttribute('aria-checked') === 'true') comparisonTarget = canyon;
+        if (canyon.getAttribute('aria-checked') === 'true') comparisonTarget = original;
+      }
+      compare.hidden = !comparisonTarget;
+      if (comparisonTarget) {
+        compare.textContent = (or ? 'ଦେଖନ୍ତୁ ' : 'Show ') + comparisonTarget.lastChild.textContent.trim();
+      } else if (document.activeElement === compare) {
+        exit.focus();
+      }
+    }
+    on(compare, 'click', function () {
+      if (!comparisonTarget) return;
+      comparisonTarget.click();
+      syncComparison();
+      if (!compare.hidden) compare.focus();
+    });
+    new MutationObserver(syncComparison).observe(box, {
+      subtree: true, attributes: true, attributeFilter: ['aria-checked', 'hidden'],
+    });
     function set(onOff) {
       root.classList.toggle('bg-only', onOff);
       btn.setAttribute('aria-pressed', onOff ? 'true' : 'false');
       exit.hidden = !onOff;
+      syncComparison();
       if (onOff) {
         var none = !$('.companion-canvas');            // nothing running: say how to get one
         exit.textContent = (none ? (or ? 'କୌଣସି ପୃଷ୍ଠଭୂମି ଚାଲୁ ନାହିଁ · ' : 'No background is on · ') : '')
