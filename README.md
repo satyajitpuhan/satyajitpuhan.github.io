@@ -187,11 +187,9 @@ Make sure GitHub notifications for this repository reach your email (Settings �
 
 ## The companions
 
-A companion lives behind the content on every page. Visitors choose one from the 🐉/🐺
-button in the top bar (Dragon, Lone wolf, or Off); the choice is remembered.
-Wishes, Peacock, Kung fu panda, Minion mayhem and Journey are no longer in the menu, but their files are
-kept (`garden.js`, `peacock.js`, `panda.js`, `field.js`, `journey.js`); to bring one back, copy its button back
-into `templates/partials/nav.html`. A visitor whose saved choice is one of them gets the Dragon.
+A companion lives behind the content on every page. The top-bar companion menu offers
+Dragon, Lone wolf, Wishes (Claude), Wishes (Codex), and Off. The choice is remembered.
+Sunrise, Peacock, Kung fu panda, Minion mayhem and Journey remain available in the source.
 The 👁️ button after the language switch hides the whole page so only the companion behind it
 is left; the "Show the page" button in the corner, or Esc, brings the page back.
 
@@ -207,6 +205,10 @@ is left; the "Show the page" button in the corner, or Esc, brings the page back.
   In the dark theme snow drifts down through the moonlight and its breath smokes in the cold.
   The wolf is one furred mesh sculpted in code and skinned to a skeleton; its paws are placed by
   inverse kinematics, so they stay planted on the ground in the walk, the trot and the gallop.
+* **Wishes (Claude)** is the animated canyon garden and café from `static/js/garden.js`.
+* **Wishes (Codex)** shows the canyon terrace as a photorealistic scene with a slowly moving
+  camera and drifting rose petals. It uses a compressed image and a 2D canvas, can run without
+  WebGL, and shows a still image when reduced motion is enabled.
 * **Peacock** (`static/js/peacock.js`): an Indian peacock that keeps its train up the whole time:
   about 150 feathers in staggered rows, each with its eyespot (navy heart, royal blue, turquoise,
   bronze and a green-gold ring in loose golden barbs), whose colours shift with the angle you see
