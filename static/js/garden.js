@@ -1,20 +1,27 @@
 /* =============================================================================
-   garden.js — "Wishes": a morning on the rim of a great red-rock canyon that opens out to
-   the sea, with a flower garden and a little café called Wishes.
+   garden.js — "Wishes": golden hour on the rim of a great red-rock canyon that opens out
+   to the sea, with a flower garden and a little café called Wishes.
 
-   Loaded on demand by site.js (section 16) when the visitor picks it. Everything is
-   built in code (no model or image files), on three.js and the shared kit.js.
+   Loaded on demand by site.js (section 16) when the visitor picks it. The world is
+   built in code on three.js and the shared kit.js; the only files it loads are
+   photo-scanned material textures for rock, ground, stone, plaster, tiles, wood and
+   bark (static/images/garden/, from Poly Haven, CC0).
 
-   The world is drawn "real": layered canyon walls and buttes from a terraced height
-   field, a river running down to the sea, waves that catch the low sun, flower beds
-   with real petals, grass, trees and a rose arch made of painted leaf and blossom
-   sprays, a stone wall, rabbits with fur, and the café with its awning, sign, warm
-   windows and tables outside. She is drawn as a cartoon princess: toon shading, ink
-   outlines, big eyes, a yellow rose by her ear, long hair that sways and a
-   gown that flows. Her story: she picks a rose and smells it, a butterfly lands on her
-   face, and she takes the rose to the bench and sits looking out over the canyon. She
-   also has coffee at the café, twirls, and gazes at the view. Hearts float up when she
-   is happy.
+   The light is physical. One low sun behind the viewer lights everything, and the sky
+   is the Preetham daylight model (after three.js's Sky, MIT) with drifting clouds; the
+   same sky lights the scene through an environment map. Distance adds haze, thicker
+   low in the canyon. The canyon is a terraced height field whose hard beds stand as
+   cliffs and soft beds weather into slopes. Its sunlight and sky occlusion are baked per
+   vertex, so cliffs shade the slopes below them. A waterfall drops off a spur of the
+   left mesa into a plunge pool, and the rainbow in its spray is where physics puts it.
+   The river and the sea are coloured by their depth, with surf on the shore. The
+   picture is rendered in high dynamic range, with bloom, a filmic tone curve, vignette
+   and grain. The dark theme is the blue hour after sunset: twilight sky, first stars,
+   the moon over the far rim, the café and the lights along the wall lit.
+
+   In the garden she picks a rose and smells it, a butterfly lands on her face, and she
+   takes the rose to the bench and sits looking out over the canyon. She also has
+   coffee at the café, twirls, and gazes at the view.
 
    export start(canvas, { theme, onReady, onSlow }) → { stop(), setTheme(theme) }
    ========================================================================== */
@@ -26,6 +33,9 @@ import {
   blossomCard, roseCard, cardCloud, merge, GREENS, tiled, grassTex, stoneTex, woodTex, toonGrad, toon,
   inks, inkMat, inked,
 } from './kit.js';
+
+// photo-scanned material textures (Poly Haven, CC0), next to the site's other images
+const TEX = name => new URL(`../images/garden/${name}.webp`, import.meta.url).href;
 
 /* ---------------------------------------------------------------- the girl */
 
@@ -175,75 +185,79 @@ function buildGirl(small) {
   return R;
 }
 
-/* ---------------------------------------------------------------- scenery */
+/* ---------------------------------------------------------------- the land: noise and shape */
 
-const STRATA = [0xb4553a, 0xd2864c, 0xe7b57a, 0xa8604b, 0xc9784e, 0x8f5a52, 0xdca06a, 0xbf6a45, 0xe9c28f, 0x9c4c3a].map(C);
+// fast hashed value noise for the land (no trig, no closures)
+function hash2(i, j) { let h = (Math.imul(i, 374761393) + Math.imul(j, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; }
+function vn(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1);
+  return (a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v) * 2 - 1;
+}
+function fb(x, y, oct = 5) { let s = 0, a = 0.5; for (let i = 0; i < oct; i++) { s += a * vn(x, y); x = x * 2.03 + 17.1; y = y * 2.03 + 3.7; a *= 0.5; } return s; }
 
-// The canyon: terraced plateau, a meandering river gorge, buttes standing in it,
-// the whole thing sinking into the sea on the right, far away.
+// The canyon: a plateau cut by a meandering river gorge. Its walls are stepped by the strata:
+// hard beds stand as cliffs, soft ones weather back into slopes of scree. Buttes stand in the
+// gorge, side canyons notch the walls, and on the right the whole thing sinks into the sea.
 const riverX = z => 30 * Math.sin(z * 0.011 + 0.6) + 16 * Math.sin(z * 0.027 + 1.3) - 20;
 const riverY = z => lerp(-24.4, -40.6, sm(-280, -400, z));
-// The waterfall: it pours off the front of the big mesa on the left into a plunge pool carved
-// out of the rock (an amphitheatre with sheer walls), and a short channel takes it to the river.
-const POOL = V(-48, 0, -368), OUTLET = V(-24, 0, -354), POOL_Y = riverY(-360) + 0.4;
-function poolCut(x, z) {
+const riverW = z => 7 + 6 * clamp((-20 - z) / 440, 0, 1);                                     // half its width
+// The waterfall: a side stream runs out along a spur of the left mesa and drops off its end,
+// down a curved headwall, into a plunge pool on a bench above the river; a short cascade takes
+// the water on down to the river.
+const POOL = V(-55, 0, -365), POOL_Y = -31, LIP_Y = 9;
+const OUTLET = V(riverX(-352) - 0.6 * riverW(-352), 0, -352);
+const spurEdge = x => POOL.z - 9 + Math.min(0.035 * (x - POOL.x) ** 2, 9);                    // the headwall, curving round the pool
+function spur(x, z) {                                                                         // 1 on the spur, 0 off it
+  const rag = 2.2 * fb(x * 0.09 + 2, z * 0.09, 3), flank = riverX(z) - riverW(z) - 5;
+  return sm(flank + 1.5, flank - 1.5, x + rag) * sm(spurEdge(x) + 1, spurEdge(x) - 1, z + rag * 0.7) * sm(-125, -100, x) * sm(-470, -450, z);
+}
+function poolBed(x, z) {                                                                      // [how far into rock, the bed's height]
   const ax = OUTLET.x - POOL.x, az = OUTLET.z - POOL.z, u = clamp(((x - POOL.x) * ax + (z - POOL.z) * az) / (ax * ax + az * az), 0, 1);
-  const d = Math.hypot(x - POOL.x - ax * u, z - POOL.z - az * u);
-  return sm(lerp(5, 2.5, u), lerp(13, 7, u), d);                                              // 0 in the pool and channel, 1 on the rock
+  const d = Math.hypot(x - POOL.x - ax * u, z - POOL.z - az * u), k = sm(0, 0.35, u);
+  return [sm(lerp(6.5, 2.2, k), lerp(8.5, 5, k), d), lerp(POOL_Y - 2.5, riverY(OUTLET.z) - 1.2, sm(0.1, 1, u))];
+}
+// the strata from far below the river up: [base, thickness, hard]
+const LAYERS = [];
+for (let b = -64, k = 0; b < 70; k++) { const hard = k % 3 !== 2, th = hard ? 3.0 + 3.6 * hash2(k, 7) : 2.0 + 2.4 * hash2(k, 9); LAYERS.push([b, th, hard]); b += th; }
+const layerAt = h => { let k = LAYERS.length - 1; while (k > 0 && LAYERS[k][0] > h) k--; return k; };
+const bedWarp = (x, z) => 1.1 * fb(x * 0.019 + 3, z * 0.019, 3);                             // the beds undulate a little
+function terrace(h, x, z) {
+  const w = bedWarp(x, z), hh = h + w, k = layerAt(hh), [b, th, hard] = LAYERS[k], f = clamp((hh - b) / th, 0, 1);
+  const g = hard ? 0.1 * sm(0, 0.42, f) + 0.84 * sm(0.42, 0.6, f) + 0.06 * sm(0.6, 1, f)       // a cliff with a little scree below it
+                 : sm(0.02, 0.98, f);                                                         // a slope
+  return b + g * th - w;
 }
 function canyonH(x, z) {
-  const d = Math.abs(x - riverX(z));
-  const n = fbm(x * 0.011, z * 0.011), n2 = fbm(x * 0.028 + 5.2, z * 0.028 + 1.7, 4);
-  const plateau = 4 + 7 * n + 10 * sm(-250, -420, z);                                          // the far rim, near eye level
-  const w = 90 + 50 * n2;
-  let t = sm(18, w, d + 30 * n2);
-  const butte = sm(0.1, 0.32, fbm(x * 0.017 + 11, z * 0.017 + 3, 4)) * sm(14, 36, d);           // buttes standing in the gorge
-  t = Math.max(t, butte * 0.82);
-  let h = lerp(-25, plateau, t);
-  const step = 7, s = (h + 25) / step, f = s - Math.floor(s);
-  h = (Math.floor(s) + sm(0.42, 0.92, f)) * step - 25 + 0.6 * fbm(x * 0.2, z * 0.2, 2);      // ledges and cliffs
+  const rx = riverX(z), d = Math.abs(x - rx), ry = riverY(z), rw = riverW(z);
+  const n = fb(x * 0.011, z * 0.011), n2 = fb(x * 0.028 + 5.2, z * 0.028 + 1.7, 4);
+  const gully = Math.pow(Math.max(0, Math.sin(z * 0.047 + x * 0.006 + 4.5 * n)), 6) * sm(18, 60, d) * sm(240, 110, d);   // side canyons
+  const plateau = 6 + 8 * n + 10 * sm(-250, -420, z);                                         // the far rim, near eye level
+  const floor = ry + 0.8, w = 90 + 50 * n2;
+  let t = sm(18, w, d + 30 * n2 - 34 * gully);
+  const butte = sm(0.1, 0.32, fb(x * 0.017 + 11, z * 0.017 + 3, 4)) * sm(14, 36, d);           // buttes standing in the gorge
+  t = Math.max(t, butte * 0.84);
+  const raw = lerp(floor, plateau, t);
+  let h = lerp(raw, Math.max(floor, terrace(raw, x, z)), sm(0, 0.06, t)) + 0.45 * fb(x * 0.21, z * 0.21, 2);
+  // the spur and its headwall: sheer, with a notch where the stream goes over
+  const sp = spur(x, z);
+  if (sp > 0) h = Math.max(h, lerp(h, LIP_Y + 1.5 * fb(x * 0.05, z * 0.05, 2) - 1.6 * Math.exp(-(((x - POOL.x) / 2.6) ** 2)), sp));
   h -= 95 * sm(-250, -400, z) * sm(-40, 160, x);                                                 // opens to the sea on the right
   h -= 80 * sm(-430, -490, z);
-  h = Math.min(h, lerp(POOL_Y - 2.5, h, poolCut(x, z)));                                     // the plunge pool and its channel
+  h = Math.min(h, ry + lerp(-1.6, 0.8, sm(0.55 * rw, 1.05 * rw, d)) + 400 * sm(1.05 * rw, 2 * rw, d));  // the river's bed
+  const rp = Math.hypot(x - POOL.x, (z - POOL.z) * 0.9);
+  h = Math.max(h, lerp(h, POOL_Y + 0.5 + 1.3 * sm(POOL.z + 2, POOL.z - 6, z) + 0.4 * fb(x * 0.3, z * 0.3, 2), sm(17, 10, rp)));   // the rock bench it lies on
+  const [rock, bed] = poolBed(x, z);
+  h = Math.min(h, lerp(bed, h, rock));                                                        // the plunge pool and its cascade
   return Math.min(h, lerp(-22, 40, sm(-30, -150, z)));                                        // the gorge right below the garden
 }
+// the canyon's grid: x across, z away from us (rows closer together near the garden)
+const X_HALF = 560, zAtT = t => -18 - 470 * Math.pow(t, 1.55), tAtZ = z => Math.pow(clamp((-18 - z) / 470, 0, 1), 1 / 1.55);
 
-function buildCanyon(small) {
-  const nx = small ? 260 : 480, nzr = small ? 130 : 210, X = 560;
-  const pos = [], col = [], idx = [];
-  const zAt = t => -18 - 470 * Math.pow(t, 1.55);
-  const H = [];
-  for (let j = 0; j < nzr; j++) for (let i = 0; i < nx; i++) {
-    const x = (i / (nx - 1) * 2 - 1) * X, z = zAt(j / (nzr - 1)), h = canyonH(x, z);
-    pos.push(x, h, z); H.push(h);
-  }
-  for (let j = 0; j < nzr; j++) for (let i = 0; i < nx; i++) {
-    const k = j * nx + i, h = H[k];
-    const hx = H[j * nx + Math.min(nx - 1, i + 1)] - H[j * nx + Math.max(0, i - 1)], hz = H[Math.min(nzr - 1, j + 1) * nx + i] - H[Math.max(0, j - 1) * nx + i];
-    const steep = clamp((Math.abs(hx) + Math.abs(hz)) / 9, 0, 1);
-    const x = pos[k * 3], z = pos[k * 3 + 2];
-    const band = Math.floor((h + 25) / 2.2 + 0.35 * fbm(x * 0.05, z * 0.05, 2));                // the rock's layers
-    let c = STRATA[((band % STRATA.length) + STRATA.length) % STRATA.length].clone();
-    c.multiplyScalar(0.92 + 0.12 * fbm(x * 0.3, z * 0.3, 2));
-    const flat = 1 - steep;
-    c.multiplyScalar(0.85 + 0.25 * steep);
-    c = mix(c, C(0xd9b07c), flat * 0.25);                                                      // sandy ledges
-    c = mix(c, C(0x6f7a4a), flat * sm(0.2, 0.55, fbm(x * 0.08 + 3, z * 0.08, 3)) * 0.7);       // juniper and sage
-    if (h < -21 && z > -380) c = mix(c, C(0x6a8a4a), 0.55);                                 // green along the river
-    col.push(c.r, c.g, c.b);
-    if (i < nx - 1 && j < nzr - 1) idx.push(k, k + 1, k + nx, k + 1, k + nx + 1, k + nx);     // facing up
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  g.setIndex(idx); g.computeVertexNormals();
-  return new THREE.Mesh(g, rockMaterial());   // drawn after the lawn, so its faded edge hides it
-}
+/* ---------------------------------------------------------------- shaders shared by many materials */
 
-// GLSL shared by the rock and the bark: 3D value noise (rn), a few octaves of it (rf), and
-// bump mapping from any height expression via screen-space derivatives (no texture needed).
 const NOISE_GLSL = `
-  float rh(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+  float rh(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
   float rn(vec3 p) {
     vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
     return mix(mix(mix(rh(i), rh(i + vec3(1, 0, 0)), f.x), mix(rh(i + vec3(0, 1, 0)), rh(i + vec3(1, 1, 0)), f.x), f.y),
@@ -259,95 +273,345 @@ const BUMP_GLSL = h => `
     float det = dot(dpx, r1);
     normal = normalize(abs(det) * normal - sign(det) * (dhx * r1 + dhy * r2));
   }`;
+// Triplanar texturing: a photo texture projected along x, y and z and blended by the normal, so
+// it wraps any shape without stretching; normals are blended with the "whiteout" method.
+const TRI_GLSL = `
+  vec3 triW(vec3 n) { vec3 w = pow(abs(n), vec3(6.0)); return w / (w.x + w.y + w.z); }
+  vec3 triD(sampler2D t, vec3 p, vec3 w) { return texture2D(t, p.zy).rgb * w.x + texture2D(t, p.xz).rgb * w.y + texture2D(t, p.xy).rgb * w.z; }
+  vec3 triN(sampler2D t, vec3 p, vec3 n, vec3 w, float k) {
+    vec3 a = texture2D(t, p.zy).xyz * 2.0 - 1.0, b = texture2D(t, p.xz).xyz * 2.0 - 1.0, c = texture2D(t, p.xy).xyz * 2.0 - 1.0;
+    a.xy *= k; b.xy *= k; c.xy *= k;
+    a = vec3(a.xy + n.zy, abs(a.z) * n.x); b = vec3(b.xy + n.xz, abs(b.z) * n.y); c = vec3(c.xy + n.xy, abs(c.z) * n.z);
+    return normalize(a.zyx * w.x + b.xzy * w.y + c.xyz * w.z);
+  }
+`;
 
-// Sandstone: the vertex colours give the big layers; the shader adds what makes it read as rock
-// up close: thin bedding lines that wander, weathered patches, dark desert-varnish streaks down
-// the cliff faces, and a bumpy surface (bump-mapped from the same noise) so the light catches
-// ridges and pockets instead of sliding over smooth clay. The detail fades out with distance.
-function rockMaterial() {
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.97, transparent: true });
+/* ---------------------------------------------------------------- the air: one sun, and haze */
+
+// Uniforms shared by every material: the direction to the sun and the haze. Haze is aerial
+// perspective: the farther away, the more of the air's own light comes between, warmer towards
+// the sun and bluer away from it, and thicker low down in the canyon than up on the rim.
+const ATM = {
+  uSun: { value: V(0, 1, 0) }, uHazeCol: { value: C(0xa8b8c8) }, uHazeSun: { value: C(0xffd0a0) },
+  uHazeK: { value: 0.0007 }, uHazeStart: { value: 30 }, uHazeY0: { value: 0 }, uHazeH: { value: 70 },
+  uCamWorld: { value: new THREE.Matrix4() }, uTime: { value: 0 },
+};
+const HAZE_GLSL = `
+  uniform vec3 uSun, uHazeCol, uHazeSun; uniform float uHazeK, uHazeStart, uHazeY0, uHazeH;
+  vec3 haze(vec3 col, vec3 wp) {
+    vec3 dv = wp - cameraPosition; float d = max(length(dv), 1e-3);
+    float ya = cameraPosition.y - uHazeY0, yb = wp.y - uHazeY0, dy = yb - ya, ea = exp(-ya / uHazeH);
+    float dens = abs(dy) < 0.05 ? ea : uHazeH * (ea - exp(-yb / uHazeH)) / dy;
+    float T = exp(-uHazeK * max(d - uHazeStart, 0.0) * dens);
+    return col * T + mix(uHazeCol, uHazeSun, pow(max(dot(dv / d, uSun), 0.0), 5.0)) * (1.0 - T);
+  }
+`;
+// Add the haze to any built-in material (shader materials do it themselves).
+function atmos(m) {
+  if (!m || m.isShaderMaterial || m.userData.atm) return m;
+  m.userData.atm = true;
+  const inner = m.onBeforeCompile, key = m.customProgramCacheKey();
+  m.onBeforeCompile = (sh, r) => {
+    inner.call(m, sh, r);
+    Object.assign(sh.uniforms, ATM);
+    sh.vertexShader = 'uniform mat4 uCamWorld;\nvarying vec3 vAtmW;\n' + sh.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\nvAtmW = (uCamWorld * mvPosition).xyz;');
+    sh.fragmentShader = 'varying vec3 vAtmW;\n' + HAZE_GLSL + sh.fragmentShader.replace('#include <fog_fragment>', 'gl_FragColor.rgb = haze(gl_FragColor.rgb, vAtmW);');
+  };
+  m.customProgramCacheKey = () => key + '|atm';
+  return m;
+}
+
+/* ---------------------------------------------------------------- the sky */
+
+// A physically based sky: the Preetham model, after three.js's Sky (MIT), with drifting clouds
+// lit by the sun (silver edges towards it). After sunset it becomes a twilight sky: the earth's
+// shadow low on the side away from the sun with the pink belt of Venus above it, the afterglow
+// where the sun went down, the first stars, and a full moon rising opposite the sun.
+const SKY = {
+  uSun: ATM.uSun, uTime: ATM.uTime, uRayleigh: { value: 1.6 }, uTurbidity: { value: 5.5 }, uMieK: { value: 0.006 }, uMieG: { value: 0.8 },
+  uNight: { value: 0 }, uCover: { value: 0.34 }, uMoon: { value: V(0, 1, 0) }, uGround: { value: C(0x4a3c30) },
+};
+const SKY_VERT = `
+  uniform vec3 uSun; uniform float uRayleigh, uTurbidity, uMieK;
+  varying vec3 vWorldPosition, vSunDirection, vBetaR, vBetaM; varying float vSunE;
+  const float e = 2.718281828459045;
+  const vec3 totalRayleigh = vec3(5.804542996261093E-6, 1.3562911419845635E-5, 3.0265902468824876E-5);
+  const vec3 MieConst = vec3(1.8399918514433978E14, 2.7798023919660528E14, 4.0790479543861094E14);
+  void main() {
+    vec4 wp = modelMatrix * vec4(position, 1.0); vWorldPosition = wp.xyz;
+    gl_Position = projectionMatrix * viewMatrix * wp;
+    vSunDirection = normalize(uSun);
+    vSunE = 1000.0 * max(0.0, 1.0 - pow(e, -((1.6110731556870734 - acos(clamp(vSunDirection.y, -1.0, 1.0))) / 1.5)));
+    vBetaR = totalRayleigh * uRayleigh;
+    vBetaM = 0.434 * (0.2 * uTurbidity * 10E-18) * MieConst * uMieK;
+  }`;
+const SKY_FRAG = `
+  uniform float uMieG, uTime, uNight, uCover, uEnv, uDisc; uniform vec3 uGround, uMoon;
+  varying vec3 vWorldPosition, vSunDirection, vBetaR, vBetaM; varying float vSunE;
+  const float pi = 3.141592653589793;
+  float rayleighPhase(float c) { return 0.05968310365946075 * (1.0 + c * c); }
+  float hgPhase(float c, float g) { float g2 = g * g; return 0.07957747154594767 * (1.0 - g2) / pow(1.0 - 2.0 * g * c + g2, 1.5); }
+  vec2 grad(vec2 i) { vec3 p = fract(i.xyx * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yzx + 33.33); return fract((p.xx + p.yz) * p.zy) * 2.0 - 1.0; }
+  float gnoise(vec2 p) {
+    vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+    return mix(mix(dot(grad(i), f), dot(grad(i + vec2(1, 0)), f - vec2(1, 0)), u.x), mix(dot(grad(i + vec2(0, 1)), f - vec2(0, 1)), dot(grad(i + vec2(1, 1)), f - vec2(1, 1)), u.x), u.y) * 1.6;
+  }
+  float cfbm(vec2 p, float drift) { float r = 0.0, a = 1.0; for (int i = 0; i < 5; i++) { r += a * gnoise(p); a *= 0.5; p = p * 2.0 + drift; } return r; }
+  float hash13(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+  vec3 twilight(vec3 d) {
+    float h = max(d.y, 0.0), mu = dot(normalize(d.xz + 1e-5), normalize(vSunDirection.xz + 1e-5));
+    float toward = pow(smoothstep(-0.3, 1.0, mu), 2.0), away = smoothstep(0.1, -0.7, mu);
+    vec3 c = mix(mix(vec3(0.050, 0.052, 0.105), vec3(0.36, 0.15, 0.06), toward), vec3(0.008, 0.016, 0.050), pow(h, 0.42));
+    c = mix(c, vec3(0.026, 0.034, 0.080), away * (1.0 - smoothstep(0.0, 0.07, h)) * 0.75);   // the earth's shadow
+    c += vec3(0.070, 0.028, 0.048) * away * exp(-pow((h - 0.13) / 0.07, 2.0));                // the belt of Venus
+    c += vec3(0.45, 0.20, 0.06) * toward * exp(-h * 9.0) * 0.6;                               // afterglow
+    return c;
+  }
+  void main() {
+    vec3 direction = normalize(vWorldPosition - cameraPosition);
+    float zenithAngle = acos(max(0.0, direction.y));
+    float inverse = 1.0 / (cos(zenithAngle) + 0.15 * pow(93.885 - ((zenithAngle * 180.0) / pi), -1.253));
+    vec3 Fex = exp(-(vBetaR * 8.4E3 * inverse + vBetaM * 1.25E3 * inverse));
+    float cosTheta = dot(direction, vSunDirection);
+    vec3 ratio = (vBetaR * rayleighPhase(cosTheta * 0.5 + 0.5) + vBetaM * hgPhase(cosTheta, uMieG)) / (vBetaR + vBetaM);
+    vec3 Lin = pow(vSunE * ratio * (1.0 - Fex), vec3(1.5));
+    Lin *= mix(vec3(1.0), pow(vSunE * ratio * Fex, vec3(0.5)), clamp(pow(1.0 - vSunDirection.y, 5.0), 0.0, 1.0));
+    float disc = clamp((cosTheta - 0.9999566769464484) * 50000.0, 0.0, 1.0) * uDisc;
+    vec3 col = (Lin + 0.1 * Fex) * 0.04 + vec3(0.0, 0.0003, 0.00075) + 20.0 * disc * min(vSunE * Fex, vec3(80.0)) * 0.04;
+    col = mix(col, twilight(direction), uNight);
+    if (uNight > 0.0) {
+      // stars, twinkling a little, only once the sky is dark enough
+      vec3 sp = direction * 380.0, cell = floor(sp); float h = hash13(cell);
+      if (h > 0.9965) {
+        float dd = length(sp - cell - 0.5 - (vec3(hash13(cell + 7.1), hash13(cell + 3.3), hash13(cell + 1.9)) - 0.5) * 0.6);
+        float tw = 0.7 + 0.3 * sin(uTime * (1.5 + h * 30.0) + h * 90.0);
+        col += vec3(0.85, 0.9, 1.0) * smoothstep(0.42, 0.0, dd) * tw * (h - 0.9965) * 260.0 * 0.05 * smoothstep(0.08, 0.45, direction.y) * uNight;
+      }
+      // the moon: a warm disc low over the far rim, with darker seas on it, and a soft halo
+      float md = acos(clamp(dot(direction, uMoon), -1.0, 1.0)), R = 0.0085;
+      vec3 mt = normalize(cross(uMoon, vec3(0.0, 1.0, 0.0))), mb = cross(mt, uMoon);
+      vec2 mq = vec2(dot(direction - uMoon, mt), dot(direction - uMoon, mb)) / R;
+      float maria = smoothstep(0.55, 0.75, rn2(mq * 1.3 + 3.0)) * 0.35;
+      col += mix(vec3(1.0, 0.78, 0.52), vec3(1.0, 0.92, 0.8), smoothstep(0.0, 0.3, uMoon.y)) * 1.6 * (1.0 - maria) * smoothstep(R, R * 0.92, md) * uNight;
+      col += vec3(0.9, 0.75, 0.55) * (exp(-md * 60.0) * 0.06 + exp(-md * 9.0) * 0.012) * uNight;
+    }
+    if (direction.y > 0.0 && uCover > 0.0) {
+      vec2 cuv = direction.xz / (direction.y * 0.55 + 0.012) * 0.2 + uTime * 0.0035;
+      float cn = clamp(cfbm(cuv, uTime * 0.006) * 0.7 + 0.5, 0.0, 1.0);
+      float cov = clamp(uCover + (gnoise(cuv * 0.3 + 7.0) * 0.37) * 0.6, 0.0, 1.0), th = 1.0 - cov;
+      float fade = smoothstep(0.0, 0.07, direction.y), mask = smoothstep(th, th + 0.3, cn) * fade;
+      float depth = max(0.0, cn - th), beer = exp(-depth * 4.0), shade = mix(0.45, 1.0, clamp(beer * (1.0 - beer * beer) * 2.6, 0.0, 1.0));
+      float silver = clamp(0.51 / pow(1.49 - cosTheta * 1.4, 1.5), 0.0, 3.0), edge = mask * (1.0 - mask) * 4.0;
+      vec3 sunC = vSunE * Fex * 0.0088;
+      vec3 cc = Lin * 0.04 + vec3(0.0, 0.0003, 0.00075) + sunC * shade + sunC * silver * edge * 0.6;
+      float tw = pow(max(dot(normalize(direction.xz + 1e-5), normalize(vSunDirection.xz + 1e-5)), 0.0), 2.0);
+      vec3 ccN = twilight(direction) * 0.6 + vec3(0.32, 0.12, 0.06) * tw * (1.1 - shade * 0.6) * (1.0 - direction.y);
+      cc = mix(cc, ccN, uNight);
+      float alpha = (1.0 - exp(-depth * 4.8)) * fade;
+      col = mix(col, mix(col, cc, mix(Fex, vec3(0.85), uNight)), alpha);
+    }
+    if (uEnv > 0.5) col = mix(col, uGround, smoothstep(0.0, -0.1, direction.y));                // the ground, for light bouncing up
+    else col = mix(col, col * 0.85, smoothstep(0.0, -0.05, direction.y));
+    gl_FragColor = vec4(min(col, vec3(2000.0)), 1.0);
+  }`.replace('float hash13', 'float rn2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5), fract(sin(dot(i + vec2(1, 0), vec2(127.1, 311.7))) * 43758.5), f.x), mix(fract(sin(dot(i + vec2(0, 1), vec2(127.1, 311.7))) * 43758.5), fract(sin(dot(i + vec2(1, 1), vec2(127.1, 311.7))) * 43758.5), f.x), f.y); }\n  float hash13');
+function skyMaterial(env) {
+  return new THREE.ShaderMaterial({
+    uniforms: Object.assign({}, SKY, { uEnv: { value: env ? 1 : 0 }, uDisc: { value: env ? 0 : 1 } }),
+    vertexShader: SKY_VERT, fragmentShader: SKY_FRAG, side: THREE.BackSide, depthWrite: false, depthTest: false,
+  });
+}
+// the same sky in JavaScript (no clouds): the haze takes its colour from the horizon
+function skyRad(d, s) {
+  const P = { r: SKY.uRayleigh.value, t: SKY.uTurbidity.value, m: SKY.uMieK.value, g: SKY.uMieG.value };
+  const sunE = 1000 * Math.max(0, 1 - Math.exp(-((1.6110731556870734 - Math.acos(clamp(s.y, -1, 1))) / 1.5)));
+  const bR = [5.804542996261093E-6, 1.3562911419845635E-5, 3.0265902468824876E-5].map(v => v * P.r);
+  const bM = [1.8399918514433978E14, 2.7798023919660528E14, 4.0790479543861094E14].map(v => 0.434 * 0.2 * P.t * 10E-18 * v * P.m);
+  const zen = Math.acos(Math.max(0, d.y)), inv = 1 / (Math.cos(zen) + 0.15 * Math.pow(93.885 - zen * 180 / Math.PI, -1.253));
+  const ct = d.dot(s), rP = 0.05968310365946075 * (1 + (ct * 0.5 + 0.5) ** 2), mP = 0.07957747154594767 * (1 - P.g * P.g) / Math.pow(1 - 2 * P.g * ct + P.g * P.g, 1.5);
+  return new THREE.Color(...[0, 1, 2].map(i => {
+    const Fex = Math.exp(-(bR[i] * 8400 * inv + bM[i] * 1250 * inv)), ratio = (bR[i] * rP + bM[i] * mP) / (bR[i] + bM[i]);
+    const Lin = Math.pow(sunE * ratio * (1 - Fex), 1.5) * lerp(1, Math.pow(sunE * ratio * Fex, 0.5), clamp(Math.pow(1 - s.y, 5), 0, 1));
+    return (Lin + 0.1 * Fex) * 0.04 + [0, 0.0003, 0.00075][i];
+  }));
+}
+// the colour of sunlight after its path through the air (redder the lower the sun)
+function sunTint(s) {
+  const zen = Math.acos(Math.max(0.02, s.y)), inv = 1 / (Math.cos(zen) + 0.15 * Math.pow(93.885 - zen * 180 / Math.PI, -1.253));
+  const bR = [5.804542996261093E-6, 1.3562911419845635E-5, 3.0265902468824876E-5].map(v => v * SKY.uRayleigh.value);
+  const bM = [1.8399918514433978E14, 2.7798023919660528E14, 4.0790479543861094E14].map(v => 0.434 * 0.2 * SKY.uTurbidity.value * 10E-18 * v * SKY.uMieK.value);
+  return new THREE.Color(...[0, 1, 2].map(i => Math.exp(-(bR[i] * 8400 * inv + bM[i] * 1250 * inv))));
+}
+
+/* ---------------------------------------------------------------- the canyon */
+
+// Rock colours for the beds: pale sandstones and limestones for the hard (cliff) beds, red and
+// brown shales for the soft ones; the photo texture supplies the grain, these the colour.
+const HARD = [0xd8b896, 0xcf9d72, 0xe2c7a2, 0xc48a60, 0xd3a57a, 0xbf7d58].map(C);
+const SOFT = [0xa4583e, 0x9a5240, 0x8c4c3c, 0xb06648, 0x9e6050].map(C);
+function buildCanyon(small, sunDir, T) {
+  const nx = small ? 300 : 520, nzr = small ? 140 : 240, N = nx * nzr;
+  const pos = new Float32Array(N * 3), H = new Float32Array(N), xs = new Float32Array(nx), zs = new Float32Array(nzr);
+  for (let i = 0; i < nx; i++) xs[i] = (i / (nx - 1) * 2 - 1) * X_HALF;
+  for (let j = 0; j < nzr; j++) zs[j] = zAtT(j / (nzr - 1));
+  for (let j = 0, k = 0; j < nzr; j++) for (let i = 0; i < nx; i++, k++) { const h = canyonH(xs[i], zs[j]); H[k] = h; pos[k * 3] = xs[i]; pos[k * 3 + 1] = h; pos[k * 3 + 2] = zs[j]; }
+  const hAt = (x, z) => {
+    if (z > -18) return 0;                                                              // the garden's own plateau
+    const t = tAtZ(z); if (z < -488) return -95;
+    const fi = clamp((x / X_HALF + 1) / 2 * (nx - 1), 0, nx - 1.001), fj = Math.min(t * (nzr - 1), nzr - 1.001);
+    const i = fi | 0, j = fj | 0, u = fi - i, v = fj - j, k = j * nx + i;
+    return (H[k] * (1 - u) + H[k + 1] * u) * (1 - v) + (H[k + nx] * (1 - u) + H[k + nx + 1] * u) * v;
+  };
+  const idx = new Uint32Array((nx - 1) * (nzr - 1) * 6);
+  for (let j = 0, o = 0; j < nzr - 1; j++) for (let i = 0; i < nx - 1; i++) { const k = j * nx + i; idx[o++] = k; idx[o++] = k + 1; idx[o++] = k + nx; idx[o++] = k + 1; idx[o++] = k + nx + 1; idx[o++] = k + nx; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
+  // Bake the light: how much of the sun each point sees (soft shadows marched through the height
+  // field, so cliffs shade the slopes below them) and how much of the sky (occlusion).
+  const nrm = g.attributes.normal.array, bake = new Float32Array(N * 2), col = new Float32Array(N * 3);
+  const L = Math.hypot(sunDir.x, sunDir.z), dx = sunDir.x / L, dz = sunDir.z / L, tanE = sunDir.y / L;
+  const dirs = [...Array(8)].map((_, a) => [Math.cos(a * TAU / 8 + 0.3), Math.sin(a * TAU / 8 + 0.3)]);
+  for (let k = 0; k < N; k++) {
+    const x = pos[k * 3], z = pos[k * 3 + 2], h = H[k];
+    let res = 1;
+    for (let s = 0, t = 0.8; s < 70; s++) {
+      const ry = h + 0.3 + t * tanE; if (ry > 48) break;
+      const d = (ry - hAt(x + dx * t, z + dz * t)) / (t * 0.045 + 0.4);
+      if (d < res) { res = d; if (res <= 0) break; }
+      t += 0.7 + t * 0.07;
+    }
+    bake[k * 2] = sm(0, 1, res);
+    let occ = 0;
+    for (const [ax, az] of dirs) { let m = 0; for (let r = 1.8; r < 70; r *= 1.55) m = Math.max(m, (hAt(x + ax * r, z + az * r) - h) / r); occ += Math.atan(m); }
+    bake[k * 2 + 1] = clamp(1 - occ / dirs.length / (Math.PI / 2) * 1.2, 0.12, 1);
+    // colour: the bed this point lies in, scree on the slopes, sand and soil on the benches
+    const ny = nrm[k * 3 + 1], steep = 1 - sm(0.55, 0.85, ny), lk = layerAt(h + bedWarp(x, z)), hard = LAYERS[lk][2];
+    let c = (hard ? HARD : SOFT)[Math.floor(hash2(lk, 3) * (hard ? HARD.length : SOFT.length))].clone();
+    c.multiplyScalar(0.9 + 0.2 * fb(x * 0.05, z * 0.05, 2));
+    c = mix(c, C(0xa87c5a), (1 - steep) * 0.45);                                             // scree and soil where it is not a cliff
+    if (h < -20.5 && z > -390) c = mix(c, C(0x6d7a4a), (1 - steep) * sm(-20.5, -23.5, h) * 0.8);    // green along the river
+    col[k * 3] = c.r; col[k * 3 + 1] = c.g; col[k * 3 + 2] = c.b;
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('aBake', new THREE.BufferAttribute(bake, 2));
+  // the height field as a texture, so water can tell how deep it is
+  const hd = new Uint16Array(N); for (let k = 0; k < N; k++) hd[k] = THREE.DataUtils.toHalfFloat(H[k]);
+  const hmap = new THREE.DataTexture(hd, nx, nzr, THREE.RedFormat, THREE.HalfFloatType);
+  hmap.magFilter = hmap.minFilter = THREE.LinearFilter; hmap.needsUpdate = true;
+  const m = new THREE.Mesh(g, rockMaterial(T));
+  m.frustumCulled = false;
+  return { mesh: m, hAt, hmap };
+}
+// Small dark shrubs (juniper, sage) dotted over the benches and slopes, as a tiling mask.
+const vegTex = (() => {
+  const t = canvasTex(256, 256, (c, S) => {
+    c.fillStyle = '#000'; c.fillRect(0, 0, S, S);
+    for (let i = 0; i < 420; i++) {
+      const x = rand() * S, y = rand() * S, r = 1.1 + Math.pow(rand(), 2.2) * 5;
+      for (const [ox, oy] of [[0, 0], [S, 0], [-S, 0], [0, S], [0, -S]]) {
+        const g = c.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
+        g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(255,255,255,.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(x + ox, y + oy, r, 0, TAU); c.fill();
+      }
+    }
+  }, false);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+})();
+// Sandstone: the bed colours from the vertices, the grain from two photo-scanned textures
+// (layered cliff rock on steep faces, stony ground on the flats) projected triplanar and
+// normalised by their average colour, so the strata keep their own hue. The baked sunlight
+// and sky occlusion shade it; shrubs dot the flats.
+function rockMaterial(T) {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.93, metalness: 0 });
   m.onBeforeCompile = sh => {
-    sh.vertexShader = 'varying vec3 vWPos;\nvarying vec3 vWNorm;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
-      vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
-      vWNorm = normalize(mat3(modelMatrix) * objectNormal);`);
-    sh.fragmentShader = 'varying vec3 vWPos;\nvarying vec3 vWNorm;\n' + NOISE_GLSL + sh.fragmentShader
+    Object.assign(sh.uniforms, { tCliffD: { value: T.cliff_d }, tCliffN: { value: T.cliff_n }, tRockD: { value: T.rocks_d }, tRockN: { value: T.rocks_n }, tVeg: { value: vegTex } });
+    sh.vertexShader = 'attribute vec2 aBake;\nvarying vec2 vBake;\nvarying vec3 vWP, vWN;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
+      vBake = aBake; vWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);`);
+    sh.fragmentShader = 'uniform sampler2D tCliffD, tCliffN, tRockD, tRockN, tVeg;\nvarying vec2 vBake;\nvarying vec3 vWP, vWN;\n' + NOISE_GLSL + TRI_GLSL + sh.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
-        float rDist = length(vWPos - cameraPosition);
-        float rNear = 1.0 - smoothstep(120.0, 520.0, rDist);
-        float steepW = 1.0 - smoothstep(0.35, 0.8, vWNorm.y);
-        float wob = rf(vec3(vWPos.xz * 0.04, 0.0)) * 3.0;
-        float bed = sin((vWPos.y + wob) * 5.5) * 0.5 + 0.5;                                   // thin bedding lines
-        float bed2 = smoothstep(0.55, 0.95, sin((vWPos.y + wob * 1.7) * 1.3 + 1.0));
-        float patchN = rf(vWPos * vec3(0.12, 0.3, 0.12));                                     // weathered patches
-        float streak = rf(vec3(vWPos.x * 0.55, vWPos.y * 0.035, vWPos.z * 0.55));            // varnish running down the faces
-        vec3 c = diffuseColor.rgb;
-        c *= mix(1.0, 0.86 + 0.2 * bed, steepW * rNear);
-        c *= 1.0 - 0.1 * bed2 * steepW;
-        c *= 0.82 + 0.36 * patchN;
-        c = mix(c, c * vec3(0.48, 0.38, 0.34), smoothstep(0.52, 0.78, streak) * steepW * 0.75);
-        float lum = dot(c, vec3(0.299, 0.587, 0.114));
-        diffuseColor.rgb = mix(vec3(lum), c, 0.82);                                           // real sandstone is less saturated than paint
-      `)
+        vec3 wn0 = normalize(vWN), tw = triW(wn0);
+        float steep = 1.0 - smoothstep(0.5, 0.82, wn0.y);
+        vec3 pc = vWP * vec3(0.085, 0.16, 0.085), pr = vWP * 0.11;
+        vec3 cl = triD(tCliffD, pc, tw) / vec3(0.2120, 0.0921, 0.0338);
+        vec3 gr = triD(tRockD, pr, tw) / vec3(0.3094, 0.1813, 0.0832);
+        vec3 det = mix(gr, cl, steep);
+        det = mix(vec3(dot(det, vec3(0.3, 0.5, 0.2))), det, 0.45);                           // keep the grain, not the photo's hue
+        float big = rf(vWP * 0.018);
+        diffuseColor.rgb *= det * (0.82 + 0.36 * big);
+        float veg = texture2D(tVeg, vWP.xz * 0.05).r * (1.0 - steep) * smoothstep(0.3, 0.7, rf(vWP * 0.03 + 4.0) + 0.25);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.028, 0.036, 0.018), veg * 0.85);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {
-          float hb = rf(vWPos * 0.9) * 0.5 + rf(vWPos * vec3(0.25, 2.2, 0.25)) * 0.35 + rn(vWPos * 3.1) * 0.15;
-          hb *= 0.9 * rNear;
-          ` + BUMP_GLSL('hb') + `
+          vec3 wn = normalize(vWN), w3 = triW(wn);
+          float st = 1.0 - smoothstep(0.5, 0.82, wn.y);
+          vec3 nC = triN(tCliffN, vWP * vec3(0.085, 0.16, 0.085), wn, w3, 1.3), nR = triN(tRockN, vWP * 0.11, wn, w3, 1.0);
+          normal = normalize((viewMatrix * vec4(normalize(mix(nR, nC, st)), 0.0)).xyz);
+        }`)
+      .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replaceAll('RE_Direct( directLight,', 'directLight.color *= vBake.x; RE_Direct( directLight,'))
+      .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= vBake.y; reflectedLight.indirectSpecular *= vBake.y;');
+  };
+  m.customProgramCacheKey = () => 'canyon-rock';
+  return m;
+}
+
+/* ---------------------------------------------------------------- water */
+
+// Water reflects the sky (the environment light does that, strongest at a glance) and shows its
+// own colour underneath: pale turquoise over the shallows, deep blue-green where it is deep, read
+// from the canyon's height field. Surf breaks along the shore; waves are in the shading, each
+// fading out once it is finer than a pixel.
+function waterMaterial(kind, hmap) {
+  const sea = kind === 'sea';
+  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: sea ? 0.07 : 0.1, metalness: 0 });
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, { uTime: ATM.uTime, tH: { value: hmap }, uDeep: { value: C(sea ? 0x0a2c3c : 0x163a30) }, uShallow: { value: C(sea ? 0x3e9a90 : 0x5b7d55) } });
+    sh.vertexShader = 'varying vec3 vWP;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = 'uniform float uTime;\nuniform sampler2D tH;\nuniform vec3 uDeep, uShallow;\nvarying vec3 vWP;\n' + NOISE_GLSL + `
+      float groundH(vec2 p) {
+        if (p.y > -18.0) return 0.0;
+        if (p.y < -488.0) return -95.0;
+        return texture2D(tH, vec2((p.x / ${X_HALF.toFixed(1)} + 1.0) * 0.5, pow(clamp((-18.0 - p.y) / 470.0, 0.0, 1.0), 0.64516))).r;
+      }
+    ` + sh.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float depth = max(vWP.y - groundH(vWP.xz), 0.0), foam = 0.0;
+        diffuseColor.rgb = mix(uShallow, uDeep, 1.0 - exp(-depth * ${sea ? '0.16' : '0.8'}));
+        ${sea ? 'foam = smoothstep(1.8, 0.0, depth) * smoothstep(0.3, 0.8, rn(vec3(vWP.xz * 0.5, uTime * 0.35)) * 0.6 + 0.5 * (0.5 + 0.5 * sin(depth * 4.0 - uTime * 1.2)));' : ''}
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.8, 0.83, 0.85), clamp(foam, 0.0, 1.0));`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n        roughnessFactor = mix(roughnessFactor, 0.75, clamp(foam, 0.0, 1.0));')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        {
+          vec2 p = vWP.xz; float t = uTime, px = length(fwidth(p));
+          vec2 g = vec2(0.0);
+          #define WAVE(a, k, s) g += a * k * cos(dot(p, k) + t * s) * clamp(1.0 - px * length(k) * 1.2, 0.0, 1.0);
+          ${sea ? 'WAVE(1.6, vec2(0.031, 0.018), 0.55) WAVE(1.2, vec2(-0.022, 0.041), 0.75) WAVE(0.8, vec2(0.083, -0.051), 1.1) WAVE(0.5, vec2(-0.15, -0.11), 1.6) WAVE(0.3, vec2(0.27, 0.19), 2.2) WAVE(0.2, vec2(-0.43, 0.31), 2.9) WAVE(0.14, vec2(0.71, -0.52), 3.8)'
+                : 'WAVE(0.5, vec2(0.12, 0.32), -2.0) WAVE(0.35, vec2(-0.21, 0.45), -2.6) WAVE(0.22, vec2(0.37, 0.71), -3.3) WAVE(0.14, vec2(-0.63, 1.1), -4.1)'}
+          vec3 wn = normalize(mix(vec3(-g.x, 1.0, -g.y), vec3(0.0, 1.0, 0.0), clamp(foam, 0.0, 1.0)));
+          normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);
         }`);
   };
+  m.customProgramCacheKey = () => 'water-' + kind;
   return m;
 }
 
-// Water: flat geometry, waves in the shading, so the low sun leaves a glittering path. Each wave
-// fades out once it is finer than a pixel (no shimmering stripes far away), the sky is reflected
-// more strongly at a glance (Fresnel), and `haze` thins the fog so the far sea still reads blue.
-// `u` shares the time and sky uniforms between the river and the sea.
-function waterMaterial(colour, haze = 1, u = { time: { value: 0 }, sky: { value: C(0x8fb0cf) } }) {
-  const m = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.16, metalness: 0.05, transparent: true });
-  m.onBeforeCompile = sh => {
-    sh.uniforms.uTime = u.time; sh.uniforms.uSky = u.sky;
-    sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    sh.fragmentShader = 'uniform float uTime;\nuniform vec3 uSky;\nvarying vec3 vWPos;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
-      {
-        float fr = 0.02 + 0.98 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 5.0);   // the sky in the water, stronger at a glance
-        outgoingLight = mix(outgoingLight, uSky, clamp(fr, 0.0, 0.55));
-      }
-      #include <opaque_fragment>`).replace('#include <fog_fragment>', `
-      #ifdef USE_FOG
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, smoothstep(fogNear, fogFar, vFogDepth) * ${haze.toFixed(2)});
-      #endif`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-      {
-        vec2 p = vWPos.xz;
-        float t = uTime, px = length(fwidth(p));
-        vec2 g = vec2(0.0);
-        #define WAVE(a, k, s) g += a * k * cos(dot(p, k) + t * s) * clamp(1.0 - px * length(k) * 1.5, 0.0, 1.0);
-        WAVE(0.30, vec2(0.08, 0.05), 0.9)
-        WAVE(0.22, vec2(-0.05, 0.11), 1.3)
-        WAVE(0.16, vec2(0.21, -0.13), 1.9)
-        WAVE(0.10, vec2(-0.37, -0.29), 2.6)
-        WAVE(0.06, vec2(0.71, 0.53), 3.4)
-        vec3 wn = normalize(vec3(-g.x * 6.0, 1.0, -g.y * 6.0));
-        normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);
-      }`);
-  };
-  m.customProgramCacheKey = () => 'water' + haze;
-  m.userData = u;
-  return m;
-}
-
-// The waterfall, its spray and a rainbow. The falling sheet follows the rock face down into the
-// plunge pool; streaks and droplets race down it (faster lower down, as the water speeds up) and
-// its edges fray. Spray billows up from the foot, foam spreads on the pool, and a rainbow stands
-// in the spray: a spectral arc, red outside and violet inside, slightly brighter within the bow,
-// fading where it meets the gorge. update() animates it; face() turns the bow to the viewer.
-function buildWaterfall(water) {
-  const g = new THREE.Group(), time = { value: 0 }, light = { value: 1 }, bowK = { value: 1 };
-  const lipZ = POOL.z - 13.5, top = canyonH(POOL.x, lipZ - 1) + 0.2, S = 48, U = 10, path = [];
+// the line the falling water takes: off the lip, then down the rock face into the pool
+function fallPath(S = 48) {
+  const lipZ = spurEdge(POOL.x) - 1.5, top = canyonH(POOL.x, lipZ - 1.5) + 0.2, path = [];
   for (let i = 0, zPrev = lipZ; i <= S; i++) {
     const t = i / S, y = lerp(top, POOL_Y, t);
     let z = zPrev; while (z < POOL.z && canyonH(POOL.x, z) > y) z += 0.1;                // the rock face at this height
     zPrev = z; path.push(V(POOL.x, y, z + 0.6 + 1.4 * Math.sqrt(t)));
   }
+  return path;
+}
+
+// The waterfall, its spray and a rainbow. The falling sheet follows the rock face down into the
+// plunge pool; streaks and droplets race down it (faster lower down, as the water speeds up) and
+// its edges fray. Spray billows up from the foot, foam spreads on the pool. The rainbow is where
+// physics puts it: 40.6–42.4° from the point straight opposite the sun, red outside and violet
+// inside, seen only where that circle crosses the spray.
+function buildWaterfall(water) {
+  const g = new THREE.Group(), time = ATM.uTime, lit = { value: C(0xffffff) }, bowK = { value: 1 };
+  const S = 48, U = 10, path = fallPath(S);
   const pos = [], uv = [], idx = [];
   for (let i = 0; i <= S; i++) for (let j = 0; j <= U; j++) {
     const t = i / S, u = j / U, w = lerp(4, 9, Math.pow(t, 0.8)), p = path[i];
@@ -359,9 +623,9 @@ function buildWaterfall(water) {
   const shaded = (key, frag, opts) => {
     const m = new THREE.MeshBasicMaterial(Object.assign({ transparent: true, depthWrite: false, side: THREE.DoubleSide }, opts));
     m.onBeforeCompile = sh => {
-      Object.assign(sh.uniforms, { uTime: time, uLight: light, uBow: bowK });
-      sh.vertexShader = 'attribute vec2 fuv;\nvarying vec2 vFUv;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvFUv = fuv;');
-      sh.fragmentShader = 'uniform float uTime;\nuniform float uLight;\nuniform float uBow;\nvarying vec2 vFUv;\n' + NOISE_GLSL + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + frag);
+      Object.assign(sh.uniforms, { uTime: time, uLit: lit, uBow: bowK });
+      sh.vertexShader = 'attribute vec2 fuv;\nvarying vec2 vFUv;\nvarying vec3 vBW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvFUv = fuv;\nvBW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = 'uniform float uTime;\nuniform vec3 uLit;\nuniform float uBow;\nvarying vec2 vFUv;\nvarying vec3 vBW;\n' + NOISE_GLSL + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + frag);
     };
     m.customProgramCacheKey = () => key;
     return m;
@@ -373,15 +637,20 @@ function buildWaterfall(water) {
     float ragged = (rn(vec3(v * 6.0 - uTime * 1.5, u * 2.0, 7.0)) - 0.5) * 0.24;
     float edge = smoothstep(0.0, 0.22, u + ragged) * smoothstep(1.0, 0.78, u - ragged);
     float a = edge * clamp(0.3 + 0.85 * streak * (0.6 + 0.6 * fine), 0.0, 1.0) * smoothstep(0.0, 0.03, v);
-    vec3 c = mix(vec3(0.6, 0.72, 0.78), vec3(1.0), smoothstep(0.3, 0.8, streak * (0.7 + 0.5 * fine)));
-    diffuseColor = vec4(c * uLight, a * 0.92);`), g);
+    vec3 c = mix(vec3(0.55, 0.66, 0.72), vec3(1.0), smoothstep(0.3, 0.8, streak * (0.7 + 0.5 * fine)));
+    diffuseColor = vec4(c * uLit, a * 0.92);`), g);
   fall.renderOrder = 2;
   const foot = path[S];
-  // the pool, the channel to the river, and foam where the water lands
-  mesh(new THREE.CircleGeometry(7, 32).rotateX(-Math.PI / 2), water, g, [POOL.x, POOL_Y, POOL.z]).renderOrder = 0;
+  // the pool, the cascade down to the river, and foam where the water lands
+  mesh(new THREE.CircleGeometry(8, 40).rotateX(-Math.PI / 2), water, g, [POOL.x, POOL_Y, POOL.z]).renderOrder = 0;
   {
     const a = V(POOL.x, POOL_Y, POOL.z), b = V(OUTLET.x, riverY(OUTLET.z) + 0.05, OUTLET.z), d = b.clone().sub(a), n = V(-d.z, 0, d.x).normalize(), p = [], ix = [];
-    for (let i = 0; i <= 12; i++) { const u = i / 12, c = a.clone().addScaledVector(d, u), w = lerp(3.5, 2.5, u); c.y = lerp(a.y, b.y, u); p.push(c.x + n.x * w, c.y, c.z + n.z * w, c.x - n.x * w, c.y, c.z - n.z * w); if (i < 12) ix.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3); }
+    for (let i = 0; i <= 16; i++) {
+      const u = i / 16, c = a.clone().addScaledVector(d, u), w = lerp(5.5, 3.2, sm(0, 0.35, u));
+      c.y = lerp(POOL_Y, b.y, sm(0.1, 1, u)) + 0.15;
+      p.push(c.x + n.x * w, c.y, c.z + n.z * w, c.x - n.x * w, c.y, c.z - n.z * w);
+      if (i < 16) ix.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3);
+    }
     const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); cg.setIndex(ix); cg.computeVertexNormals();
     mesh(cg, water, g).renderOrder = 0;
   }
@@ -389,38 +658,108 @@ function buildWaterfall(water) {
   mesh(foamG, shaded('foam', `
     vec2 q = vFUv * 2.0 - 1.0; float r = length(q), an = atan(q.y, q.x);
     float f = rf(vec3(an * 3.0, r * 6.0 - uTime * 1.2, 5.0)) * rn(vec3(q * 9.0, uTime * 0.6));
-    diffuseColor = vec4(vec3(0.95, 0.98, 1.0) * uLight, smoothstep(1.0, 0.25, r) * smoothstep(0.15, 0.55, f + 0.35 * (1.0 - r)) * 0.85);`), g, [foot.x, POOL_Y + 0.08, foot.z + 1.5]).renderOrder = 2;
+    diffuseColor = vec4(vec3(0.95, 0.98, 1.0) * uLit, smoothstep(1.0, 0.25, r) * smoothstep(0.15, 0.55, f + 0.35 * (1.0 - r)) * 0.85);`), g, [foot.x, POOL_Y + 0.08, foot.z + 1.5]).renderOrder = 2;
   // spray billowing up from the foot
   const mist = [];
   for (let i = 0; i < 16; i++) {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: mistTex, transparent: true, depthWrite: false, opacity: 0 }));
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: mistTex, transparent: true, depthWrite: false, opacity: 0, color: 0xffffff }));
     sp.renderOrder = 3; g.add(sp); mist.push({ sp, t: i / 16, a: rand() * TAU });
   }
-  // the rainbow
-  const R = 18, bowG = new THREE.PlaneGeometry(2 * R, R).translate(0, R / 2, 0); bowG.setAttribute('fuv', bowG.attributes.uv);
-  const bow = mesh(bowG, shaded('rainbow', `
-    vec2 q = vFUv * vec2(2.0, 1.0) - vec2(1.0, 0.0);
-    float r = length(q), k = clamp((r - 0.87) / 0.13, 0.0, 1.0);                                // a thin band: violet inside, red outside
-    vec3 hue = vec3(smoothstep(0.35, 0.9, k) + 0.25 * smoothstep(0.25, 0.0, k),                // soft spectrum, red and yellow strongest
-                    smoothstep(0.15, 0.55, k) * smoothstep(1.0, 0.6, k),
-                    smoothstep(0.65, 0.1, k) * 0.85);
-    float band = smoothstep(0.84, 0.91, r) * smoothstep(1.01, 0.95, r);
-    float spray = smoothstep(0.8, 0.2, abs(q.x)) * smoothstep(0.45, 0.7, q.y);              // only where it crosses the spray, round the falls
-    spray *= 0.55 + 0.45 * rf(vec3(q * 3.0, uTime * 0.25));                                    // and patchy as it drifts
-    diffuseColor = vec4(mix(hue, vec3(0.6), 0.2) * band * spray * 0.3 * uBow, 1.0);`, { blending: THREE.AdditiveBlending, fog: false }), g, [foot.x + 1, POOL_Y, foot.z + 6]);
+  // the rainbow, on a sheet standing in the spray and turned to the viewer
+  const R = 20, bowG = new THREE.PlaneGeometry(2 * R, 1.2 * R).translate(0, 0.6 * R, 0); bowG.setAttribute('fuv', bowG.attributes.uv);
+  const bowM = shaded('rainbow', `
+    vec3 dir = normalize(vBW - cameraPosition);
+    float ang = degrees(acos(clamp(dot(dir, -uSunB), -1.0, 1.0)));
+    float k = clamp((ang - 40.6) / 1.8, 0.0, 1.0);                                              // 0 violet, 1 red
+    vec3 hue = vec3(smoothstep(0.45, 0.95, k) + 0.25 * smoothstep(0.25, 0.0, k), smoothstep(0.2, 0.55, k) * smoothstep(1.0, 0.62, k), smoothstep(0.62, 0.12, k) * 0.9);
+    float band = smoothstep(40.3, 40.8, ang) * smoothstep(42.7, 42.2, ang);
+    vec2 q = vFUv * 2.0 - 1.0;
+    float spray = smoothstep(0.95, 0.35, abs(q.x)) * smoothstep(-1.0, -0.6, q.y) * smoothstep(1.0, 0.1, q.y);
+    spray *= 0.45 + 0.55 * rf(vec3(q * 2.5, uTime * 0.2));
+    diffuseColor = vec4(mix(hue, vec3(0.6), 0.25) * band * spray * 0.55 * uBow * uLit, 1.0);`, { blending: THREE.AdditiveBlending });
+  bowM.userData.atm = true;                                                                    // light added on top: no haze over it
+  const inner = bowM.onBeforeCompile;
+  bowM.onBeforeCompile = (sh, r) => { inner(sh, r); sh.uniforms.uSunB = ATM.uSun; sh.fragmentShader = 'uniform vec3 uSunB;\n' + sh.fragmentShader; };
+  const bow = mesh(bowG, bowM, g, [foot.x + 1, POOL_Y - 2, foot.z + 4]);
   bow.renderOrder = 4;
   return {
-    group: g,
+    group: g, plume: V(foot.x + 1, POOL_Y + 8, foot.z + 4),
     face(cam) { bow.rotation.y = Math.atan2(cam.x - bow.position.x, cam.z - bow.position.z); },
-    setNight(night) { light.value = night ? 0.5 : 1; bowK.value = night ? 0.22 : 1; },
+    setLight(c, bow) { lit.value.copy(c); bowK.value = bow; },
     update(clock, dt) {
-      time.value = clock;
       for (const m of mist) {
         m.t = (m.t + dt * 0.1) % 1;
         m.sp.position.set(foot.x + Math.cos(m.a) * m.t * 7, POOL_Y + 1 + m.t * 20, foot.z + 2 + Math.abs(Math.sin(m.a)) * m.t * 5);
-        m.sp.scale.setScalar(6 + m.t * 16); m.sp.material.opacity = 0.38 * Math.sin(Math.PI * m.t) * light.value;
+        m.sp.scale.setScalar(6 + m.t * 16); m.sp.material.opacity = 0.34 * Math.sin(Math.PI * m.t);
+        m.sp.material.color.copy(lit.value);
       }
     },
+  };
+}
+
+/* ---------------------------------------------------------------- the camera's finish */
+
+// The scene is drawn in high dynamic range into a multisampled buffer; bright light then blooms
+// softly (a chain of half-size blurs added back up), and a filmic curve (ACES) maps it to the
+// screen, with a slight vignette and a whisper of grain, as a photograph would have.
+function makePost(renderer) {
+  const VS = 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+  const main = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+  const mips = [0, 1, 2, 3, 4].map(() => new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }));
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), qs = new THREE.Scene(), qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  quad.frustumCulled = false; qs.add(quad);
+  const flat = { depthTest: false, depthWrite: false };
+  const down = new THREE.ShaderMaterial(Object.assign({
+    uniforms: { tSrc: { value: null }, uTexel: { value: new THREE.Vector2() }, uThresh: { value: 0 } }, vertexShader: VS,
+    fragmentShader: `uniform sampler2D tSrc; uniform vec2 uTexel; uniform float uThresh; varying vec2 vUv;
+      void main() {
+        vec3 c = (texture2D(tSrc, vUv + uTexel * vec2(-1.0, -1.0)).rgb + texture2D(tSrc, vUv + uTexel * vec2(1.0, -1.0)).rgb
+                + texture2D(tSrc, vUv + uTexel * vec2(-1.0, 1.0)).rgb + texture2D(tSrc, vUv + uTexel * vec2(1.0, 1.0)).rgb) * 0.25;
+        if (uThresh > 0.0) { float l = max(c.r, max(c.g, c.b)); c *= max(l - uThresh, 0.0) / max(l, 1e-4); c = min(c, vec3(40.0)); }
+        gl_FragColor = vec4(c, 1.0);
+      }` }, flat));
+  const up = new THREE.ShaderMaterial(Object.assign({
+    uniforms: { tSrc: { value: null }, uTexel: { value: new THREE.Vector2() } }, vertexShader: VS,
+    fragmentShader: `uniform sampler2D tSrc; uniform vec2 uTexel; varying vec2 vUv;
+      void main() {
+        vec3 c = (texture2D(tSrc, vUv + uTexel * vec2(-1.0, 0.0)).rgb + texture2D(tSrc, vUv + uTexel * vec2(1.0, 0.0)).rgb
+                + texture2D(tSrc, vUv + uTexel * vec2(0.0, -1.0)).rgb + texture2D(tSrc, vUv + uTexel * vec2(0.0, 1.0)).rgb) * 2.0
+                + texture2D(tSrc, vUv + uTexel * vec2(-1.0, -1.0)).rgb + texture2D(tSrc, vUv + uTexel * vec2(1.0, -1.0)).rgb
+                + texture2D(tSrc, vUv + uTexel * vec2(-1.0, 1.0)).rgb + texture2D(tSrc, vUv + uTexel * vec2(1.0, 1.0)).rgb;
+        gl_FragColor = vec4(c / 12.0, 1.0);
+      }`, blending: THREE.AdditiveBlending, transparent: true }, flat));
+  const fin = new THREE.ShaderMaterial(Object.assign({
+    uniforms: { tScene: { value: main.texture }, tBloom: { value: mips[0].texture }, uBloom: { value: 0.06 }, uExposure: { value: 1 }, uVig: { value: 0.28 }, uGrain: { value: 0.018 }, uTime: { value: 0 }, uSat: { value: 1.0 }, uTint: { value: V(1, 1, 1) } },
+    vertexShader: VS,
+    fragmentShader: `uniform sampler2D tScene, tBloom; uniform float uBloom, uExposure, uVig, uGrain, uTime, uSat; uniform vec3 uTint; varying vec2 vUv;
+      float hash12(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+      void main() {
+        vec3 c = (texture2D(tScene, vUv).rgb + texture2D(tBloom, vUv).rgb * uBloom) * uExposure * uTint;
+        float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+        gl_FragColor = vec4(max(mix(vec3(l), c, uSat), 0.0), 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        vec2 q = vUv - 0.5;
+        gl_FragColor.rgb *= 1.0 - uVig * smoothstep(0.05, 0.5, dot(q * vec2(1.25, 1.0), q * vec2(1.25, 1.0)) * 1.6);
+        gl_FragColor.rgb += (hash12(gl_FragCoord.xy + fract(uTime * 7.31) * 517.0) - 0.5) * uGrain;
+      }` }, flat));
+  let W = 1, H = 1;
+  function pass(mat, target) { quad.material = mat; renderer.setRenderTarget(target); renderer.render(qs, qc); }
+  return {
+    fin: fin.uniforms, finMat: fin,
+    setSize(w, h) {
+      W = w; H = h; main.setSize(w, h);
+      mips.forEach((m, i) => m.setSize(Math.max(1, w >> (i + 1)), Math.max(1, h >> (i + 1))));
+    },
+    render(scene, camera, t) {
+      renderer.setRenderTarget(main); renderer.render(scene, camera);
+      down.uniforms.tSrc.value = main.texture; down.uniforms.uTexel.value.set(1 / W, 1 / H); down.uniforms.uThresh.value = 1.0; pass(down, mips[0]);
+      down.uniforms.uThresh.value = 0;
+      for (let i = 1; i < mips.length; i++) { down.uniforms.tSrc.value = mips[i - 1].texture; down.uniforms.uTexel.value.set(1 / mips[i - 1].width, 1 / mips[i - 1].height); pass(down, mips[i]); }
+      for (let i = mips.length - 1; i > 0; i--) { up.uniforms.tSrc.value = mips[i].texture; up.uniforms.uTexel.value.set(1 / mips[i].width, 1 / mips[i].height); pass(up, mips[i - 1]); }
+      fin.uniforms.uTime.value = t; pass(fin, null);
+    },
+    dispose() { main.dispose(); mips.forEach(m => m.dispose()); [down, up, fin].forEach(m => m.dispose()); quad.geometry.dispose(); },
   };
 }
 
@@ -709,50 +1048,49 @@ const S = (...ps) => Object.assign({}, ...ps);
 
 export function start(canvas, opts = {}) {
   const small = Math.min(innerWidth, innerHeight) < 600;
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
-  let dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
-  renderer.setPixelRatio(dpr);
-  renderer.setClearColor(0x000000, 0);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: false, powerPreference: 'high-performance' });
+  let dpr = 1, quality = 1;
+  renderer.setClearColor(0x000000, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const post = makePost(renderer);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xdcd6d2, 45, 1250);                                 // aerial haze: the far rim fades and cools
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 2600);
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 40000);
   const tanH = Math.tan(THREE.MathUtils.degToRad(17.5));
 
-  // morning light: a soft key from the viewer's left, the low sun ahead over the sea
-  const hemi = new THREE.HemisphereLight(0xdfe8f4, 0x7a5a40, 1.05); scene.add(hemi);   // blue skylight fills the shade
-  const key = new THREE.DirectionalLight(0xffe6c8, 2.3); key.position.set(-30, 40, 40); scene.add(key);
-  // the key light casts soft shadows over the garden (trees, café, arch, bench, wall)
-  key.castShadow = true; key.shadow.mapSize.setScalar(small ? 1024 : 2048);
-  Object.assign(key.shadow.camera, { left: -75, right: 75, top: 45, bottom: -45, near: 1, far: 160 });
-  key.shadow.bias = -0.0006; key.shadow.normalBias = 0.04; key.shadow.radius = 3;
-  const sunL = new THREE.DirectionalLight(0xffb878, 1.6); sunL.position.set(300, 60, -900); scene.add(sunL);
+  // the photo-scanned textures (Poly Haven, CC0); nothing is drawn until they have arrived
+  const T = {}, an = Math.min(8, renderer.capabilities.getMaxAnisotropy()), loader = new THREE.TextureLoader();
+  const texturesReady = Promise.all(['cliff', 'rocks', 'grass', 'dirt', 'path', 'wall', 'plaster', 'roof', 'planks', 'bark'].flatMap(n => ['_d', '_n'].map(k =>
+    loader.loadAsync(TEX(n + k)).then(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = an; if (k === '_d') t.colorSpace = THREE.SRGBColorSpace; T[n + k] = t; }))));
 
-  /* sky band, sun, clouds */
-  const skyMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, fog: false });
-  const skyTex = night => canvasTex(4, 256, (c, w, h) => {
-    const g = c.createLinearGradient(0, 0, 0, h);
-    if (night) { g.addColorStop(0, 'rgba(30,24,60,0)'); g.addColorStop(0.55, 'rgba(70,46,96,.55)'); g.addColorStop(0.85, 'rgba(196,108,110,.85)'); g.addColorStop(1, 'rgba(240,160,110,1)'); }
-    else { g.addColorStop(0, 'rgba(120,166,222,0)'); g.addColorStop(0.3, 'rgba(126,172,224,.6)'); g.addColorStop(0.58, 'rgba(176,204,232,.95)'); g.addColorStop(0.8, 'rgba(226,224,222,1)'); g.addColorStop(1, 'rgba(250,228,200,1)'); }
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-  });
-  const skyTexes = [skyTex(false), skyTex(true)];
-  const sky = mesh(new THREE.PlaneGeometry(6000, 900), skyMat, scene, [0, 150, -2300]); sky.renderOrder = -10;
-  const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, 'rgba(255,252,236,1)'], [0.12, 'rgba(255,240,200,1)'], [0.3, 'rgba(255,200,130,.45)'], [1, 'rgba(255,170,100,0)']]), fog: false, transparent: true, depthWrite: false }));
-  sun.position.set(560, 12, -2200); sun.scale.setScalar(520); sun.renderOrder = -9; scene.add(sun);
-  const clouds = [];
-  for (let i = 0; i < 9; i++) {
-    const c = new THREE.Sprite(new THREE.SpriteMaterial({ map: mistTex, fog: false, transparent: true, depthWrite: false, color: 0xffffff, opacity: 0.85 }));
-    c.position.set((rand() * 2 - 1) * 1400, 110 + rand() * 260, -1900 - rand() * 200); c.scale.set(700 + rand() * 600, 180 + rand() * 120, 1);
-    c.renderOrder = -8; scene.add(c); clouds.push({ c, v: 3 + rand() * 5 });
+  // One sun, low in the west behind us on the right. It is placed so that, seen from here, the
+  // waterfall's spray lies on the rainbow (about 41.5° from the point opposite the sun).
+  const sunAt = (az, el) => V(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+  const D2R = Math.PI / 180, SUN_EL = 8 * D2R, fall = fallPath(), plume = fall[fall.length - 1].clone().add(V(1, 8, 4));
+  let sunAz = 130 * D2R;
+  {
+    const w = plume.clone().sub(V(0, 12, 38)).normalize(); let best = 9;
+    for (let az = 95; az <= 175; az += 0.25) { const e = Math.abs(Math.acos(clamp(-sunAt(az * D2R, SUN_EL).dot(w), -1, 1)) - 41.5 * D2R); if (e < best) { best = e; sunAz = az * D2R; } }
   }
+  const SUN_DAY = sunAt(sunAz, SUN_EL), SUN_NIGHT = sunAt(sunAz, -5 * D2R), MOON = sunAt(sunAz - Math.PI, 6.5 * D2R);
+  const sunLight = new THREE.DirectionalLight(0xffffff, 3);
+  sunLight.castShadow = true; sunLight.shadow.mapSize.setScalar(small ? 1024 : 2048);
+  Object.assign(sunLight.shadow.camera, { left: -72, right: 72, top: 34, bottom: -18, near: 1, far: 500 });
+  sunLight.shadow.bias = -0.0004; sunLight.shadow.normalBias = 0.05; sunLight.shadow.radius = 2;
+  sunLight.target.position.set(0, 0, -2); scene.add(sunLight, sunLight.target);
+  const hemi = new THREE.HemisphereLight(0xbfd2ee, 0x6a5040, 0.2); scene.add(hemi);       // a touch of fill for the toon-shaded parts
+
+  /* the sky, and the light it sheds (an environment map made from it) */
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(20000, 48, 24), skyMaterial(false));
+  sky.renderOrder = -100; sky.frustumCulled = false; scene.add(sky);
+  const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 48, 24), skyMaterial(true)));
+  const pmrem = new THREE.PMREMGenerator(renderer), envs = {};
 
   /* the canyon, the river and the sea */
-  const canyon = buildCanyon(small); canyon.renderOrder = 1; scene.add(canyon);
-  const water = waterMaterial(0x2c6a72), seaWater = waterMaterial(0x1d5878, 0.4, water.userData);   // a greener river, a deep blue sea
-  const sea = mesh(new THREE.PlaneGeometry(6000, 2600).rotateX(-Math.PI / 2), seaWater, scene, [0, -41, -1500]); sea.renderOrder = 0;
+  const canyon = buildCanyon(small, SUN_DAY, T); canyon.mesh.renderOrder = 1; scene.add(canyon.mesh);
+  const water = waterMaterial('river', canyon.hmap), seaWater = waterMaterial('sea', canyon.hmap);
+  const sea = mesh(new THREE.PlaneGeometry(80000, 40000).rotateX(-Math.PI / 2), seaWater, scene, [0, -41, -20300]); sea.renderOrder = 0; sea.frustumCulled = false;
   {
     const pts = []; for (let z = -20; z > -460; z -= 10) pts.push(V(riverX(z), riverY(z), z));
     const curve = new THREE.CatmullRomCurve3(pts), segs = 120, g = new THREE.BufferGeometry(), p = [], ix = [];
@@ -791,10 +1129,10 @@ export function start(canvas, opts = {}) {
       const x = p.getX(i), z = p.getZ(i), edge = rimZ(x), drop = sm(edge, edge - 4, z);
       p.setY(i, -drop * 14 + (1 - drop) * 0.15 * nz(x * 0.3, 0, z * 0.3));
       const k = mix(mix(mix(mix(g1, g2, nz(x * 0.15, 1, z * 0.15) * 0.5 + 0.5), g3, sm(0.3, 0.9, nz(x * 0.4, 2, z * 0.4)) * 0.5), dry, sm(0.25, 0.7, fbm(x * 0.06 + 9, z * 0.09, 3)) * 0.45), rock, sm(0.02, 0.3, drop));
-      cols.push(k.r, k.g, k.b, 1 - sm(6, 17, z));
+      cols.push(k.r, k.g, k.b);
     }
-    lawn.setAttribute('color', new THREE.Float32BufferAttribute(cols, 4)); lawn.computeVertexNormals();
-    const ground = mesh(lawn, new THREE.MeshStandardMaterial({ map: grassTex(), vertexColors: true, transparent: true, roughness: 1 }), world); ground.renderOrder = -2; ground.receiveShadow = true;
+    lawn.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); lawn.computeVertexNormals();
+    const ground = mesh(lawn, new THREE.MeshStandardMaterial({ map: grassTex(), vertexColors: true, roughness: 1 }), world); ground.renderOrder = -2; ground.receiveShadow = true;
   }
   // blades of grass
   {
@@ -1036,12 +1374,15 @@ export function start(canvas, opts = {}) {
   const obstacles = [];
   function resize() {
     const w = innerWidth, h = innerHeight;
-    renderer.setSize(w, h, false);
+    dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5, Math.sqrt(2.6e6 / (w * h))) * quality;   // at most ~2.6 megapixels
+    renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+    const db = renderer.getDrawingBufferSize(new THREE.Vector2()); post.setSize(db.x, db.y);
     aspect = w / h; camera.aspect = aspect;
     camK = Math.max(1, Math.pow(1.45 / aspect, 0.65));
     camera.position.set(0, 12 * camK, 38 * camK);                                   // high enough to look down into the canyon
     camera.lookAt(0, 12 * camK - 38 * camK * Math.tan(THREE.MathUtils.degToRad(6)), 0);
-    camera.updateProjectionMatrix(); waterfall.face(camera.position);
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld(); ATM.uCamWorld.value.copy(camera.matrixWorld); waterfall.face(camera.position);
+    sunLight.position.copy(sunLight.target.position).addScaledVector(SUN_DAY, 250);
     const narrow = aspect < 1, hw = halfWAt(-9);
     treeL.tree.position.set(-hw * 0.97, 0, -10.5);                                   // at the edges, framing the view and clear of the text
     treeR.tree.position.set(hw * 0.97, 0, -11);
@@ -1415,8 +1756,7 @@ export function start(canvas, opts = {}) {
       for (const e of r.ears) { e.userData.k = (e.userData.k || 0) * Math.exp(-dt * 6); e.rotation.x = -0.35 + 0.3 * Math.sin(clock * 30) * e.userData.k; }
       r.rb.position.copy(r.pos); r.rb.rotation.y = r.yaw;
     }
-    water.userData.time.value = clock; waterfall.update(clock, dt);
-    for (const c of clouds) { c.c.position.x += c.v * dt; if (c.c.position.x > 1600) c.c.position.x = -1600; }
+    ATM.uTime.value = clock; waterfall.update(clock, dt);
     for (const b of birds) {
       const a = clock * b.sp + b.ph;
       b.b.position.set(b.cx + Math.cos(a) * b.rad, b.y + Math.sin(a * 2) * 2, b.cz + Math.sin(a) * b.rad * 0.5);
@@ -1447,44 +1787,62 @@ export function start(canvas, opts = {}) {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
     step(dt);
-    renderer.render(scene, camera);
+    post.render(scene, camera, clock);
     if (!ready) { ready = true; opts.onReady && opts.onReady(); }
     slow = slow * 0.97 + (dt > 0.034 ? 1 : 0) * 0.03;
-    if (slow > 0.6 && dpr > 1) { dpr = 1; renderer.setPixelRatio(1); resize(); slow = 0; }
+    if (slow > 0.6 && quality > 0.55) { quality *= 0.8; resize(); slow = 0; }                   // draw fewer pixels first
     else if (slow > 0.8) { pause(); opts.onSlow && opts.onSlow(); }
   }
-  function play() { if (running || document.hidden) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
+  let loaded = false, stopped = false;
+  function play() { if (running || document.hidden || !loaded || stopped) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
   function pause() { running = false; cancelAnimationFrame(raf); }
   const onVis = () => (document.hidden ? pause() : play());
   document.addEventListener('visibilitychange', onVis);
 
+  // Two looks. Light theme: golden hour, the sun low behind us, the canyon glowing, a rainbow in the
+  // waterfall's spray. Dark theme: the blue hour after sunset, the café and the lights along the wall
+  // lit, the first stars, and the full moon rising over the far rim opposite where the sun went down.
   function setTheme(t) {
-    const night = t !== 'light';
-    scene.fog.color.set(night ? 0x3a2f4a : 0xdcd6d2);
-    water.userData.sky.value.set(night ? 0x6a4a6e : 0x8fb0cf);
-    renderer.toneMappingExposure = night ? 0.9 : 1.0;
-    skyMat.map = skyTexes[night ? 1 : 0]; skyMat.needsUpdate = true;
-    hemi.color.set(night ? 0x9a8ac8 : 0xdfe8f4); hemi.groundColor.set(night ? 0x2a1c22 : 0x7a5a40); hemi.intensity = night ? 0.8 : 1.05;
-    key.color.set(night ? 0xd0c0ff : 0xffe6c8); key.intensity = night ? 1.2 : 2.3;
-    sunL.color.set(night ? 0xff8a6a : 0xffb878); sunL.intensity = night ? 1.2 : 1.6;
-    sun.material.opacity = night ? 0.75 : 1;
-    for (const c of clouds) c.c.material.color.set(night ? 0x8a5a7a : 0xffffff);
-    lightsMat.emissiveIntensity = night ? 2.4 : 0.2; waterfall.setNight(night);
+    const night = t !== 'light', s = night ? SUN_NIGHT : SUN_DAY;
+    ATM.uSun.value.copy(s); SKY.uNight.value = night ? 1 : 0; SKY.uMoon.value.copy(MOON); SKY.uCover.value = night ? 0.26 : 0.34;
+    const tint = sunTint(SUN_DAY), tmax = Math.max(tint.r, tint.g, tint.b);
+    if (night) {
+      ATM.uHazeCol.value.setRGB(0.040, 0.046, 0.095); ATM.uHazeSun.value.setRGB(0.22, 0.10, 0.05);
+      SKY.uGround.value.setRGB(0.008, 0.008, 0.012);
+      sunLight.intensity = 0; hemi.intensity = 0.04;
+      waterfall.setLight(new THREE.Color(0.05, 0.06, 0.09), 0);
+      post.fin.uExposure.value = 3.0; post.fin.uTint.value.set(0.96, 0.98, 1.06);
+    } else {
+      const away = skyRad(V(0, 0.035, -1).normalize(), s), toward = skyRad(V(s.x, 0.035, s.z).normalize(), s);
+      ATM.uHazeCol.value.copy(away); ATM.uHazeSun.value.copy(toward);
+      SKY.uGround.value.setRGB(0.13, 0.09, 0.06);
+      sunLight.color.copy(tint).multiplyScalar(1 / tmax); sunLight.intensity = 4.2 * tmax; hemi.intensity = 0.15;
+      waterfall.setLight(sunLight.color.clone().multiplyScalar(sunLight.intensity * 0.16).add(away.clone().multiplyScalar(0.8)), 1);
+      post.fin.uExposure.value = 1.0; post.fin.uTint.value.set(1.0, 0.99, 0.97);
+    }
+    scene.environment = envs[night] || (envs[night] = pmrem.fromScene(envScene, 0.02).texture);
+    lightsMat.emissiveIntensity = night ? 2.4 : 0.2;
     C0.bulbM.emissiveIntensity = night ? 2.6 : 0.25; C0.glass.emissiveIntensity = night ? 1.6 : 0.5; C0.light.intensity = night ? 18 : 0;
   }
   setTheme(opts.theme);
-  play();
+  texturesReady.then(() => {
+    if (stopped) return;
+    scene.traverse(o => { if (o.material) [].concat(o.material).forEach(atmos); });          // haze on everything
+    loaded = true; play();
+  }, () => { if (!stopped) opts.onSlow && opts.onSlow(); });
 
   return {
     setTheme,
-    debug: { camera, scene, renderer, step, A, R, run: name => { director = life(name === 'enter' ? enter : name === 'idle' ? function* () { for (;;) yield; } : name === 'pick' ? pickRose : name === 'kiss' ? butterflyKiss : name === 'bench' ? sitBench : ACTS[name][0]); } },
+    debug: { ready: texturesReady, post, ATM, SKY, setTheme, camera, scene, renderer, step, A, R, run: name => { director = life(name === 'enter' ? enter : name === 'idle' ? function* () { for (;;) yield; } : name === 'pick' ? pickRose : name === 'kiss' ? butterflyKiss : name === 'bench' ? sitBench : ACTS[name][0]); } },
     stop() {
       pause(); save();
       window.removeEventListener('pagehide', save);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVis);
+      stopped = true;
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+      post.dispose(); pmrem.dispose(); Object.values(envs).forEach(e => e.dispose());
       renderer.dispose();
     },
   };
