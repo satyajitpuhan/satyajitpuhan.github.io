@@ -188,12 +188,12 @@ Make sure GitHub notifications for this repository reach your email (Settings �
 ## The companions
 
 A companion lives behind the content on every page. The top-bar companion menu offers
-Dragon, Jade dragon (Codex), Lone wolf, and Off. The choice is remembered.
-Wishes (both its Claude and its Codex version), Odisha at sunset, Sunrise, Peacock, Kung fu panda,
-Minion mayhem and Journey are no longer in the menu, but their files are kept (`garden.js`,
-`wishes-canyon.js`, `odisha-evening.js`, `sunrise.js`, `peacock.js`, `panda.js`, `field.js`,
-`journey.js`); to bring one back, copy its button back into `templates/partials/nav.html`. A visitor
-whose saved choice is one of them gets the Dragon.
+Dragon, Lone wolf, and Off. The choice is remembered.
+Wishes (both its Claude and its Codex version), Odisha at sunset, Jade dragon (Codex), Sunrise,
+Peacock, Kung fu panda, Minion mayhem and Journey are no longer in the menu, but their files are kept
+(`garden.js`, `wishes-canyon.js`, `odisha-evening.js`, `jade-dragon.js`, `sunrise.js`, `peacock.js`,
+`panda.js`, `field.js`, `journey.js`); to bring one back, copy its button back into
+`templates/partials/nav.html`. A visitor whose saved choice is one of them gets the Dragon.
 The 👁️ button after the language switch hides the whole page so only the companion behind it
 is left; the "Show the page" button in the corner, or Esc, brings the page back.
 
