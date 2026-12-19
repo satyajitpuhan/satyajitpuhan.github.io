@@ -38,7 +38,7 @@
 html[lang="or"] :is(.bench,.lab-spread) .caption { font: 500 .92rem/1.6 var(--font-or); }
 
 /* ---------- Curve Fit Bench --------------------------------------------- */
-.bench { margin-top: clamp(42px,6vw,74px); }
+.bench { margin-top: clamp(28px,3.5vw,48px); }
 .bench__link {
   position: relative; display: grid; grid-template-columns: minmax(0,1fr) 45%; gap: 8%; align-items: center;
   padding: clamp(26px,4.25vw,62px); border-radius: 12px;
@@ -104,9 +104,9 @@ html[lang="or"] :is(.bench,.lab-spread) .caption { font: 500 .92rem/1.6 var(--fo
 
 /* ---------- Homepage lab section ---------------------------------------- */
 .lab-spread {
-  overflow: hidden; margin-block: clamp(80px,10vw,140px);
+  overflow: hidden; margin-block: 0;
 }
-.lab-spread .wrap { display: grid; align-items: center; grid-template-columns: 44% 52%; gap: 4%; padding-block: clamp(48px,6vw,80px); }
+.lab-spread .wrap { display: grid; align-items: center; grid-template-columns: 44% 52%; gap: 4%; padding-block: clamp(4px,1vw,14px); }
 .lab-spread h2 { margin-top: 18px; color: var(--ink); }
 html[lang="en"] .lab-spread h2 { font: 570 clamp(2.6rem,4.65vw,4.45rem)/1.06 var(--font-display); letter-spacing: -.06em; }
 html[lang="or"] .lab-spread h2 { font: 600 clamp(2rem,4.3vw,3.4rem)/1.35 var(--font-or); }
