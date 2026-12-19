@@ -9,6 +9,28 @@
 
   <div class="wrap hero__inner">
     <div class="hero__text reveal">
+      {#- Time lived since 26 Oct 1996, counted in Taiwan's calendar date; filled in by the script below. -#}
+      <p class="life-count" data-life hidden><span class="life-count__dot" aria-hidden="true"></span><span data-life-text></span></p>
+      <script>
+      (function(){
+        var box=document.querySelector('[data-life]'); if(!box||!window.Intl) return;
+        var or=document.documentElement.lang==='or', out=box.querySelector('[data-life-text]');
+        var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'numeric',day:'numeric'});
+        function part(parts,t){for(var i=0;i<parts.length;i++)if(parts[i].type===t)return +parts[i].value;}
+        function unit(n,one,many){return '<b>'+n+'</b> '+(n===1?one:many);}
+        function draw(){
+          var p=fmt.formatToParts(new Date()), Y=part(p,'year'), M=part(p,'month'), D=part(p,'day');
+          var y=Y-1996, m=M-10, d=D-26;
+          if(d<0){ m--; d+=new Date(Date.UTC(Y,M-1,0)).getUTCDate(); }
+          if(m<0){ y--; m+=12; }
+          out.innerHTML = or
+            ? 'ଜୀବନର <b>'+y+'</b> ବର୍ଷ · <b>'+m+'</b> ମାସ · <b>'+d+'</b> ଦିନ'
+            : 'Lived '+unit(y,'year','years')+' · '+unit(m,'month','months')+' · '+unit(d,'day','days');
+          box.hidden=false;
+        }
+        draw(); setInterval(draw,60000);
+      })();
+      </script>
       <p class="eyebrow eyebrow--plain">{% if lang == 'or' %}ଆକାଡେମିଆ ସିନିକା · ତାଇପେ{% else %}Institute of Physics · Academia Sinica · Taipei{% endif %}</p>
 
       <h1 class="h-hero">

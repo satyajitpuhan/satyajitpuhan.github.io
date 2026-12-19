@@ -1017,6 +1017,25 @@ html[lang="or"] h1, html[lang="or"] h2 { font-family: var(--font-or); letter-spa
 .hero__portrait::before { border-color: transparent; background: var(--grad); opacity: .55; filter: blur(18px); inset: -6px; }
 .hero__portrait img { border-color: color-mix(in srgb, var(--ink) 18%, transparent); }
 
+/* time lived, above the hero eyebrow */
+.life-count {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 5px 14px 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
+}
+.life-count[hidden] { display: none; }
+html[lang="or"] .life-count { font-family: var(--font-or); font-size: .86rem; letter-spacing: .02em; text-transform: none; }
+.life-count b {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0; font-variant-numeric: tabular-nums;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.life-count__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .life-count__dot { animation: life-beat 1.6s ease-in-out infinite; }
+  @keyframes life-beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.35); } 28% { transform: scale(1); } 42% { transform: scale(1.25); } }
+}
+
 /* live Taiwan clock above the motto */
 .tw-clock { position: relative; z-index: 3; width: min(100%, 430px); margin: 0 0 14px; text-align: center; }
 .tw-clock[hidden] { display: none; }
