@@ -2,7 +2,13 @@
 {%- set a = config.extra.address -%}
 <section class="section" id="contact">
   <div class="wrap">
-    <div class="grid contact-layout">
+    <div class="sec-head sec-head--center reveal">
+      <p class="eyebrow" style="justify-content:center">{{ trans(key='get_in_touch', lang=lang) }}</p>
+      <h2 class="h-1">{{ trans(key='contact_me', lang=lang) }}</h2>
+      <p>{% if lang == 'or' %}ଗବେଷଣା ସହଯୋଗ, ଆଲୋଚନା କିମ୍ବା ପ୍ରଶ୍ନ ପାଇଁ ଲେଖନ୍ତୁ।{% else %}Questions about a paper, an invitation to speak, or a collaboration — write any time.{% endif %}</p>
+    </div>
+
+    <div class="grid" style="grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start">
       <div class="reveal">
         <div class="contact-line">
           <span class="contact-line__icon">{{ ic::ui(name="pin") }}</span>

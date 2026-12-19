@@ -1,34 +1,73 @@
-{% set odia = lang == 'or' %}
-<footer class="colophon">
+{% import 'partials/icons.html' as ic %}
+{%- set home_url = get_url(path='/', lang=lang) -%}
+
+<footer class="footer">
   <div class="wrap">
-    <div class="colophon__grid">
+    <div class="footer__grid">
       <div>
-        <a class="colophon__action" href="{{ get_url(path='contact/',lang=lang,trailing_slash=true) }}">{% if odia %}ଯୋଗାଯୋଗ{% else %}Get in touch{% endif %} ↗</a>
-        <a href="mailto:puhansatyajit@gmail.com">puhansatyajit@gmail.com</a>
-        <p>{{ config.extra.address.address }}</p>
+        <a class="brand" href="{{ home_url }}" style="margin-bottom:16px">
+          <span class="brand__mark" aria-hidden="true">SP</span>
+          <span class="brand__text">
+            <span class="brand__name">{{ config.title }}</span>
+            <span class="brand__role">{% if lang == 'or' %}ଆକାଡେମିଆ ସିନିକା{% else %}Academia Sinica, Taipei{% endif %}</span>
+          </span>
+        </a>
+        <p class="muted" style="max-width:44ch;font-size:.9rem;margin-top:14px">
+          {{ config.description | striptags | truncate(length=180) }}
+        </p>
+
+        <a class="btn btn--inspire btn--sm" style="margin-top:18px"
+           href="{{ config.extra.inspire_author_url }}">
+          {{ ic::social(name="inspire") }}
+          <span>{% if lang == 'or' %}INSPIRE-HEP ପ୍ରୋଫାଇଲ୍{% else %}INSPIRE-HEP profile{% endif %}</span>
+        </a>
       </div>
+
       <div>
-        <h2 class="caption">{% if odia %}ପୃଷ୍ଠା{% else %}Explore{% endif %}</h2>
+        <h2 class="footer__h">{% if lang == 'or' %}ପୃଷ୍ଠା{% else %}Explore{% endif %}</h2>
         <ul>
           {% for item in config.extra.menus %}
-            <li><a href="{{ get_url(path=item.url | trim_start_matches(pat='/'), lang=lang, trailing_slash=true) }}">{{ trans(key=item.name, lang=lang) }}</a></li>
+            {%- set url = item.url -%}
+            {%- if url is starting_with("#") -%}{%- set url = home_url ~ url -%}
+            {%- elif url is starting_with("/") -%}{%- set url = get_url(path=url, lang=lang) -%}{%- endif -%}
+            <li><a href="{{ url }}">{{ trans(key=item.name, lang=lang) }}</a></li>
           {% endfor %}
-          <li><a href="{{ get_url(path='news/',lang=lang,trailing_slash=true) }}">{% if odia %}ସମ୍ବାଦ{% else %}News{% endif %}</a></li>
-          <li><a href="{{ get_url(path='collaborators/',lang=lang,trailing_slash=true) }}">{% if odia %}ସହଯୋଗୀ{% else %}Collaborators{% endif %}</a></li>
         </ul>
       </div>
+
       <div>
-        <h2 class="caption">{% if odia %}ପ୍ରୋଫାଇଲ୍{% else %}Profiles{% endif %}</h2>
+        <h2 class="footer__h">{% if lang == 'or' %}ଗବେଷଣା ପ୍ରୋଫାଇଲ୍{% else %}Research profiles{% endif %}</h2>
         <ul>
           {% for s in config.extra.socials %}
-            <li><a href="{{ s.url }}">{{ s.name }} ↗</a></li>
+            {% if s.icon in ["inspire","scholar","orcid","researchgate","github"] %}
+              <li><a href="{{ s.url }}">{{ s.name }} ↗</a></li>
+            {% endif %}
           {% endfor %}
         </ul>
       </div>
+
+      <div>
+        <h2 class="footer__h">{{ trans(key='contact', lang=lang) }}</h2>
+        <ul>
+          <li><a href="mailto:puhansatyajit@gmail.com">puhansatyajit@gmail.com</a></li>
+          <li><span class="muted" style="font-size:.89rem">{{ config.extra.address.address }}</span></li>
+        </ul>
+        <div class="socials" style="margin-top:16px">
+          {% for s in config.extra.socials %}
+            <a class="social" href="{{ s.url }}" aria-label="{{ s.name }}" title="{{ s.name }}">{{ ic::social(name=s.icon) }}</a>
+          {% endfor %}
+        </div>
+      </div>
     </div>
-    <div class="colophon__end">
+
+    <div class="footer__bottom">
       <span>{{ trans(key='copyright', lang=lang) }}</span>
-      <span lang="la">Veni, vidi, vici</span>
     </div>
+    <p class="signoff">
+      <span class="signoff__rule" aria-hidden="true"></span>
+      <span class="signoff__text" lang="la">Veni, vidi, vici</span>
+      <span class="signoff__rule" aria-hidden="true"></span>
+    </p>
   </div>
+  <div class="footer__sig" aria-hidden="true">{{ config.title }}</div>
 </footer>

@@ -6,7 +6,7 @@
   <div class="wrap">
     <nav class="crumbs">
       <a href="{{ get_url(path='/', lang=lang) }}">{{ trans(key='home', lang=lang) }}</a> ›
-      <a href="{{ get_url(path='blog/', lang=lang, trailing_slash=true) }}">{{ trans(key='blog', lang=lang) }}</a>
+      <a href="{{ get_url(path='/blog/', lang=lang) }}">{{ trans(key='blog', lang=lang) }}</a>
     </nav>
     <h1 class="h-1">{{ page.title }}</h1>
     <p class="card__meta" style="margin-top:12px">{{ page.date | date(format=config.extra.date_format) }}</p>

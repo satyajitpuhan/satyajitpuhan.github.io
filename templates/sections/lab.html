@@ -25,7 +25,7 @@
       </a>
       {% endfor %}
     </div>
-    <p class="center" style="margin-top:28px"><a class="btn btn--ghost" href="{{ get_url(path='visualizations/', lang=lang, trailing_slash=true) }}">{% if lang == 'or' %}ସମସ୍ତ {{ data.viz | length + 1 }} ଭିଜୁଆଲାଇଜେସନ୍{% else %}All {{ data.viz | length + 1 }} visualizations{% endif %} →</a></p>
+    <p class="center" style="margin-top:28px"><a class="btn btn--ghost" href="{{ get_url(path='/visualizations/', lang=lang) }}">{% if lang == 'or' %}ସମସ୍ତ {{ data.viz | length + 1 }} ଭିଜୁଆଲାଇଜେସନ୍{% else %}All {{ data.viz | length + 1 }} visualizations{% endif %} →</a></p>
   </div>
   {% include "partials/viz-viewer.html" %}
 </section>

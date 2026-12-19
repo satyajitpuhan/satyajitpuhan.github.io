@@ -1,47 +1,86 @@
 {% import 'partials/icons.html' as ic %}
-{% set stats = load_data(path="static/data/inspire-stats.json") %}
-<section class="cover wrap" id="home" aria-labelledby="cover-name">
-  <div class="cover__spread">
-    <div class="cover__bio">
-      <p class="caption discipline">{% if od %}ତାତ୍ତ୍ୱିକ କଣିକା ପଦାର୍ଥବିଜ୍ଞାନୀ{% else %}Theoretical particle physicist{% endif %}</p>
-      <h1 id="cover-name">{% if od %}ସତ୍ୟଜିତ<br>ପୁହାଣ{% else %}Satyajit<br>Puhan{% endif %}<span>.</span></h1>
-      <p class="cover__text">{% if od %}ମୁଁ ତାଇପେର ଆକାଡେମିଆ ସିନିକାରେ ପୋଷ୍ଟଡକ୍ଟୋରାଲ୍ ଗବେଷକ। ମୁଁ କ୍ୱାର୍କ ଓ ଗ୍ଲୁଅନ୍‌ର ଗତି ଏବଂ ହାଡ୍ରନ୍‌ର ଗଠନ ଅଧ୍ୟୟନ କରେ।{% else %}I’m a postdoctoral researcher at <strong>Academia Sinica</strong> in Taipei. I study how quarks and gluons move and interact inside hadrons.{% endif %}</p>
-      <div class="cover__actions">
-        <a class="btn btn--primary" href="{{ get_url(path='research/',lang=lang,trailing_slash=true) }}">{% if od %}ଗବେଷଣା{% else %}Explore research{% endif %} {{ ic::ui(name="arrow") }}</a>
-        <a class="ink-link" href="{{ get_url(path='files/CV_Satyajit_Puhan.pdf') }}" download>{% if od %}CV ଡାଉନଲୋଡ୍{% else %}Download CV{% endif %} {{ ic::ui(name="download") }}</a>
+{%- set d = load_data(path="static/sections/home/" ~ lang ~ ".toml", required=false) -%}
+{%- set stats = load_data(path="static/data/inspire-stats.json", required=false) -%}
+{%- set pubs = get_section(path="portfolio/_index.md", lang=lang) -%}
+
+<section class="hero" id="home">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__grid-lines" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__text reveal">
+      <p class="eyebrow eyebrow--plain">{% if lang == 'or' %}ଆକାଡେମିଆ ସିନିକା · ତାଇପେ{% else %}Institute of Physics · Academia Sinica · Taipei{% endif %}</p>
+
+      <h1 class="h-hero">
+        {% if lang == 'or' %}<span class="sr-only">ନମସ୍କାର, ମୁଁ </span>ସତ୍ୟଜିତ <em>ପୁହାଣ</em>
+        {% else %}<span class="sr-only">Hello, I am </span>Satyajit <em>Puhan</em>{% endif %}
+      </h1>
+
+      <p class="hero__role">
+        {% if lang == 'or' %}<strong>ପୋଷ୍ଟଡକ୍ଟୋରାଲ୍ ଗବେଷକ</strong> — ହାଡ୍ରନ୍ ଗଠନ ଓ ଲାଇଟ୍-ଫ୍ରଣ୍ଟ QCD{% else %}<strong>Postdoctoral Researcher</strong> — hadron structure &amp; light-front QCD{% endif %}
+      </p>
+
+      <p class="hero__desc">
+        {% if lang == 'or' %}
+          ମୁଁ ପାଇଅନ୍, କାଅନ୍ ଓ ଭାରୀ ମେସନ୍‌ର ଅନ୍ତର୍ନିହିତ ଗଠନ — TMD, GPD ଓ ଫର୍ମ ଫ୍ୟାକ୍ଟର୍ ମାଧ୍ୟମରେ ଅଧ୍ୟୟନ କରେ। NIT ଜାଲନ୍ଧରରେ ୨ ଏପ୍ରିଲ ୨୦୨୬ରେ ପିଏଚ୍‌ଡି ଡିଫେଣ୍ଡ କରିଛି।
+        {% else %}
+          I map the inside of hadrons — pions, kaons, ρ mesons and quarkonia — using transverse-momentum-dependent and generalized parton distributions, form factors and light-front dynamics. PhD defended at NIT Jalandhar on 2 April 2026; now continuing that work at Academia Sinica.
+        {% endif %}
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{{ get_url(path='/portfolio/', lang=lang) }}">
+          {% if lang == 'or' %}ପ୍ରକାଶନ ଦେଖନ୍ତୁ{% else %}Browse publications{% endif %} {{ ic::ui(name="arrow") }}
+        </a>
+        <a class="btn btn--inspire" href="{{ config.extra.inspire_author_url }}" aria-label="{% if lang == 'or' %}INSPIRE-HEP ପ୍ରୋଫାଇଲ୍ (ନୂଆ ଟ୍ୟାବ୍){% else %}INSPIRE-HEP profile (opens INSPIRE-HEP){% endif %}">
+          {{ ic::social(name="inspire") }}
+          <span>INSPIRE-HEP</span>
+          {{ ic::ui(name="external") }}
+        </a>
+        <a class="btn btn--ghost" href="{{ get_url(path='/contact/', lang=lang) }}">{{ trans(key='contact_me', lang=lang) }}</a>
       </div>
-    </div>
-    <figure class="forms" data-forms>
-      <div class="forms__plate">
-        <img src="{{ get_url(path='images/hero/trefoil.png') }}" alt="" width="680" height="560" fetchpriority="high">
-        <canvas width="1360" height="1120" role="img" aria-describedby="form-title"
-                aria-label="{% if od %}ଘୂରାଇବାକୁ ଟାଣନ୍ତୁ କିମ୍ବା ତୀର କୀ ବ୍ୟବହାର କରନ୍ତୁ{% else %}Mathematical art. Drag or use the arrow keys to rotate. Home resets the view.{% endif %}"></canvas>
-        <i aria-hidden="true"></i><i aria-hidden="true"></i>
+
+      <div class="hero__metrics">
+        <div class="stats" id="stats">
+          <div class="stat">
+            <div class="stat__num" data-stat="papers" data-count="{{ stats.papers | default(value=pubs.pages | length) }}">{{ stats.papers | default(value=pubs.pages | length) }}</div>
+            <div class="stat__label">{% if lang == 'or' %}ପ୍ରକାଶନ{% else %}Publications{% endif %}</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-stat="citations" data-count="{{ stats.citations | default(value=0) }}">{{ stats.citations | default(value=0) }}</div>
+            <div class="stat__label">{% if lang == 'or' %}ସାଇଟେସନ୍{% else %}Citations{% endif %}</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-stat="hindex" data-count="{{ stats.hindex | default(value=0) }}">{{ stats.hindex | default(value=0) }}</div>
+            <div class="stat__label">h-index</div>
+          </div>
+        </div>
+
+        {% include "partials/cite-chart.html" %}
       </div>
-      <figcaption>
-        <div id="form-title" aria-live="polite">
-          <span data-name><b>01 / 03</b> {% if od %}ଟ୍ରେଫଏଲ୍ ଗଣ୍ଠି{% else %}Trefoil knot{% endif %}</span>
-          <span data-name hidden><b>02 / 03</b> {% if od %}ସିଙ୍କଫଏଲ୍ ଗଣ୍ଠି{% else %}Cinquefoil knot{% endif %}</span>
-          <span data-name hidden><b>03 / 03</b> {% if od %}ତରଙ୍ଗିତ ବଳୟ{% else %}Twisted ring{% endif %}</span>
-        </div>
-        <div class="forms__buttons">
-          <button type="button" data-back aria-label="{% if od %}ପୂର୍ବ ଚିତ୍ର{% else %}Previous form{% endif %}">{{ ic::ui(name="arrow") }}</button>
-          <button type="button" data-next aria-label="{% if od %}ପରବର୍ତ୍ତୀ ଚିତ୍ର{% else %}Next form{% endif %}">{{ ic::ui(name="arrow") }}</button>
-        </div>
-      </figcaption>
-    </figure>
-  </div>
-  <div class="register">
-    <a href="{{ get_url(path='about/',lang=lang,trailing_slash=true) }}" class="register__author">
-      <img src="{{ get_url(path='images/about/me.webp') }}" width="58" height="58" alt="">
-      <span>{% if od %}ପଦାର୍ଥ ବିଜ୍ଞାନ ପ୍ରତିଷ୍ଠାନ{% else %}Institute of Physics{% endif %}<small>{% if od %}ଆକାଡେମିଆ ସିନିକା, ତାଇୱାନ{% else %}Academia Sinica, Taiwan{% endif %}</small></span>
-    </a>
-    <div class="register__counts" id="stats">
-      <a href="{{ get_url(path='portfolio/',lang=lang,trailing_slash=true) }}"><b data-stat="papers">{{ stats.papers }}</b>{% if od %}INSPIRE ପ୍ରବନ୍ଧ{% else %}INSPIRE papers{% endif %}</a>
-      <a href="{{ config.extra.inspire_author_url }}"><b data-stat="citations">{{ stats.citations }}</b>{% if od %}ସାଇଟେସନ୍{% else %}Citations{% endif %}</a>
-      <a href="{{ config.extra.inspire_author_url }}"><b data-stat="hindex">{{ stats.hindex }}</b>h-index</a>
+      <p class="stats__note dim mono" id="stats-note">
+        {% if lang == 'or' %}INSPIRE-HEP ରୁ ଦୈନିକ ସିଙ୍କ୍{% else %}Synced daily from INSPIRE-HEP{% endif %}{% if stats.updated %} · {{ stats.updated }}{% endif %}
+      </p>
     </div>
-    <a class="register__source" href="{{ config.extra.inspire_author_url }}">INSPIRE-HEP ↗<small id="stats-note">{{ stats.updated }}</small></a>
+
+    <div class="hero__visual reveal">
+      <canvas class="hero__hadron" data-hadron aria-hidden="true"></canvas>
+      {%- set laurel = '<svg class="motto__laurel" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M31 36C19 33 11 24 10 8"/><path d="M11 13c-4-1-6-4-6-8 4 0 6 3 6 8zM12 19c-4 0-7-2-8-6 4-1 7 2 8 6zM15 25c-4 1-7-1-9-4 4-2 7 0 9 4zM19 30c-3 2-7 1-9-2 4-2 7-1 9 2z" fill="currentColor" fill-opacity=".22"/><path d="M13 11c3-2 4-6 3-9-3 2-4 5-3 9zM16 18c3-2 5-5 4-9-3 2-5 5-4 9zM20 24c4-1 6-4 6-8-4 1-6 4-6 8z" fill="currentColor" fill-opacity=".22"/></svg>' -%}
+      <div class="motto" lang="la">
+        <p class="motto__line">
+          {{ laurel | safe }}
+          <span class="motto__latin">Veni<i>,</i> vidi<i>,</i> vici</span>
+          {{ laurel | replace(from='class="motto__laurel"', to='class="motto__laurel motto__laurel--r"') | safe }}
+        </p>
+        <p class="motto__en" lang="{{ lang }}">{% if lang == 'or' %}ଆସିଲି · ଦେଖିଲି · ଜୟ କଲି{% else %}I came · I saw · I conquered{% endif %}</p>
+        <span class="motto__rule" aria-hidden="true"></span>
+      </div>
+      <figure class="hero__portrait">
+        <img src="{{ get_url(path=d.image | default(value='images/hero/portrait.webp')) }}"
+             alt="{% if lang == 'or' %}ସତ୍ୟଜିତ ପୁହାଣ, ଅଫିସରେ ହ୍ୱାଇଟବୋର୍ଡ ସମ୍ମୁଖରେ{% else %}Satyajit Puhan at his desk, in front of a whiteboard of equations{% endif %}"
+             width="520" height="600" fetchpriority="high" decoding="async">
+      </figure>
+      <div class="hero__badge"><span class="dot"></span>{% if lang == 'or' %}ସହଯୋଗ ପାଇଁ ଉପଲବ୍ଧ{% else %}Open to collaborations{% endif %}</div>
+    </div>
   </div>
 </section>
-<script src="{{ get_url(path='js/forms.js',cachebust=true) }}" defer></script>

@@ -34,7 +34,7 @@
 
     {% if limit > 0 and d.collaborators | length > limit %}
       <p class="center" style="margin-top:26px">
-        <a class="btn btn--ghost" href="{{ get_url(path='collaborators/', lang=lang, trailing_slash=true) }}">
+        <a class="btn btn--ghost" href="{{ get_url(path='/collaborators/', lang=lang) }}">
           {% if lang == 'or' %}ସମସ୍ତ {{ d.collaborators | length }} ଜଣ ସହଯୋଗୀ{% else %}All {{ d.collaborators | length }} collaborators{% endif %} {{ ic::ui(name="arrow") }}
         </a>
       </p>

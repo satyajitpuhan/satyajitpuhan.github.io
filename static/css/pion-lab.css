@@ -1,0 +1,214 @@
+/* Two pieces kept from the December 2026 redesign: the Curve Fit Bench panel
+   and the "Inside a pion" lab (homepage section + the spin & force page).
+   Every rule is scoped to .bench, .lab-spread, .spin-lab, .pion or
+   .spin-preview so the rest of site.css is untouched. */
+
+/* ---------- Palettes ---------------------------------------------------- */
+.bench { --bench-accent: #90acff; --bench-bg: #1b2030; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .bench { --bench-accent: #173dee; --bench-bg: #eceef5; }
+}
+:root[data-theme="light"] .bench { --bench-accent: #173dee; --bench-bg: #eceef5; }
+
+/* The lab is always a night scene, in either theme. */
+.spin-lab, .lab-spread {
+  --bg: #060c16; --bg-2: #0d1623; --ink: #f5f5f2; --ink-2: #b5c1d1; --ink-3: #91a2b8;
+  --line: #a4beda26; --line-2: #adc2de47; --accent: #f3c27c; --on-accent: #14100a;
+  --accent-soft: #f7c57816; --cyan: #78dafa; color: var(--ink); background-color: var(--bg);
+}
+
+/* ---------- Shared small type ------------------------------------------- */
+:is(.bench,.lab-spread) .caption {
+  font: 500 .73rem/1.55 var(--font-mono); color: var(--accent);
+  letter-spacing: .1em; text-transform: uppercase; margin: 0;
+}
+.bench .caption { color: var(--bench-accent); }
+:is(.bench,.lab-spread) .ink-link {
+  display: inline-flex; align-items: center; gap: 9px; border-bottom: 1px solid var(--line-2);
+  font-size: .9rem; font-weight: 550; padding-block: 4px; line-height: 1.5;
+}
+:is(.bench,.lab-spread) .ink-link:hover { color: var(--accent); border-color: currentColor; }
+html[lang="or"] :is(.bench,.lab-spread) .caption { font: 500 .92rem/1.6 var(--font-or); }
+
+/* ---------- Curve Fit Bench --------------------------------------------- */
+.bench { margin-top: clamp(42px,6vw,74px); }
+.bench__link {
+  display: grid; grid-template-columns: minmax(0,1fr) 45%; gap: 8%; align-items: center;
+  padding: clamp(26px,4.25vw,62px); background: var(--bench-bg); border-radius: 8px;
+  border: 1.5px solid transparent; transition: border-color .25s var(--ease);
+}
+.bench__link:is(:hover,:focus-visible) { border-color: var(--bench-accent); }
+.bench__link h2 {
+  font: 570 clamp(2rem,3.6vw,3.45rem)/1.1 var(--font-display); letter-spacing: -.06em;
+  margin: 12px 0 16px; color: var(--ink);
+}
+.bench__link p:not(.caption) { color: var(--ink-2); max-width: 49ch; margin: 0 0 18px; }
+.bench__link .ink-link { color: var(--bench-accent); border-color: currentColor; }
+.bench__link svg { width: 100%; color: var(--bench-accent); overflow: visible; }
+.bench__link:hover h2 { color: var(--bench-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .bench__curve { stroke-dasharray: 800; }
+  .bench__link:is(:hover,:focus-visible) .bench__curve { animation: trace-fit .75s ease-out; }
+  @keyframes trace-fit { from { stroke-dashoffset: 800; } to { stroke-dashoffset: 0; } }
+}
+@media (max-width: 800px) {
+  .bench__link { grid-template-columns: minmax(0,1fr); gap: 30px; }
+  .bench__link svg { max-width: 390px; margin-inline: auto; }
+}
+
+/* ---------- Homepage lab section ---------------------------------------- */
+.lab-spread {
+  overflow: hidden; margin-block: clamp(40px,6vw,80px);
+  background-image: radial-gradient(ellipse at 72% 48%,#11304b66,transparent 54%);
+}
+.lab-spread .wrap { display: grid; align-items: center; grid-template-columns: 44% 52%; gap: 4%; padding-block: clamp(48px,6vw,80px); }
+.lab-spread h2 { margin-top: 18px; color: var(--ink); }
+html[lang="en"] .lab-spread h2 { font: 570 clamp(2.6rem,4.65vw,4.45rem)/1.06 var(--font-display); letter-spacing: -.06em; }
+html[lang="or"] .lab-spread h2 { font: 600 clamp(2rem,4.3vw,3.4rem)/1.35 var(--font-or); }
+.lab-spread .wrap > div > p:not(.caption) {
+  margin: 30px 0; max-width: min(91%,41ch); color: var(--ink-2);
+  font-size: clamp(1rem,1.35vw,1.16rem); line-height: 1.6; text-wrap: pretty;
+}
+.lab-spread .btn, .lab-spread .btn:hover { box-shadow: none; border-radius: 5px; transform: none; filter: none; }
+.lab-spread .btn { min-height: 50px; padding: 12px 21px; font-size: .91rem; gap: 15px; background: var(--accent); color: var(--on-accent); }
+.lab-spread .btn:hover { background: color-mix(in srgb, var(--accent), var(--ink) 16%); }
+.lab-spread .ink-link { display: flex; width: fit-content; margin-top: 16px; }
+@media (max-width: 800px) {
+  .lab-spread .wrap { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .lab-spread .wrap > div > p:not(.caption) { margin-block: 22px; max-width: 46ch; }
+  .lab-spread .pion__stage { width: min(100vw,520px); }
+}
+
+/* ---------- The pion figure (dots drawn on black, screened onto the sky) - */
+.pion {
+  position: relative; display: grid; justify-items: center; width: 100%;
+  min-width: 0; margin: 0; grid-template-columns: minmax(0,1fr);
+}
+.pion__stage { position: relative; aspect-ratio: 272/232; width: min(117%, max(620px,74svh),740px); flex: none; }
+.pion__stage img, .pion__stage canvas, .pion__labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pion__stage img, .pion__stage canvas {
+  mix-blend-mode: screen; mask-image: radial-gradient(ellipse closest-side,black 78%,transparent 112%);
+}
+.pion__stage canvas { opacity: 0; touch-action: pan-y pinch-zoom; cursor: grab; }
+.pion.ready canvas { opacity: 1; }
+.pion__stage canvas:active { cursor: grabbing; }
+.pion.ready img { visibility: hidden; }
+.pion:not(.ready) canvas { pointer-events: none; }
+.pion__labels { pointer-events: none; font: italic 11px var(--font-serif); }
+.pion__up { color: var(--accent); }
+.pion__anti { color: var(--cyan); }
+.pion__labels :is(text,circle) { fill: currentColor; }
+.pion__labels text { paint-order: stroke; stroke: var(--bg); stroke-width: 1.5px; }
+.pion__labels :is(polyline,path) { fill: none; stroke: currentColor; stroke-width: .55; }
+.pion__labels polyline { stroke-width: .38; stroke-opacity: .74; }
+.pion figcaption { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 2px; }
+.pion__formula { font: italic 2.08rem/1 var(--font-serif); color: var(--accent); }
+.pion__formula sup { font: 400 .95rem/1 var(--font-body); vertical-align: 12px; }
+.pion__label { font-size: .96rem; font-weight: 550; line-height: 1.45; }
+.pion__label a:hover { color: var(--accent); }
+.pion__label small { display: block; font: 400 .69rem/1.6 var(--font-mono); color: var(--ink-3); }
+html[lang="or"] .pion__label small { font-family: var(--font-or); font-size: .86rem; }
+.pion__controls { display: none; gap: 7px; align-items: center; margin-left: 9px; padding-left: 20px; border-left: 1px solid var(--line-2); }
+.ready .pion__controls { display: flex; }
+.pion__drag { font-size: .76rem; color: var(--ink-2); margin-right: 5px; }
+.pion__controls button, .pion__about summary {
+  width: 36px; height: 36px; padding: 0; border: 1px solid var(--line-2); border-radius: 50%;
+  display: grid; place-items: center; color: var(--ink-2); background: none; cursor: pointer;
+}
+.pion__about summary { list-style: none; font: italic 1.25rem Georgia,serif; }
+.pion__about summary::-webkit-details-marker { display: none; }
+.pion__controls button:hover, .pion__about summary:hover, .pion__about[open] summary { color: var(--accent); border-color: var(--accent); }
+.pion__controls svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pion__controls .bars { stroke-width: 2.7; }
+.pion__controls .play { fill: currentColor; }
+.pion__controls .paused .bars, .pion__controls button:not(.paused) .play { display: none; }
+.pion__about { margin-left: -5px; }
+.pion__about p {
+  position: absolute; bottom: calc(100% + 14px); right: 0; width: min(335px,80vw); margin: 0; z-index: 2;
+  background: var(--bg-2); border: 1px solid var(--line-2); color: var(--ink-2);
+  line-height: 1.65; font-size: .9rem; padding: 20px; border-radius: var(--r); box-shadow: var(--shadow-2);
+}
+@media (max-width: 1000px) { .pion__drag { display: none; } }
+@media (max-width: 800px) {
+  .pion__stage { width: min(106vw,540px); }
+  .pion__about p { left: 50%; right: auto; transform: translateX(-50%); }
+  .pion__controls { padding-left: 12px; margin-left: 1px; }
+  .pion figcaption { gap: 10px; }
+  .pion__about { margin-left: -3px; }
+}
+@media (max-width: 380px) {
+  .pion figcaption { gap: 7px; }
+  .pion__label small { font-size: .62rem; }
+}
+
+/* ---------- Spin & force page ------------------------------------------- */
+.spin-lab {
+  position: relative; margin-top: var(--nav-h); overflow: hidden;
+  background-image:
+    radial-gradient(ellipse 39% 57% at 74% 45%, color-mix(in srgb,var(--cyan) 8%,transparent),transparent),
+    radial-gradient(ellipse 30% 38% at 12% 26%, color-mix(in srgb,var(--accent) 4%,transparent),transparent);
+}
+.spin-lab .intro__grid {
+  display: grid; grid-template-columns: 48% 52%; align-items: center;
+  min-height: clamp(540px,calc(100svh - var(--nav-h) - 138px),740px);
+  padding-block: clamp(24px,4vh,48px) clamp(35px,5vh,58px);
+}
+.spin-lab .intro__bio { z-index: 1; position: relative; padding-block: 30px; }
+.spin-lab .intro__field {
+  font: 500 .73rem/1.55 var(--font-mono); text-transform: uppercase; color: var(--accent);
+  letter-spacing: .17em; display: flex; align-items: center; gap: 14px; margin: 0 0 20px;
+}
+html[lang="or"] .spin-lab .intro__field { font-family: var(--font-or); font-size: .86rem; }
+.spin-lab h1 { font: 400 clamp(3rem,5vw,5rem)/1.08 var(--font-serif); letter-spacing: -.01em; color: var(--ink); }
+html[lang="or"] .spin-lab h1 { font: 600 clamp(2rem,4vw,3rem)/1.3 var(--font-or); }
+.spin-lab h1 em { color: var(--accent); background: none; -webkit-text-fill-color: currentColor; }
+.spin-lab .intro__description {
+  max-width: min(92%,46ch); margin: 17px 0 22px; font-size: clamp(1rem,1.32vw,1.12rem);
+  line-height: 1.72; text-wrap: pretty; color: var(--ink-2);
+}
+.spin-picks { margin: 0; padding: 0; border: none; min-width: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.spin-picks legend { font-size: .9rem; margin-bottom: 8px; padding: 0; }
+.spin-picks label { position: relative; }
+.spin-picks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.spin-picks span { display: block; padding: 8px 18px; border-radius: 12px; border: 1px solid var(--line-2); font-weight: 550; font-size: .91rem; }
+.spin-picks input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.spin-picks input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.spin-result { display: grid; margin: 22px 0 10px; max-width: 44ch; }
+.spin-result p { visibility: hidden; grid-area: 1 / 1; margin: 0; }
+[data-spin="plus"] [data-value="plus"],[data-spin="minus"] [data-value="minus"],[data-spin="average"] [data-value="average"] { visibility: visible; }
+.spin-result b,.spin-result strong { font-weight: 550; font-size: 1.15rem; white-space: nowrap; }
+.spin-result b { color: var(--accent); margin-right: 20px; }
+.spin-result strong { color: var(--cyan); }
+.spin-note { max-width: 51ch; font-size: .91rem; color: var(--ink-2); }
+.spin-lab .pion__labels .vector-arrows path { stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 1.6px var(--bg)); }
+.spin-arrow { color: var(--accent); }
+.force-arrow { color: var(--cyan); }
+[data-spin="minus"] .vector-arrows { transform: rotate(180deg); }
+[data-spin="average"] .vector-arrows { display: none; }
+.spin-theory { border-top: 1px solid var(--line); padding: 44px 0 70px; display: grid; grid-template-columns: 38% 1fr; gap: 20px; color: var(--ink-2); }
+.spin-equation { font: italic clamp(1.85rem,3vw,2.5rem)/1.3 var(--font-serif); color: var(--ink); }
+.spin-equation sup { margin-left: .08em; }
+.spin-theory a { display: block; margin-block: 7px; font-size: .87rem; color: var(--accent); }
+.spin-theory a:hover { text-decoration: underline; }
+@media (max-width: 800px) {
+  .spin-lab .intro__grid { grid-template-columns: minmax(0,1fr); padding-block: 24px 30px; gap: 8px; }
+  .spin-lab .intro__bio { text-align: center; padding: 0; }
+  .spin-lab .intro__field { justify-content: center; font-size: .67rem; margin-bottom: 12px; }
+  .spin-lab h1 { font-size: clamp(2.3rem,7.8vw,3rem); }
+  .spin-lab .intro__description { margin: 18px auto 22px; font-size: .91rem; line-height: 1.58; }
+  .spin-picks { justify-content: center; }
+  .spin-picks legend, .spin-result, .spin-note { margin-inline: auto; }
+  .spin-picks span { padding-inline: 13px; }
+  .spin-theory { display: block; }
+  .spin-lab .pion__stage { width: min(95vw,510px); }
+}
+
+/* Card on the visualizations page */
+.spin-preview { display: grid; place-items: center; background: #060c16; overflow: hidden; }
+.spin-preview img { position: absolute; width: 95%; mix-blend-mode: screen; }
+
+@media print {
+  .lab-spread, .pion { display: none !important; }
+  .spin-lab { margin: 0; }
+  .spin-lab .intro__grid { min-height: auto; display: block; padding: 0; }
+}

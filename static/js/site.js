@@ -34,6 +34,8 @@
       root.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
       $$('[data-theme-toggle]').forEach(function (b) {
         b.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+        var s = b.querySelector('[data-theme-icon]');
+        if (s) s.textContent = t === 'light' ? '🌙' : '☀️';
       });
     }
     var current = root.getAttribute('data-theme') === 'light' ? 'light'
@@ -54,7 +56,7 @@
     var bar = $('.nav');
     if (bar) bus(function (y) { bar.classList.toggle('is-stuck', y > 24); });
 
-    var burger = $('[data-nav-toggle]'), links = $('#nav-links'), more = $('.nav-more');
+    var burger = $('[data-nav-toggle]'), links = $('#nav-links');
     if (burger && links) {
       on(burger, 'click', function () {
         var open = links.classList.toggle('is-open');
@@ -67,32 +69,10 @@
         });
       });
       on(document, 'keydown', function (e) {
-        if (e.key === 'Escape' && links.classList.contains('is-open') && !more?.open) {
-          links.classList.remove('is-open');
-          burger.setAttribute('aria-expanded','false');
-          burger.focus();
-        }
+        if (e.key === 'Escape') { links.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }
       });
     }
 
-    if (more) {
-      on(document, 'click', function (e) {
-        if (!more.contains(e.target)) more.open = false;
-        if (bar && !bar.contains(e.target) && links && burger) {
-          links.classList.remove('is-open');
-          burger.setAttribute('aria-expanded','false');
-        }
-      });
-      on(document, 'keydown', function (e) {
-        if (e.key === 'Escape' && more.open && !e.defaultPrevented) {
-          more.open = false;
-          $('summary',more).focus();
-        }
-      });
-      on(more, 'focusout', function (e) {
-        if (e.relatedTarget && !more.contains(e.relatedTarget)) more.open = false;
-      });
-    }
     var spy = $$('.nav__link[href*="#"]').filter(function (a) {
       var h = a.getAttribute('href') || '';
       return h.indexOf('#') > -1 && h.split('#')[1];
@@ -187,35 +167,11 @@
     });
   });
 
-  var topics = $$('.directory details');
-  topics.forEach(function (topic) {
-    on($('summary', topic), 'click', function (e) {
-      if (topic.open && window.matchMedia('(min-width: 801px)').matches) {
-        e.preventDefault();
-        return;
-      }
-      topics.forEach(function (other) { if (other !== topic) other.open = false; });
-    });
-  });
-
   /* ---- 7. publication filter + search ---------------------------------- */
   (function publications() {
     var list = $('#pub-list');
     if (!list) return;
     var cards = $$('[data-pub]', list);
-    var views = $('.archive-view');
-    if (views) {
-      var modes = $$('button', views);
-      modes.forEach(function (mode) {
-        on(mode, 'click', function () {
-          list.dataset.layout = mode.dataset.layout;
-          modes.forEach(function (item) {
-            item.setAttribute('aria-pressed', String(item === mode));
-          });
-        });
-      });
-      views.hidden = false;
-    }
     var input = $('#pub-search-input');
     var empty = $('#pub-empty');
     var countEl = $('#pub-count');
@@ -392,12 +348,12 @@
         if (s[k] == null) return;
         slots[k].forEach(function (el) {
           el.setAttribute('data-count', s[k]);
-          el.textContent = String(s[k]);
+          if (el.textContent.trim() !== '0' && el.textContent.trim() !== '') countUp(el, s[k]);
         });
       });
       if (note && live) note.textContent = document.documentElement.lang === 'or'
         ? 'INSPIRE-HEP ରୁ ସିଧାସଳଖ · ଏବେ ଅପଡେଟ୍ ହେଲା'
-        : 'Updated just now';
+        : 'Live from INSPIRE-HEP · updated just now';
     }
     paint(seed, false);
 
@@ -506,6 +462,83 @@
       .catch(function () { /* keep the synced histogram */ });
   })();
 
+  /* ---- 13. hero: a hadron — three valence quarks bound by gluon flux tubes,
+         with short-lived quark–antiquark pairs popping out of the field ----- */
+  (function hadron() {
+    var cv = $('[data-hadron]');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = 0, H = 0, running = false, visible = true, t0 = performance.now(), pairs = [], raf = 0, cols = [];
+    function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#e8a444'; }
+    function colours() { cols = [css('--q-red'), css('--q-green'), css('--q-blue')]; }  // the three colour charges
+    function size() {
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function quarks(t) {
+      var cx = W / 2, cy = H / 2, rx = W * 0.46, ry = H * 0.45, out = [];
+      for (var i = 0; i < 3; i++) {
+        var a = t * 0.00016 + i * 2.0944 + 0.35 * Math.sin(t * 0.0007 + i * 1.7);
+        var wob = 1 + 0.06 * Math.sin(t * 0.0011 + i * 2.3);
+        out.push({ x: cx + Math.cos(a) * rx * wob, y: cy + Math.sin(a) * ry * wob, c: cols[i] });
+      }
+      return out;
+    }
+    function tube(a, j, t, k) {
+      // a slightly wavy flux tube from the junction to the quark
+      var mx = (a.x + j.x) / 2, my = (a.y + j.y) / 2, dx = a.x - j.x, dy = a.y - j.y, L = Math.hypot(dx, dy) || 1;
+      var off = 14 * Math.sin(t * 0.0013 + k * 1.9);
+      var qx = mx - dy / L * off, qy = my + dx / L * off;
+      var g = ctx.createLinearGradient(j.x, j.y, a.x, a.y);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, a.c);
+      for (var w = 0; w < 3; w++) {
+        ctx.beginPath(); ctx.moveTo(j.x, j.y); ctx.quadraticCurveTo(qx, qy, a.x, a.y);
+        ctx.strokeStyle = g; ctx.globalAlpha = [0.10, 0.22, 0.55][w]; ctx.lineWidth = [16, 7, 1.6][w]; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      return { qx: qx, qy: qy };
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      var q = quarks(t), j = { x: (q[0].x + q[1].x + q[2].x) / 3, y: (q[0].y + q[1].y + q[2].y) / 3 };
+      var ctl = q.map(function (a, k) { return tube(a, j, t, k); });
+      // sea pairs: born on a tube, drift apart, fade
+      if (!reduced && Math.random() < 0.035 && pairs.length < 6) {
+        var k = (Math.random() * 3) | 0, s = 0.3 + Math.random() * 0.5, a = q[k], c = ctl[k];
+        var px = (1 - s) * (1 - s) * j.x + 2 * (1 - s) * s * c.qx + s * s * a.x;
+        var py = (1 - s) * (1 - s) * j.y + 2 * (1 - s) * s * c.qy + s * s * a.y;
+        var ang = Math.random() * 6.283;
+        pairs.push({ x: px, y: py, vx: Math.cos(ang) * 0.35, vy: Math.sin(ang) * 0.35, born: t, c: a.c });
+      }
+      pairs = pairs.filter(function (p) { return t - p.born < 1800 && t >= p.born; });
+      pairs.forEach(function (p) {
+        var age = (t - p.born) / 1800, d = age * 26;
+        ctx.globalAlpha = Math.sin(age * Math.PI) * 0.8; ctx.fillStyle = p.c; ctx.strokeStyle = p.c; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(p.x + p.vx * d * 3, p.y + p.vy * d * 3, 2.4, 0, 6.283); ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x - p.vx * d * 3, p.y - p.vy * d * 3, 2.4, 0, 6.283); ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+      q.forEach(function (a) {
+        var g = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, 20);
+        g.addColorStop(0, a.c); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(a.x, a.y, 20, 0, 6.283); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(a.x, a.y, 3.2, 0, 6.283); ctx.fill();
+      });
+    }
+    function loop(now) { if (!running) return; draw(now - t0); raf = requestAnimationFrame(loop); }
+    function start() { if (running || reduced || !visible || document.hidden) return; running = true; raf = requestAnimationFrame(loop); }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+    colours(); size(); draw(1200);
+    on(window, 'resize', function () { size(); draw(performance.now() - t0); });
+    new MutationObserver(function () { colours(); if (!running) draw(performance.now() - t0); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(cv);
+    }
+    on(document, 'visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    start();
+  })();
+
   /* ---- 13b. a soft light follows the pointer across cards (CSS reads --mx/--my) */
   (function spotlight() {
     if (reduced || !(window.matchMedia && window.matchMedia('(hover: hover)').matches)) return;
@@ -586,13 +619,17 @@
     var box = $('[data-companion]');
     if (!box || !window.Promise) return;
     var btn = $('[data-companion-toggle]', box), menu = $('.companion__menu', box), picks = $$('[data-companion-pick]', box);
-    var gl = null;
+    var gl = null, soft = false;
     try { var c = document.createElement('canvas'); gl = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) {}
     if (!gl) picks.forEach(function (b) {
       if (b.hasAttribute('data-src') && !b.hasAttribute('data-companion-photo')
           && !b.hasAttribute('data-companion-art')) b.hidden = true;
     });
-    if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    if (gl) try {                                          // software rendering (no GPU): don't start one uninvited
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      soft = /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+      var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+    } catch (e) {}
     var load;                                              // import() is a syntax error on very old browsers,
     try { load = new Function('u', 'return import(u)'); } catch (e) { return; }   // so keep it out of this file's parse
     function pick(name) { return $('[data-companion-pick="' + name + '"]', box); }
@@ -601,8 +638,9 @@
       saved = localStorage.getItem('sp-companion');
       if (!saved && localStorage.getItem('sp-dragon')) saved = localStorage.getItem('sp-dragon') === 'on' ? 'dragon' : 'off';   // older setting
     } catch (e) {}
+    var saveData = navigator.connection && navigator.connection.saveData;
     var savedPick = saved && pick(saved);
-    var want = savedPick && !savedPick.hidden ? saved : 'off';
+    var want = savedPick && !savedPick.hidden ? saved : (reduced || saveData || !gl || soft ? 'off' : 'dragon');
     var inst = null, canvas = null, current = null, token = 0, root = document.documentElement;
     function theme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
     function show() {
@@ -658,7 +696,7 @@
     on(menu, 'keydown', function (e) {
       var vis = picks.filter(function (b) { return !b.hidden; }), i = vis.indexOf(document.activeElement);
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); vis[(i + (e.key === 'ArrowDown' ? 1 : vis.length - 1)) % vis.length].focus(); }
-      else if (e.key === 'Escape') { e.preventDefault(); openMenu(false); btn.focus(); }
+      else if (e.key === 'Escape') { openMenu(false); btn.focus(); }
       else if (e.key === 'Tab') openMenu(false);
     });
     box.hidden = false; show();

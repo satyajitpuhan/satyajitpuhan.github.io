@@ -44,7 +44,7 @@
 
     {% if only_featured %}
     <p class="center" style="margin-top:28px">
-      <a class="btn btn--ghost" href="{{ get_url(path='research/', lang=lang, trailing_slash=true) }}#outlook">{% if lang == 'or' %}ସମ୍ପୂର୍ଣ୍ଣ ଯୋଜନା{% else %}The full research outlook{% endif %} {{ ic::ui(name="arrow") }}</a>
+      <a class="btn btn--ghost" href="{{ get_url(path='/research/', lang=lang) }}#outlook">{% if lang == 'or' %}ସମ୍ପୂର୍ଣ୍ଣ ଯୋଜନା{% else %}The full research outlook{% endif %} {{ ic::ui(name="arrow") }}</a>
     </p>
     {% endif %}
   </div>

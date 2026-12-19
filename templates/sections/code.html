@@ -29,7 +29,7 @@
       {% endif %}{% endfor %}
     </div>
     {% if not full %}
-    <p class="center" style="margin-top:28px"><a class="btn btn--ghost" href="{{ get_url(path='code/', lang=lang, trailing_slash=true) }}">{% if lang == 'or' %}ମୋର ସବୁ କୋଡ୍, ଓ ଅନୁରୋଧରେ ମିଳୁଥିବା କୋଡ୍{% else %}All my code, and what is available on request{% endif %} →</a></p>
+    <p class="center" style="margin-top:28px"><a class="btn btn--ghost" href="{{ get_url(path='/code/', lang=lang) }}">{% if lang == 'or' %}ମୋର ସବୁ କୋଡ୍, ଓ ଅନୁରୋଧରେ ମିଳୁଥିବା କୋଡ୍{% else %}All my code, and what is available on request{% endif %} →</a></p>
     {% endif %}
   </div>
 </section>
@@ -58,7 +58,7 @@
     </div>
     <div class="callout reveal" style="margin-top:28px;max-width:72ch">
       <h4>{% if lang == 'or' %}କିପରି ଅନୁରୋଧ କରିବେ{% else %}How to ask{% endif %}</h4>
-      <p>{% if lang == 'or' %}ଆପଣ କିଏ ଓ କୋଡ୍ କାହିଁକି ଦରକାର, ଲେଖି <a href="mailto:{{ mail }}">{{ mail }}</a> କୁ ଇମେଲ୍ କରନ୍ତୁ, କିମ୍ବା <a href="{{ get_url(path='contact/', lang=lang, trailing_slash=true) }}">ଯୋଗାଯୋଗ ପୃଷ୍ଠା</a> ବ୍ୟବହାର କରନ୍ତୁ। ଯଦି ଆପଣ ଗବେଷଣା ନୈତିକତା ମାନନ୍ତି, ମୁଁ ଆପଣଙ୍କ ସହ କାମ କରିବାକୁ ଓ ନୋଟ୍ ସହିତ କୋଡ୍ ଦେବାକୁ ଖୁସି ହେବି।{% else %}Write to <a href="mailto:{{ mail }}">{{ mail }}</a>, or use the <a href="{{ get_url(path='contact/', lang=lang, trailing_slash=true) }}">contact page</a>, saying who you are and what you would like to use the code for. If you follow research ethics, I will be happy to work with you and to share the code along with the notes.{% endif %}</p>
+      <p>{% if lang == 'or' %}ଆପଣ କିଏ ଓ କୋଡ୍ କାହିଁକି ଦରକାର, ଲେଖି <a href="mailto:{{ mail }}">{{ mail }}</a> କୁ ଇମେଲ୍ କରନ୍ତୁ, କିମ୍ବା <a href="{{ get_url(path='/contact/', lang=lang) }}">ଯୋଗାଯୋଗ ପୃଷ୍ଠା</a> ବ୍ୟବହାର କରନ୍ତୁ। ଯଦି ଆପଣ ଗବେଷଣା ନୈତିକତା ମାନନ୍ତି, ମୁଁ ଆପଣଙ୍କ ସହ କାମ କରିବାକୁ ଓ ନୋଟ୍ ସହିତ କୋଡ୍ ଦେବାକୁ ଖୁସି ହେବି।{% else %}Write to <a href="mailto:{{ mail }}">{{ mail }}</a>, or use the <a href="{{ get_url(path='/contact/', lang=lang) }}">contact page</a>, saying who you are and what you would like to use the code for. If you follow research ethics, I will be happy to work with you and to share the code along with the notes.{% endif %}</p>
     </div>
   </div>
 </section>

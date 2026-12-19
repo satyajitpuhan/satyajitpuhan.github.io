@@ -5,17 +5,12 @@
 <section class="section" id="news">
   <div class="wrap">
     <div class="sec-head reveal">
-      {% if limit > 0 %}
-      <p class="eyebrow">{% if lang == 'or' %}ଖବର{% else %}News{% endif %}</p>
-      <h2 class="h-1">{% if lang == 'or' %}ସଦ୍ୟତମ ଗବେଷଣା{% else %}Research <em>updates</em>{% endif %}</h2>
-      {% else %}
       <p class="eyebrow">{% if lang == 'or' %}ସଦ୍ୟତମ{% else %}Latest{% endif %}</p>
       <h2 class="h-1">{{ d.title | safe }}</h2>
       {% if d.subtitle %}<p>{{ d.subtitle }}</p>{% endif %}
-      {% endif %}
     </div>
 
-    <div {% if limit > 0 %}class="news-digest"{% else %}class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))"{% endif %}>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))">
       {% for item in d.items %}
         {% if limit == 0 or loop.index0 < limit %}
         <article class="news-item reveal">
@@ -24,7 +19,7 @@
           </div>
           <div style="min-width:0">
             <p class="news-item__date">
-              {% if item.top_title %}<span class="chip chip--accent">{{ item.top_title | replace(from="📄 ",to="") | replace(from="🎉 ",to="") | replace(from="!",to="") }}</span>{% endif %}
+              {% if item.top_title %}<span class="chip chip--accent">{{ item.top_title }}</span>{% endif %}
               <span class="news-item__when">{{ item.date }}</span>
             </p>
             <h3 class="news-item__title">{{ item.title }}</h3>
@@ -44,7 +39,7 @@
 
     {% if limit > 0 and d.items | length > limit %}
       <p class="center" style="margin-top:28px">
-        <a class="btn btn--ghost" href="{{ get_url(path='news/', lang=lang, trailing_slash=true) }}">
+        <a class="btn btn--ghost" href="{{ get_url(path='/news/', lang=lang) }}">
           {% if lang == 'or' %}ସବୁ {{ d.items | length }} ଟି ଖବର{% else %}All {{ d.items | length }} updates{% endif %} {{ ic::ui(name="arrow") }}
         </a>
       </p>

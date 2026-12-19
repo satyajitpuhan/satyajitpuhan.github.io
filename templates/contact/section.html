@@ -6,7 +6,6 @@
   <div class="wrap">
     <nav class="crumbs"><a href="{{ get_url(path='/', lang=lang) }}">{{ trans(key='home', lang=lang) }}</a> › <span>{{ section.title }}</span></nav>
     <h1 class="h-1">{{ section.title }}</h1>
-    <p class="lede">{% if lang == 'or' %}ଗବେଷଣା ସହଯୋଗ, ଆଲୋଚନା କିମ୍ବା ପ୍ରଶ୍ନ ପାଇଁ ଲେଖନ୍ତୁ।{% else %}Questions about a paper, an invitation to speak, or a collaboration — write any time.{% endif %}</p>
     {% if section.content %}<div class="prose" style="margin-top:14px">{{ section.content | safe }}</div>{% endif %}
   </div>
 </header>
