@@ -10,6 +10,10 @@
 {% if stats and stats.exclude %}window.INSPIRE_EXCLUDE = {{ stats.exclude | json_encode | safe }};{% else %}window.INSPIRE_EXCLUDE = [];{% endif %}
 
 window.SITE_SEARCH_INDEX = [
+{% set lab = get_section(path="visualizations/_index.md",lang=lang) %}
+{% for demo in lab.pages %}
+  { "title": {{ demo.title | json_encode | safe }}, "url": {{ demo.permalink | json_encode | safe }}, "kind": "Page", "meta": "3D", "body": {{ demo.description | json_encode | safe }} },
+{% endfor %}
 {% for item in config.extra.menus -%}
   {%- set url = item.url -%}
   {%- if url is starting_with("#") -%}{%- set url = home_url ~ url -%}
@@ -60,7 +64,7 @@ window.ASSISTANT_KB = {
     { k: ["seva","durga","social","charity","children","donate"],
       a: "<b>Durga Seva</b> is his social-service initiative helping underprivileged children in Odisha with books and school supplies — <a href='{{ get_url(path='/social-service/', lang=lang) }}'>read more</a>." },
     { k: ["visuali","interactive","simulation","demo","3d","animation"],
-      a: "There are seven interactive physics visualisations — running coupling, DGLAP evolution, pion mechanical structure, QCD field, GDAs and more: <a href='{{ get_url(path='/visualizations/', lang=lang) }}'>open the lab</a>." },
+      a: "Compare the <a href='{{ get_url(path="visualizations/mesons/",lang=lang,trailing_slash=true) }}'>pion and kaon in 3D</a>, or explore running coupling, DGLAP evolution and pion mechanical structure in the lab. <a href='{{ get_url(path='/visualizations/', lang=lang) }}'>Open the lab</a>." },
     { k: ["thesis","defend","defense","viva"],
       a: "PhD thesis <i>Tomography of Light and Heavy Mesons Using Light-Front Dynamics</i>, defended <b>2 April 2026</b> at Dr. B R Ambedkar NIT Jalandhar." },
     { k: ["code","github","repository","repositories","repo","curve fit"],

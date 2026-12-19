@@ -2,6 +2,7 @@
 
 {% block title %}{% if lang == 'or' %}ଇଣ୍ଟରାକ୍ଟିଭ୍ ଭିଜୁଆଲାଇଜେସନ୍{% else %}Interactive Visualizations{% endif %} — {{ config.title }}{% endblock %}
 
+{% block head_extra %}{% include "partials/mesons-css.html" %}{% endblock %}
 {% block content %}
 {%- set data = load_data(path="static/data/visualizations.toml") -%}
 
@@ -18,6 +19,7 @@
     </p>
   </div>
 </header>
+{% include "sections/mesons.html" %}
 
 <section class="section">
   <div class="wrap">

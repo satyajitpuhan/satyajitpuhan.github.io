@@ -1,18 +1,28 @@
 {% set od = lang == 'or' %}
-<section class="wrap bench" id="curvefitbench" aria-labelledby="bench-title">
+{%- set fit_curve = "M0 180C100 180 89 30 154 30S208 175 264 175S310 90 356 90S384 180 480 180" -%}
+{%- set err = [5, 7, 6, 8, 5, 9, 6, 7, 4, 8] -%}
+<section class="wrap bench reveal" id="curvefitbench" aria-labelledby="bench-title">
   <a href="https://curvefitbench.github.io/" class="bench__link">
     <div>
-      <p class="caption">{% if od %}ମୋ ସଫ୍ଟୱେର୍{% else %}My software{% endif %}</p>
-      <h2 id="bench-title" lang="en">Curve Fit Bench</h2>
+      <p class="caption"><span class="bench__dot" aria-hidden="true"></span>{% if od %}ମୋ ସଫ୍ଟୱେର୍{% else %}My software{% endif %}</p>
+      <h2 id="bench-title" lang="en">Curve Fit <em>Bench</em></h2>
       <p>{% if od %}ଶିବାନୀ ମାଲଭୀଙ୍କ ସହ ମୁଁ ଏହି ମାଗଣା ଟୁଲ୍ ତିଆରି କରିଛି। ବ୍ରାଉଜର୍‌ରେ ଡାଟା ଫିଟ୍ କରନ୍ତୁ, ଭୌତିକ ମଡେଲ୍ ତୁଳନା କରନ୍ତୁ ଓ ଅନିଶ୍ଚିତତା ଆକଳନ କରନ୍ତୁ।{% else %}I built this free tool with Shivani Malvi to help physicists fit data, compare models and estimate uncertainties in the browser.{% endif %}</p>
       <span class="ink-link">{% if od %}Curve Fit Bench ଖୋଲନ୍ତୁ{% else %}Open Curve Fit Bench{% endif %} ↗</span>
     </div>
     <svg viewBox="0 0 480 210" fill="none" aria-hidden="true">
-      <path stroke="currentColor" opacity=".18" d="M0 30H480M0 80H480M0 130H480M0 180H480M40 0V210M120 0V210M200 0V210M280 0V210M360 0V210M440 0V210"/>
-      <path class="bench__curve" stroke="currentColor" stroke-width="3" d="M0 180C100 180 89 30 154 30S208 175 264 175S310 90 356 90S384 180 480 180"/>
-      <g fill="var(--ink)">
+      <defs>
+        <linearGradient id="bench-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="480" y2="0">
+          <stop offset="0" style="stop-color:var(--bench-accent)"/>
+          <stop offset="1" style="stop-color:var(--bench-accent-2)"/>
+        </linearGradient>
+      </defs>
+      <path class="bench__grid" stroke="currentColor" d="M0 30H480M0 80H480M0 130H480M0 180H480M40 0V210M120 0V210M200 0V210M280 0V210M360 0V210M440 0V210"/>
+      <path class="bench__band" stroke="url(#bench-ink)" stroke-width="20" stroke-linecap="round" d="{{ fit_curve }}"/>
+      <path class="bench__curve" stroke="url(#bench-ink)" stroke-width="3" stroke-linecap="round" d="{{ fit_curve }}"/>
+      <g class="bench__pts">
         {% for point in ["12,173","36,177","53,155","71,154","82,124","94,93","104,92","118,50","128,55","144,27","155,36","168,32","187,76","195,79","205,119","219,136","232,165","250,164","264,183","282,158","297,157","305,141","317,114","328,116","342,88","356,96","369,87","382,121","393,132","410,144","421,171","440,165","460,184","478,174"] %}
-        <circle transform="translate({{ point }})" r="3.6"/>
+        {%- set e = err | nth(n=loop.index0 % 10) -%}
+        <g transform="translate({{ point }})" style="--i:{{ loop.index0 }}"><path d="M0 -{{ e }}V{{ e }}M-2.5 -{{ e }}H2.5M-2.5 {{ e }}H2.5"/><circle r="3.6"/></g>
         {% endfor %}
       </g>
     </svg>

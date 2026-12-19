@@ -4,11 +4,11 @@
    .spin-preview so the rest of site.css is untouched. */
 
 /* ---------- Palettes ---------------------------------------------------- */
-.bench { --bench-accent: #90acff; --bench-bg: #1b2030; }
+.bench { --bench-accent: #90acff; --bench-accent-2: #78dafa; --bench-bg: #1b2030; }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .bench { --bench-accent: #173dee; --bench-bg: #eceef5; }
+  :root:not([data-theme="dark"]) .bench { --bench-accent: #173dee; --bench-accent-2: #0b8fb0; --bench-bg: #eceef5; }
 }
-:root[data-theme="light"] .bench { --bench-accent: #173dee; --bench-bg: #eceef5; }
+:root[data-theme="light"] .bench { --bench-accent: #173dee; --bench-accent-2: #0b8fb0; --bench-bg: #eceef5; }
 
 /* The lab is always a night scene, in either theme. */
 .spin-lab, .lab-spread {
@@ -33,23 +33,57 @@ html[lang="or"] :is(.bench,.lab-spread) .caption { font: 500 .92rem/1.6 var(--fo
 /* ---------- Curve Fit Bench --------------------------------------------- */
 .bench { margin-top: clamp(42px,6vw,74px); }
 .bench__link {
-  display: grid; grid-template-columns: minmax(0,1fr) 45%; gap: 8%; align-items: center;
-  padding: clamp(26px,4.25vw,62px); background: var(--bench-bg); border-radius: 8px;
-  border: 1.5px solid transparent; transition: border-color .25s var(--ease);
+  position: relative; display: grid; grid-template-columns: minmax(0,1fr) 45%; gap: 8%; align-items: center;
+  padding: clamp(26px,4.25vw,62px); border-radius: 12px; border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse 46% 70% at 76% 50%, color-mix(in srgb,var(--bench-accent) 13%,transparent), transparent 72%) padding-box,
+    radial-gradient(ellipse 30% 50% at 6% 0%, color-mix(in srgb,var(--bench-accent-2) 9%,transparent), transparent 70%) padding-box,
+    linear-gradient(var(--bench-bg), var(--bench-bg)) padding-box,
+    linear-gradient(125deg, color-mix(in srgb,var(--bench-accent) 75%,transparent), color-mix(in srgb,var(--bench-accent) 8%,transparent) 38%,
+      color-mix(in srgb,var(--bench-accent-2) 8%,transparent) 62%, color-mix(in srgb,var(--bench-accent-2) 70%,transparent)) border-box;
+  box-shadow: 0 24px 70px -38px color-mix(in srgb,var(--bench-accent) 70%,transparent);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
 }
-.bench__link:is(:hover,:focus-visible) { border-color: var(--bench-accent); }
+.bench__link:is(:hover,:focus-visible) {
+  transform: translateY(-3px);
+  box-shadow: 0 30px 80px -34px color-mix(in srgb,var(--bench-accent) 85%,transparent);
+}
+.bench .caption { display: flex; align-items: center; gap: 10px; }
+.bench__dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--bench-accent-2);
+  box-shadow: 0 0 0 4px color-mix(in srgb,var(--bench-accent-2) 18%,transparent);
+}
 .bench__link h2 {
   font: 570 clamp(2rem,3.6vw,3.45rem)/1.1 var(--font-display); letter-spacing: -.06em;
-  margin: 12px 0 16px; color: var(--ink);
+  margin: 14px 0 16px; color: var(--ink);
+}
+.bench__link h2 em {
+  font: italic 400 1.08em/1 var(--font-serif); letter-spacing: -.01em; padding-right: .08em;
+  background: linear-gradient(100deg, var(--bench-accent), var(--bench-accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
 .bench__link p:not(.caption) { color: var(--ink-2); max-width: 49ch; margin: 0 0 18px; }
 .bench__link .ink-link { color: var(--bench-accent); border-color: currentColor; }
 .bench__link svg { width: 100%; color: var(--bench-accent); overflow: visible; }
-.bench__link:hover h2 { color: var(--bench-accent); }
+.bench__grid { opacity: .16; }
+.bench__band { opacity: .16; }
+.bench__curve { filter: drop-shadow(0 0 5px color-mix(in srgb,var(--bench-accent) 60%,transparent)); }
+.bench__pts g { fill: var(--ink); stroke: var(--ink); }
+.bench__pts path { stroke-width: 1.1; opacity: .5; }
+.bench__pts circle { stroke: none; transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
-  .bench__curve { stroke-dasharray: 800; }
-  .bench__link:is(:hover,:focus-visible) .bench__curve { animation: trace-fit .75s ease-out; }
+  .bench.reveal .bench__curve { stroke-dasharray: 800; stroke-dashoffset: 800; transition: stroke-dashoffset 1.7s var(--ease) .25s; }
+  .bench.reveal .bench__band { opacity: 0; transition: opacity 1s var(--ease) 1.4s; }
+  .bench.reveal .bench__pts g { opacity: 0; transition: opacity .4s var(--ease) calc(.2s + var(--i) * 35ms); }
+  .bench.reveal .bench__pts circle { transform: scale(.2); transition: transform .5s cubic-bezier(.3,1.6,.5,1) calc(.2s + var(--i) * 35ms); }
+  .bench.reveal.is-in .bench__curve { stroke-dashoffset: 0; }
+  .bench.reveal.is-in .bench__band { opacity: .16; }
+  .bench.reveal.is-in .bench__pts g { opacity: 1; }
+  .bench.reveal.is-in .bench__pts circle { transform: none; }
+  .bench.is-in .bench__link:is(:hover,:focus-visible) .bench__curve { animation: trace-fit .9s var(--ease); }
   @keyframes trace-fit { from { stroke-dashoffset: 800; } to { stroke-dashoffset: 0; } }
+  .bench__dot { animation: bench-pulse 2.6s ease-in-out infinite; }
+  @keyframes bench-pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb,var(--bench-accent-2) 6%,transparent); } }
 }
 @media (max-width: 800px) {
   .bench__link { grid-template-columns: minmax(0,1fr); gap: 30px; }

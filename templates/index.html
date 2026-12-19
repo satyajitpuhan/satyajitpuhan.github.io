@@ -1,10 +1,15 @@
 {% extends "base.html" %}
 {% block title %}{{ config.title }} — {% if lang == 'or' %}ପଦାର୍ଥ ବିଜ୍ଞାନୀ{% else %}Theoretical Particle Physicist{% endif %}{% endblock %}
 
+{% block head_extra %}{% include "partials/mesons-css.html" %}{% endblock %}
 {% block content %}
 {# The homepage is a short overview. Each section shows a handful of items and
    links to the page that holds the rest. #}
 {% include "sections/hero.html" %}
+
+{% include "sections/pion-lab.html" %}
+{% include "sections/mesons.html" %}
+
 
 {% include "sections/curve-fit.html" %}
 
@@ -15,8 +20,6 @@
 {% include "sections/about.html" %}
 
 {% include "sections/research.html" %}
-
-{% include "sections/pion-lab.html" %}
 
 {% include "sections/lab.html" %}
 
