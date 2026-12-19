@@ -1,37 +1,47 @@
 {% import 'partials/icons.html' as ic %}
-{% set od = lang == 'or' %}
-{% set d = load_data(path="static/sections/home/" ~ lang ~ ".toml") %}
 {% set stats = load_data(path="static/data/inspire-stats.json") %}
-<section class="intro" id="home" aria-labelledby="intro-title">
-  <div class="wrap intro__grid">
-    <div class="intro__bio">
-      <p class="intro__field">{% if od %}ତାତ୍ତ୍ୱିକ କଣିକା ପଦାର୍ଥବିଜ୍ଞାନୀ{% else %}Theoretical particle physicist{% endif %}</p>
-      <h1 id="intro-title">{% if od %}ସତ୍ୟଜିତ <em>ପୁହାଣ</em>{% else %}Satyajit <em>Puhan</em>{% endif %}</h1>
-      <p class="intro__role">{% if od %}ପୋଷ୍ଟଡକ୍ଟୋରାଲ୍ ଗବେଷକ{% else %}Postdoctoral Researcher{% endif %}</p>
-      <p class="intro__place">{{ ic::ui(name="pin") }}{% if od %}ପଦାର୍ଥ ବିଜ୍ଞାନ ପ୍ରତିଷ୍ଠାନ, ଆକାଡେମିଆ ସିନିକା, ତାଇପେ{% else %}Institute of Physics, Academia Sinica · Taipei{% endif %}</p>
-      <p class="intro__description">{% if od %}ମୁଁ ଲାଇଟ୍-ଫ୍ରଣ୍ଟ QCD ମାଧ୍ୟମରେ ପାଇଅନ୍, କାଅନ୍ ଓ ଭାରୀ ମେସନ୍‌ରେ କ୍ୱାର୍କ ଓ ଗ୍ଲୁଅନ୍ କିପରି ବିତରିତ ହୁଅନ୍ତି ଓ ଗତି କରନ୍ତି, ତାହା ଅଧ୍ୟୟନ କରେ।{% else %}I use light-front QCD to map how quarks and gluons are distributed and how they move inside pions, kaons and heavy mesons.{% endif %}</p>
-      <div class="intro__actions">
-        <a class="btn btn--primary" href="{{ get_url(path='portfolio/', lang=lang, trailing_slash=true) }}">{% if od %}ପ୍ରକାଶନ ଦେଖନ୍ତୁ{% else %}View publications{% endif %} {{ ic::ui(name="arrow") }}</a>
-        <a class="btn btn--ghost" href="{{ get_url(path='files/CV_Satyajit_Puhan.pdf') }}" download>{{ ic::ui(name="download") }} {% if od %}CV ଡାଉନଲୋଡ୍{% else %}Download CV{% endif %}</a>
+<section class="cover wrap" id="home" aria-labelledby="cover-name">
+  <div class="cover__spread">
+    <div class="cover__bio">
+      <p class="caption discipline">{% if od %}ତାତ୍ତ୍ୱିକ କଣିକା ପଦାର୍ଥବିଜ୍ଞାନୀ{% else %}Theoretical particle physicist{% endif %}</p>
+      <h1 id="cover-name">{% if od %}ସତ୍ୟଜିତ<br>ପୁହାଣ{% else %}Satyajit<br>Puhan{% endif %}<span>.</span></h1>
+      <p class="cover__text">{% if od %}ମୁଁ ତାଇପେର ଆକାଡେମିଆ ସିନିକାରେ ପୋଷ୍ଟଡକ୍ଟୋରାଲ୍ ଗବେଷକ। ମୁଁ କ୍ୱାର୍କ ଓ ଗ୍ଲୁଅନ୍‌ର ଗତି ଏବଂ ହାଡ୍ରନ୍‌ର ଗଠନ ଅଧ୍ୟୟନ କରେ।{% else %}I’m a postdoctoral researcher at <strong>Academia Sinica</strong> in Taipei. I study how quarks and gluons move and interact inside hadrons.{% endif %}</p>
+      <div class="cover__actions">
+        <a class="btn btn--primary" href="{{ get_url(path='research/',lang=lang,trailing_slash=true) }}">{% if od %}ଗବେଷଣା{% else %}Explore research{% endif %} {{ ic::ui(name="arrow") }}</a>
+        <a class="ink-link" href="{{ get_url(path='files/CV_Satyajit_Puhan.pdf') }}" download>{% if od %}CV ଡାଉନଲୋଡ୍{% else %}Download CV{% endif %} {{ ic::ui(name="download") }}</a>
       </div>
     </div>
-    {% include "partials/pion.html" %}
+    <figure class="forms" data-forms>
+      <div class="forms__plate">
+        <img src="{{ get_url(path='images/hero/trefoil.png') }}" alt="" width="680" height="560" fetchpriority="high">
+        <canvas width="1360" height="1120" role="img" aria-describedby="form-title"
+                aria-label="{% if od %}ଘୂରାଇବାକୁ ଟାଣନ୍ତୁ କିମ୍ବା ତୀର କୀ ବ୍ୟବହାର କରନ୍ତୁ{% else %}Mathematical art. Drag or use the arrow keys to rotate. Home resets the view.{% endif %}"></canvas>
+        <i aria-hidden="true"></i><i aria-hidden="true"></i>
+      </div>
+      <figcaption>
+        <div id="form-title" aria-live="polite">
+          <span data-name><b>01 / 03</b> {% if od %}ଟ୍ରେଫଏଲ୍ ଗଣ୍ଠି{% else %}Trefoil knot{% endif %}</span>
+          <span data-name hidden><b>02 / 03</b> {% if od %}ସିଙ୍କଫଏଲ୍ ଗଣ୍ଠି{% else %}Cinquefoil knot{% endif %}</span>
+          <span data-name hidden><b>03 / 03</b> {% if od %}ତରଙ୍ଗିତ ବଳୟ{% else %}Twisted ring{% endif %}</span>
+        </div>
+        <div class="forms__buttons">
+          <button type="button" data-back aria-label="{% if od %}ପୂର୍ବ ଚିତ୍ର{% else %}Previous form{% endif %}">{{ ic::ui(name="arrow") }}</button>
+          <button type="button" data-next aria-label="{% if od %}ପରବର୍ତ୍ତୀ ଚିତ୍ର{% else %}Next form{% endif %}">{{ ic::ui(name="arrow") }}</button>
+        </div>
+      </figcaption>
+    </figure>
   </div>
-  <div class="wrap">
-    <div class="profile-strip">
-      <a class="intro__profile" href="{{ get_url(path='about/', lang=lang, trailing_slash=true) }}">
-        <img src="{{ get_url(path=d.image) }}" width="62" height="62" alt="">
-        <span><b>{{ config.title }}</b><small>{% if od %}ସହଯୋଗ ପାଇଁ ଉପଲବ୍ଧ{% else %}Open to collaborations{% endif %}</small></span>
-      </a>
-      <div class="record" id="stats">
-        <a href="{{ get_url(path='portfolio/', lang=lang, trailing_slash=true) }}"><strong data-stat="papers">{{ stats.papers }}</strong>{% if od %}ଗବେଷଣା ପତ୍ର{% else %}Papers{% endif %}</a>
-        <a href="{{ config.extra.inspire_author_url }}"><strong data-stat="citations">{{ stats.citations }}</strong>{% if od %}ସାଇଟେସନ୍{% else %}Citations{% endif %}</a>
-        <a href="{{ config.extra.inspire_author_url }}"><strong data-stat="hindex">{{ stats.hindex }}</strong>h-index</a>
-      </div>
-      <a class="intro__inspire" href="{{ config.extra.inspire_author_url }}">
-        <span>INSPIRE-HEP {{ ic::ui(name="external") }}</span>
-        <small id="stats-note">{% if od %}ଅପଡେଟ୍{% else %}Updated{% endif %} {{ stats.updated }}</small>
-      </a>
+  <div class="register">
+    <a href="{{ get_url(path='about/',lang=lang,trailing_slash=true) }}" class="register__author">
+      <img src="{{ get_url(path='images/about/me.webp') }}" width="58" height="58" alt="">
+      <span>{% if od %}ପଦାର୍ଥ ବିଜ୍ଞାନ ପ୍ରତିଷ୍ଠାନ{% else %}Institute of Physics{% endif %}<small>{% if od %}ଆକାଡେମିଆ ସିନିକା, ତାଇୱାନ{% else %}Academia Sinica, Taiwan{% endif %}</small></span>
+    </a>
+    <div class="register__counts" id="stats">
+      <a href="{{ get_url(path='portfolio/',lang=lang,trailing_slash=true) }}"><b data-stat="papers">{{ stats.papers }}</b>{% if od %}INSPIRE ପ୍ରବନ୍ଧ{% else %}INSPIRE papers{% endif %}</a>
+      <a href="{{ config.extra.inspire_author_url }}"><b data-stat="citations">{{ stats.citations }}</b>{% if od %}ସାଇଟେସନ୍{% else %}Citations{% endif %}</a>
+      <a href="{{ config.extra.inspire_author_url }}"><b data-stat="hindex">{{ stats.hindex }}</b>h-index</a>
     </div>
+    <a class="register__source" href="{{ config.extra.inspire_author_url }}">INSPIRE-HEP ↗<small id="stats-note">{{ stats.updated }}</small></a>
   </div>
 </section>
+<script src="{{ get_url(path='js/forms.js',cachebust=true) }}" defer></script>

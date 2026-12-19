@@ -13,13 +13,16 @@
 
 {% if not paginator or paginator.current_index == 1 %}
 <section class="section section--tight" aria-label="Map">
-  <div class="wrap">{% include "partials/talks-map.html" %}</div>
+  <details class="wrap supplement">
+    <summary>{% if lang == 'or' %}ମାନଚିତ୍ର ଦେଖନ୍ତୁ{% else %}Explore the talks map{% endif %}</summary>
+    {% include "partials/talks-map.html" %}
+  </details>
 </section>
 {% endif %}
-<section class="section">
+<section class="section section--tight">
   <div class="wrap">
     {%- set posts = paginator.pages | default(value=section.pages) -%}
-    <div class="grid grid--3">
+    <div class="talks-list">
       {% for p in posts %}
         <article class="card reveal">
           {% if p.extra.feature_image %}
@@ -35,7 +38,7 @@
               <div class="chips">{% for c in p.taxonomies.categories %}<span class="chip chip--cyan">{{ c }}</span>{% endfor %}</div>
             {% endif %}
             <p class="card__text">{{ p.summary | default(value="") | striptags | truncate(length=150) }}</p>
-            <span class="card__foot link-pill">{{ trans(key='see_details', lang=lang) }} →</span>
+            <a class="ink-link" href="{{ p.permalink }}">{{ trans(key='see_details', lang=lang) }} →</a>
           </div>
         </article>
       {% endfor %}

@@ -36,9 +36,14 @@
     </p>
 
     {% else %}
+    <nav class="topic-map" aria-label="{{ d.title }}">
+      {% for s in d.services %}
+      <a href="#area-{{ loop.index }}"><span class="caption">0{{ loop.index }}</span>{{ s.title }}</a>
+      {% endfor %}
+    </nav>
     <div class="feature-list">
       {% for s in d.services %}
-      <article class="feature reveal{% if loop.index0 % 2 == 1 %} feature--flip{% endif %}" id="area-{{ loop.index }}" style="--lane:var(--{% if loop.index0 % 3 == 0 %}q-red{% elif loop.index0 % 3 == 1 %}q-green{% else %}q-blue{% endif %})">
+      <article class="feature reveal" id="area-{{ loop.index }}" style="--lane:var(--{% if loop.index0 % 3 == 0 %}q-red{% elif loop.index0 % 3 == 1 %}q-green{% else %}q-blue{% endif %})">
         {% if s.figure %}
         <figure class="feature__fig">
           <img src="{{ get_url(path=s.figure) }}" alt="{{ s.caption | default(value='') | striptags }}" loading="lazy" decoding="async" width="1000" height="720">

@@ -21,7 +21,7 @@
 {%- endif -%}
 
 <!DOCTYPE html>
-<html lang="{{ lang }}" data-theme="dark" data-site-base="{{ get_url(path='/') }}">
+<html lang="{{ lang }}" data-theme="light" data-site-base="{{ get_url(path='/') }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@
 <meta name="description" content="{{ meta_desc | striptags | trim | truncate(length=165) }}">
 <meta name="author" content="Satyajit Puhan">
 <meta name="theme-color" content="#060c16" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 
 <link rel="canonical" href="{{ self_url }}">
@@ -64,7 +64,7 @@
 
 {% block rss %}{% if config.generate_feeds %}{{ macros::feeds() }}{% endif %}{% endblock %}
 
-{# Start with the night palette and restore explicit choices before first paint. #}
+{# Start with the light palette and restore explicit choices before first paint. #}
 <script>
 (function(){try{var t=localStorage.getItem('sp-theme');
 if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -78,6 +78,7 @@ if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)
 <style>{{ load_data(path="static/fonts/fonts.css", format="plain") | safe }}{% if lang == 'or' %}{{ load_data(path="static/fonts/fonts-or.css", format="plain") | safe }}{% endif %}</style>
 <link rel="stylesheet" href="{{ get_url(path='css/site.css', cachebust=true) }}">
 <link rel="stylesheet" href="{{ get_url(path='css/observatory.css', cachebust=true) }}">
+<link rel="stylesheet" href="{{ get_url(path='css/studio.css', cachebust=true) }}">
 <noscript><style>.reveal{opacity:1;transform:none}.nav__links{visibility:visible;opacity:1;pointer-events:auto;position:static;display:flex;flex-wrap:wrap;flex-direction:row}.nav{position:relative;height:auto}.nav__inner{flex-wrap:wrap}.nav__tools button,.assistant-fab{display:none}</style></noscript>
 {% endblock %}
 

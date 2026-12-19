@@ -187,11 +187,35 @@
     });
   });
 
+  var topics = $$('.directory details');
+  topics.forEach(function (topic) {
+    on($('summary', topic), 'click', function (e) {
+      if (topic.open && window.matchMedia('(min-width: 801px)').matches) {
+        e.preventDefault();
+        return;
+      }
+      topics.forEach(function (other) { if (other !== topic) other.open = false; });
+    });
+  });
+
   /* ---- 7. publication filter + search ---------------------------------- */
   (function publications() {
     var list = $('#pub-list');
     if (!list) return;
     var cards = $$('[data-pub]', list);
+    var views = $('.archive-view');
+    if (views) {
+      var modes = $$('button', views);
+      modes.forEach(function (mode) {
+        on(mode, 'click', function () {
+          list.dataset.layout = mode.dataset.layout;
+          modes.forEach(function (item) {
+            item.setAttribute('aria-pressed', String(item === mode));
+          });
+        });
+      });
+      views.hidden = false;
+    }
     var input = $('#pub-search-input');
     var empty = $('#pub-empty');
     var countEl = $('#pub-count');

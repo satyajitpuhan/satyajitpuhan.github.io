@@ -15,7 +15,7 @@
         {% if lang == 'or' %}
           ଗବେଷଣା ପତ୍ର, ସମ୍ମିଳନୀ ପ୍ରକାଶନ ଓ ପ୍ରିପ୍ରିଣ୍ଟ।
         {% else %}
-          <span id="pub-count">{{ sec.pages | length }}</span> entries including journal articles, conference proceedings and preprints.
+          <span id="pub-count">{% if limit > 0 %}{{ limit }}{% else %}{{ sec.pages | length }}{% endif %}</span> entries shown. Browse the full publication archive for all years.
         {% endif %}
       </p>
       <p style="margin-top:16px">
@@ -86,7 +86,14 @@
         </label>
       </div>
 
-      <div class="grid grid--3" id="pub-list">
+      <div class="archive-bar">
+        {% if hide_head %}<div aria-live="polite"><span id="pub-count">{{ sec.pages | length }}</span> {% if lang == 'or' %}ପ୍ରକାଶନ{% else %}publications{% endif %}</div>{% endif %}
+        <div class="archive-view" hidden>
+          <button data-layout="list" aria-pressed="true" aria-controls="pub-list">{% if lang == 'or' %}ତାଲିକା{% else %}List{% endif %}</button>
+          <button data-layout="grid" aria-pressed="false" aria-controls="pub-list">{% if lang == 'or' %}ଗ୍ରିଡ୍{% else %}Grid{% endif %}</button>
+        </div>
+      </div>
+      <div class="grid grid--3" id="pub-list" data-layout="list">
         {% for p in sec.pages %}
           {% if limit == 0 or loop.index0 < limit %}
           {%- set cats = p.extra.categories | default(value=[]) -%}

@@ -5,28 +5,25 @@
 <header class="nav" id="site-nav">
   <div class="nav__inner">
     <a class="brand" href="{{ home_url }}" aria-label="{{ config.title }} · {{ trans(key='home', lang=lang) }}">
-      <svg class="orbit-logo" viewBox="0 0 50 50" fill="none" aria-hidden="true">
-        <g stroke="currentColor" stroke-width="1.45">
-          <ellipse cx="25" cy="25" rx="21" ry="10" transform="rotate(-32 25 25)"/>
-          <ellipse cx="25" cy="25" rx="21" ry="10" transform="rotate(32 25 25)"/>
-          <ellipse cx="25" cy="25" rx="10" ry="21"/>
+      <svg class="orbit-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(-32 24 24)" stroke="currentColor" stroke-width="1.65" fill="none">
+          {% for x in [12,16,20,24,28,32,36] %}<ellipse cx="{{ x }}" cy="24" rx="10" ry="17"/>{% endfor %}
         </g>
-        <circle cx="25" cy="25" r="3.1" fill="currentColor"/><circle cx="42.7" cy="14" r="2.25" fill="currentColor"/>
       </svg>
       <span class="brand__name">{{ config.title }}</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="{% if lang == 'or' %}ମୁଖ୍ୟ{% else %}Primary{% endif %}">
       {% for item in config.extra.menus %}
-        {% if item.name in ["home","about","service","work","blog"] %}
+        {% if item.name in ["about","service","work","blog","visualizations"] %}
           {% set url = get_url(path=item.url | trim_start_matches(pat="/"), lang=lang, trailing_slash=true) %}
-          <a class="nav__link" href="{{ url }}"{% if current_nav == url | trim_end_matches(pat="/") %} aria-current="page"{% endif %}>{{ trans(key=item.name, lang=lang) }}</a>
+          <a class="nav__link" href="{{ url }}"{% if current_nav == url | trim_end_matches(pat="/") %} aria-current="page"{% endif %}>{% if item.name == 'visualizations' %}{% if lang == 'or' %}ଲ୍ୟାବ୍{% else %}Lab{% endif %}{% else %}{{ trans(key=item.name, lang=lang) }}{% endif %}</a>
         {% endif %}
       {% endfor %}
       <details class="nav-more">
         <summary class="nav__link">{% if lang == 'or' %}ଅଧିକ{% else %}More{% endif %}<svg viewBox="0 0 12 8" width="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></summary>
         <div class="nav-more__panel">
           {% for item in config.extra.menus %}
-            {% if item.name in ["resume","code","visualizations","social_service"] %}
+            {% if item.name in ["resume","code","social_service"] %}
               {% set more_url = get_url(path=item.url | trim_start_matches(pat="/"), lang=lang, trailing_slash=true) %}
               <a href="{{ more_url }}"{% if current_nav == more_url | trim_end_matches(pat="/") %} aria-current="page"{% endif %}>{{ trans(key=item.name, lang=lang) }}</a>
             {% endif %}
@@ -77,7 +74,7 @@
         </div>
       </details>
       {% set contact_url = get_url(path='contact/', lang=lang, trailing_slash=true) %}
-      <a class="nav__link nav__contact" href="{{ contact_url }}"{% if current_nav == contact_url | trim_end_matches(pat="/") %} aria-current="page"{% endif %}>{{ trans(key="contact", lang=lang) }}</a>
+      <a class="nav__link nav__contact" href="{{ contact_url }}"{% if current_nav == contact_url | trim_end_matches(pat="/") %} aria-current="page"{% endif %}>{{ trans(key="contact", lang=lang) }} ↗</a>
     </nav>
     <div class="nav__tools">
       <button class="icon-btn" data-palette-open aria-label="Search this site (Ctrl K)" title="Search — Ctrl K">{{ ic::ui(name="search") }}</button>

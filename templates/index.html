@@ -1,37 +1,75 @@
 {% extends "base.html" %}
 {% block title %}{{ config.title }} — {% if lang == 'or' %}ପଦାର୍ଥ ବିଜ୍ଞାନୀ{% else %}Theoretical Particle Physicist{% endif %}{% endblock %}
-
 {% block content %}
-{# The homepage is a short overview. Each section shows a handful of items and
-   links to the page that holds the rest. #}
+{% set od = lang == 'or' %}
 {% include "sections/hero.html" %}
+{% include "sections/curve-fit.html" %}
 
-{% set news_limit = 3 %}
-{% include "sections/news.html" %}
+{% set research = load_data(path="static/sections/service/" ~ lang ~ ".toml") %}
+{% set research_url = get_url(path='research/',lang=lang,trailing_slash=true) %}
+<section id="service" class="folio wrap">
+  <div class="folio__title">
+    <h2>{{ research.title }}</h2>
+    <a class="ink-link" href="{{ research_url }}">{% if od %}ସମ୍ପୂର୍ଣ୍ଣ ଗବେଷଣା{% else %}Research overview{% endif %} ↗</a>
+  </div>
+  <div class="directory">
+    <div class="directory__index">
+      {% for item in research.services %}
+        <details name="topics" {% if loop.first %}open{% endif %}>
+          <summary><span class="caption">0{{ loop.index }}</span>{{ item.title }}<i aria-hidden="true"></i></summary>
+          <div>
+            <p>{{ item.gist | safe }}</p>
+            <a class="ink-link" href="{{ research_url }}#area-{{ loop.index }}">{% if od %}ସମ୍ପର୍କିତ ପ୍ରକାଶନ{% else %}Explore this topic{% endif %} ↗</a>
+          </div>
+          <figure>
+            <img loading="lazy" src="{{ get_url(path=item.figure) }}" alt="{{ item.caption | striptags }}" width="1000" height="720">
+            <figcaption>{{ item.caption | safe }}</figcaption>
+          </figure>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-{% set about_gallery_limit = 5 %}
-{% include "sections/about.html" %}
+<section class="lab-spread" id="lab">
+  <div class="wrap">
+    <div>
+      <p class="caption">{% if od %}ପଦାର୍ଥ ବିଜ୍ଞାନ ଲ୍ୟାବ୍{% else %}Interactive physics lab{% endif %}</p>
+      <h2>{% if od %}ପାଇଅନ୍ ଭିତରେ{% else %}Inside a pion{% endif %}</h2>
+      <p>{% if od %}ପାଇଅନ୍‌ର ସ୍ପିନ୍ ଶୂନ୍ୟ। ଏହା ଭିତରେ ଥିବା କ୍ୱାର୍କର ସ୍ପିନ୍ ବଦଳାଇ ବଳର ଦିଗ ଦେଖନ୍ତୁ।{% else %}A pion has zero spin. Its quarks carry spin. What happens to the transverse color force when you reverse the spin of a struck quark?{% endif %}</p>
+      <a class="btn btn--primary" href="{{ get_url(path='visualizations/pion-spin/',lang=lang,trailing_slash=true) }}">{% if od %}ସ୍ପିନ୍ ଓ ବଳ{% else %}Explore spin &amp; force{% endif %} {{ ic::ui(name="arrow") }}</a>
+      <a class="ink-link" href="{{ get_url(path='visualizations/',lang=lang,trailing_slash=true) }}">{% if od %}ସମସ୍ତ ଭିଜୁଆଲାଇଜେସନ୍{% else %}All visualizations{% endif %} ↗</a>
+    </div>
+    {% include "partials/pion.html" %}
+  </div>
+</section>
 
-{% include "sections/research.html" %}
+{% set papers = get_section(path="portfolio/_index.md",lang=lang) %}
+<section class="folio wrap" id="portfolio">
+  <div class="folio__title">
+    <h2>{% if od %}ସଦ୍ୟତମ ଗବେଷଣା ପତ୍ର{% else %}Recent papers{% endif %}</h2>
+    <a class="ink-link" href="{{ papers.permalink }}">{% if od %}ସମସ୍ତ ପ୍ରକାଶନ{% else %}All publications{% endif %} ↗</a>
+  </div>
+  <ol class="paper-index">
+    {% for p in papers.pages | slice(end=4) %}
+      <li><a href="{{ p.permalink }}">
+        <time class="caption" datetime="{{ p.date }}">{{ p.date | date(format="%b %Y") }}</time>
+        <span>{{ p.title }}<small>{{ p.extra.service | default(value="") }}</small></span>
+        {{ ic::ui(name="arrow") }}
+      </a></li>
+    {% endfor %}
+  </ol>
+</section>
 
-{% include "sections/lab.html" %}
-
-{% set outlook_featured = true %}
-{% include "sections/outlook.html" %}
-{% set outlook_featured = false %}
-
-{% set pub_limit = 6 %}
-{% set pub_compact = true %}
-{% include "sections/publications.html" %}
-{% set pub_compact = false %}
-
-{% include "sections/resume.html" %}
-
-{% set collab_limit = 6 %}
-{% include "sections/collaborators.html" %}
-
-{% set talks_limit = 3 %}
-{% include "sections/talks.html" %}
-
-{% include "sections/contact.html" %}
+<section class="folio wrap life" id="about">
+  <img src="{{ get_url(path='images/gallery/defense-presenting-qcd.webp') }}" alt="{% if od %}ପିଏଚ୍‌ଡି ଉପସ୍ଥାପନା{% else %}Presenting QCD research at my PhD defense{% endif %}" width="1024" height="768" loading="lazy">
+  <div>
+    <p class="caption">{% if od %}ମୋ ବିଷୟରେ{% else %}About me{% endif %}</p>
+    <h2>{% if od %}ଓଡ଼ିଶାରୁ ତାଇପେ{% else %}From Odisha to Taipei{% endif %}</h2>
+    <p>{% if od %}ଓଡ଼ିଶାର ଛତ୍ରା ଗାଁରେ ମୋର ଜନ୍ମ। NIT ଜାଲନ୍ଧରରେ ପିଏଚ୍‌ଡି ପରେ ଆକାଡେମିଆ ସିନିକାରେ ଗବେଷଣା କରୁଛି।{% else %}I grew up in Chhatara, a village in Odisha. My work on the structure of mesons took me to NIT Jalandhar for my PhD, to Dubna for a visiting fellowship and now to Academia Sinica in Taipei.{% endif %}</p>
+    <a class="ink-link" href="{{ get_url(path='about/',lang=lang,trailing_slash=true) }}">{% if od %}ମୋ କାହାଣୀ{% else %}My story{% endif %} ↗</a>
+    <a class="ink-link" href="{{ get_url(path='blog/',lang=lang,trailing_slash=true) }}">{{ trans(key="blog",lang=lang) }} ↗</a>
+    <a class="ink-link" href="{{ get_url(path='news/',lang=lang,trailing_slash=true) }}">{% if od %}ସମ୍ବାଦ{% else %}News{% endif %} ↗</a>
+  </div>
+</section>
 {% endblock %}
