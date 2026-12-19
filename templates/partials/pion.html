@@ -28,19 +28,6 @@
           {% endif %}
           <small>{% if od %}ପ୍ରତୀକାତ୍ମକ ଚିତ୍ର{% else %}Pion schematic{% endif %}</small></span>
         <span id="pion-key" class="sr-only">{% if od %}ଏକ ଅପ୍ କ୍ୱାର୍କ ଓ ଏକ ଆଣ୍ଟି-ଡାଉନ୍ କ୍ୱାର୍କ।{% else %}An up quark and an anti-down quark. The colors and filaments are illustrative, with no physical scale.{% endif %}</span>
-        <div class="pion__controls">
-          <span class="pion__drag">{% if od %}ଟାଣି ଘୂରାନ୍ତୁ{% else %}Drag to rotate{% endif %}</span>
-          <button type="button" data-motion data-pause="{% if od %}ବିରାମ{% else %}Pause rotation{% endif %}" data-play="{% if od %}ଚଲାନ୍ତୁ{% else %}Play rotation{% endif %}">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="bars" d="M7 5v10m6-10v10"/><path class="play" d="M6 4l9 6-9 6z"/></svg>
-          </button>
-          <button type="button" data-reset aria-label="{% if od %}ପୂର୍ବ ସ୍ଥିତିକୁ ଫେରନ୍ତୁ{% else %}Reset view{% endif %}" title="{% if od %}ପୂର୍ବ ସ୍ଥିତିକୁ ଫେରନ୍ତୁ{% else %}Reset view{% endif %}">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3.5 7.5a7 7 0 1 1 .2 5.5"/></svg>
-          </button>
-        </div>
-        <details class="pion__about">
-          <summary aria-label="{% if od %}ପାଇଅନ୍ ବିଷୟରେ{% else %}About the illustration{% endif %}">i</summary>
-          <p>{% if od %}ଧନାତ୍ମକ ପାଇଅନ୍‌ରେ ଏକ ଅପ୍ କ୍ୱାର୍କ ଓ ଏକ ଆଣ୍ଟି-ଡାଉନ୍ କ୍ୱାର୍କ ଅଛି। ରଙ୍ଗ ଓ ରେଖା କେବଳ ବୁଝାଇବା ପାଇଁ।{% else %}The simplest picture of a positive pion pairs an up quark (<i>u</i>) with an anti-down quark (<i>d̄</i>). Gluons and sea quarks also contribute to its structure. The colors distinguish the pair, and the filaments suggest the strong interaction. Sizes and paths are illustrative.{% endif %}</p>
-        </details>
       </figcaption>
     </figure>
 <script type="module" src="{{ get_url(path='js/pion.js', cachebust=true) }}"></script>

@@ -14,12 +14,14 @@ if (lab) {
   update();
 }
 const info = figure.querySelector('details');
-document.addEventListener('click', e => {
-  if (info.open && !info.contains(e.target)) info.open = false;
-});
-info.addEventListener('keydown', e => {
-  if (e.key === 'Escape') info.open = false;
-});
+if (info) {
+  document.addEventListener('click', e => {
+    if (info.open && !info.contains(e.target)) info.open = false;
+  });
+  info.addEventListener('keydown', e => {
+    if (e.key === 'Escape') info.open = false;
+  });
+}
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 function renderer(gl) {
@@ -108,9 +110,11 @@ function tick(now) {
 }
 function sync() {
   cancelAnimationFrame(frame);
-  pause.setAttribute('aria-label',playing ? pause.dataset.pause : pause.dataset.play);
-  pause.title = pause.getAttribute('aria-label');
-  pause.classList.toggle('paused',!playing);
+  if (pause) {
+    pause.setAttribute('aria-label',playing ? pause.dataset.pause : pause.dataset.play);
+    pause.title = pause.getAttribute('aria-label');
+    pause.classList.toggle('paused',!playing);
+  }
   if (draw && playing && visible && !document.hidden && dragging === null) {
     last = performance.now();
     frame = requestAnimationFrame(tick);
@@ -149,8 +153,8 @@ canvas.addEventListener('webglcontextlost', e => {
   reset(); sync();
 });
 canvas.addEventListener('webglcontextrestored',mount);
-pause.addEventListener('click',toggle);
-home.addEventListener('click',reset);
+pause?.addEventListener('click',toggle);
+home?.addEventListener('click',reset);
 canvas.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') yaw -= .16;
   else if (e.key === 'ArrowRight') yaw += .16;
