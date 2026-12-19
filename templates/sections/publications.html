@@ -9,13 +9,13 @@
   <div class="wrap{% if not compact %} wrap--wide{% endif %}">
     {% if not hide_head %}
     <div class="sec-head reveal" style="max-width:820px">
-      <p class="eyebrow">{% if lang == 'or' %}ଗବେଷଣା ଫଳାଫଳ{% else %}Peer-reviewed output{% endif %}</p>
+      <p class="eyebrow">{% if lang == 'or' %}ଗବେଷଣା ଫଳାଫଳ{% else %}Research output{% endif %}</p>
       <h2 class="h-1">{{ sec.title }}</h2>
       <p>
         {% if lang == 'or' %}
-          ପ୍ରତ୍ୟେକ ପ୍ରକାଶନ ପାଇଁ INSPIRE-HEP, arXiv ଓ DOI ଲିଙ୍କ୍ ଦିଆଯାଇଛି।
+          ଗବେଷଣା ପତ୍ର, ସମ୍ମିଳନୀ ପ୍ରକାଶନ ଓ ପ୍ରିପ୍ରିଣ୍ଟ।
         {% else %}
-          <span id="pub-count">{{ sec.pages | length }}</span> entries — every one links straight to its INSPIRE-HEP record, arXiv preprint and journal DOI.
+          <span id="pub-count">{{ sec.pages | length }}</span> entries including journal articles, conference proceedings and preprints.
         {% endif %}
       </p>
       <p style="margin-top:16px">
@@ -154,7 +154,7 @@
 
     {% if limit > 0 and sec.pages | length > limit %}
       <p class="center" style="margin-top:28px">
-        <a class="btn btn--primary" href="{{ get_url(path='/portfolio/', lang=lang) }}">
+        <a class="btn btn--primary" href="{{ get_url(path='portfolio/', lang=lang, trailing_slash=true) }}">
           {% if lang == 'or' %}ସମସ୍ତ {{ sec.pages | length }} ପ୍ରକାଶନ ଦେଖନ୍ତୁ{% else %}Browse all {{ sec.pages | length }} publications{% endif %} →
         </a>
       </p>

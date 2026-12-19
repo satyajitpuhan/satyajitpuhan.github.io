@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block content %}
+{% set od = lang == 'or' %}
+{% set spin_lab = true %}
+<section class="intro spin-lab" data-spin="plus">
+  <div class="wrap intro__grid">
+    <div class="intro__bio">
+      <a class="intro__field" href="{{ get_url(path='visualizations/', lang=lang, trailing_slash=true) }}">← {% if od %}ପଦାର୍ଥ ବିଜ୍ଞାନ ଲ୍ୟାବ୍{% else %}Physics lab{% endif %}</a>
+      <h1>{% if od %}ପାଇଅନ୍‌ରେ କ୍ୱାର୍କ ସ୍ପିନ୍ ଓ ବର୍ଣ୍ଣ ବଳ{% else %}Quark spin and <em>color force</em>{% endif %}</h1>
+      <p class="intro__description">{% if od %}ପାଇଅନ୍‌ର ସ୍ପିନ୍ ଶୂନ୍ୟ। ଏହା ଭିତରେ ଥିବା ଅପ୍ କ୍ୱାର୍କର ସ୍ପିନ୍ ବଦଳାଇ ବଳର ଦିଗ ଦେଖନ୍ତୁ।{% else %}The pion has spin zero. Its quarks carry spin. Select the up quark’s transverse spin to see how the average color force changes just after the quark is struck.{% endif %}</p>
+      <fieldset class="spin-picks">
+        <legend>{% if od %}କ୍ୱାର୍କର ସ୍ପିନ୍{% else %}Quark spin{% endif %}</legend>
+        <label><input type="radio" name="spin" value="plus" checked><span>+x</span></label>
+        <label><input type="radio" name="spin" value="minus"><span>−x</span></label>
+        <label><input type="radio" name="spin" value="average"><span>{% if od %}ହାରାହାରି{% else %}Spin average{% endif %}</span></label>
+      </fieldset>
+      <div class="spin-result" aria-live="polite">
+        <p data-value="plus"><b>{% if od %}ସ୍ପିନ୍{% else %}Spin{% endif %} → +x</b> <strong>{% if od %}ବଳ{% else %}Force{% endif %} ↓ −y</strong></p>
+        <p data-value="minus"><b>{% if od %}ସ୍ପିନ୍{% else %}Spin{% endif %} ← −x</b> <strong>{% if od %}ବଳ{% else %}Force{% endif %} ↑ +y</strong></p>
+        <p data-value="average">{% if od %}ଦୁଇ ଦିଗରେ ସମାନ ଓ ବିପରୀତ ବଳର ହାରାହାରି ଶୂନ୍ୟ।{% else %}Equal weights cancel the two opposite forces. The net transverse force is zero.{% endif %}</p>
+      </div>
+      <p class="spin-note">{% if od %}ଏଠାରେ e₂ &gt; 0 ଧରାଯାଇଛି। ତୀରଗୁଡ଼ିକ କେବଳ ଦିଗ ଦେଖାଉଛି।{% else %}This example assumes <i>e</i>₂ &gt; 0 and a struck quark moving along −z. The arrows show directions in the transverse plane. Rotating the illustration leaves these axes fixed.{% endif %}</p>
+    </div>
+    {% include "partials/pion.html" %}
+  </div>
+  <div class="wrap"><div class="spin-theory">
+    <p class="spin-equation">F<sup>y</sup>(0) = −½ M<sub>π</sub>² e₂ s<sub>x</sub></p>
+    <div>
+      {% if od %}
+      <p>ପାଇଅନ୍‌ର ବିଶ୍ରାମ ଫ୍ରେମ୍‌ରେ e₂ ହେଉଛି ପ୍ରକୃତ ଟ୍ୱିଷ୍ଟ-୩ ବିତରଣର x² ମୋମେଣ୍ଟ। ତତ୍କ୍ଷଣାତ୍ ବଳ ଓ ସମଗ୍ର ପଥରେ ସଞ୍ଚିତ ସଂବେଗ ଭିନ୍ନ ରାଶି।</p>
+      {% else %}
+      <p>In the pion rest frame, the genuine twist-3 moment <i>e</i>₂ = ∫ dx x² ẽ(x) sets the instantaneous force in this semiclassical interpretation. Reversing the sign of <i>e</i>₂ would reverse both force arrows.</p>
+      <p>The Boer–Mulders effect involves transverse momentum accumulated along a path. A sideways shift in position alone cannot determine this force or the Drell–Yan angular asymmetry.</p>
+      {% endif %}
+      <a href="https://arxiv.org/pdf/0810.3589#page=3">Burkardt · Phys. Rev. D 88, 114502 · Eqs. (16)–(18) ↗</a>
+      <a href="https://arxiv.org/abs/1907.06960">Pasquini, Rodini &amp; Bacchetta · arXiv:1907.06960 ↗</a>
+    </div>
+  </div></div>
+</section>
+{% endblock %}

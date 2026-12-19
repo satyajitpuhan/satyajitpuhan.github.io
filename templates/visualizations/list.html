@@ -14,7 +14,7 @@
     <h1 class="h-1">{% if lang == 'or' %}ଇଣ୍ଟରାକ୍ଟିଭ୍ <em>ଭିଜୁଆଲାଇଜେସନ୍</em>{% else %}Interactive <em>visualizations</em>{% endif %}</h1>
     <p class="lede" style="margin-top:12px;max-width:64ch">
       {% if lang == 'or' %}QCD, ପାର୍ଟନ୍ ବିବର୍ତ୍ତନ, ମେକାନିକାଲ୍ ବଣ୍ଟନ ଓ ଆପେକ୍ଷିକ କାଇନେମାଟିକ୍ସର ବାସ୍ତବ-ସମୟ ଭିଜୁଆଲାଇଜେସନ୍ — ବ୍ରାଉଜରରେ ଚାଲେ।
-      {% else %}Real-time visualizations of quantum chromodynamics, parton evolution, mechanical distributions and relativistic kinematics. Each one opens full-screen and runs in the browser.{% endif %}
+      {% else %}Real-time visualizations of quantum chromodynamics, parton evolution, mechanical distributions and relativistic kinematics. Explore the models in your browser.{% endif %}
     </p>
   </div>
 </header>
@@ -22,6 +22,15 @@
 <section class="section">
   <div class="wrap">
     <div class="grid grid--3">
+      <a class="card viz-card reveal" href="{{ get_url(path='visualizations/pion-spin/', lang=lang, trailing_slash=true) }}">
+        <div class="viz-card__screen spin-preview"><img src="{{ get_url(path='images/hero/pion.webp') }}" alt=""></div>
+        <div class="card__body">
+          <span class="chip chip--mint">3D</span>
+          <h2 class="card__title">{% if lang == 'or' %}ପାଇଅନ୍‌ରେ କ୍ୱାର୍କ ସ୍ପିନ୍ ଓ ବର୍ଣ୍ଣ ବଳ{% else %}Quark spin and color force in a pion{% endif %}</h2>
+          <p class="card__text">{% if lang == 'or' %}କ୍ୱାର୍କର ସ୍ପିନ୍ ବଦଳାଇ ବଳର ଦିଗ ଦେଖନ୍ତୁ।{% else %}Flip the up quark’s spin, then average over both spins to see which part of the force cancels.{% endif %}</p>
+          <span class="card__foot">{% if lang == 'or' %}ଖୋଲନ୍ତୁ{% else %}Explore{% endif %} →</span>
+        </div>
+      </a>
       {% for it in data.viz %}
       <a class="card viz-card reveal" href="{{ get_url(path=it.url) }}" style="--viz:{{ it.hue }}"
          data-viz="{{ get_url(path=it.url) }}" data-viz-title="{{ it.title | striptags }}">

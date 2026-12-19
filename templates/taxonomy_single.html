@@ -7,7 +7,7 @@
   <div class="wrap">
     <nav class="crumbs">
       <a href="{{ get_url(path='/', lang=lang) }}">{{ trans(key='home', lang=lang) }}</a> ›
-      <a href="{{ get_url(path='/' ~ taxonomy.name ~ '/', lang=lang) }}">{{ taxonomy.name }}</a>
+      <a href="{{ get_url(path=taxonomy.name ~ '/', lang=lang, trailing_slash=true) }}">{{ taxonomy.name }}</a>
     </nav>
     <h1 class="h-1">{{ term.name }}</h1>
     <p class="lede" style="margin-top:10px">{{ trans(key='showing_all', lang=lang) }} — {{ term.pages | length }}</p>

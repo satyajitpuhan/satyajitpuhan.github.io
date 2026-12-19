@@ -18,7 +18,7 @@
     {% if not full %}
     <div class="areas">
       {% for s in d.services %}
-      <a class="card area reveal" href="{{ get_url(path='/research/', lang=lang) }}#area-{{ loop.index }}" style="--lane:var(--{% if loop.index0 % 3 == 0 %}q-red{% elif loop.index0 % 3 == 1 %}q-green{% else %}q-blue{% endif %})">
+      <a class="card area reveal" href="{{ get_url(path='research/', lang=lang, trailing_slash=true) }}#area-{{ loop.index }}" style="--lane:var(--{% if loop.index0 % 3 == 0 %}q-red{% elif loop.index0 % 3 == 1 %}q-green{% else %}q-blue{% endif %})">
         {% if s.figure %}<div class="area__fig"><img src="{{ get_url(path=s.figure) }}" alt="{{ s.caption | default(value='') | striptags }}" loading="lazy" decoding="async" width="1000" height="720"></div>{% endif %}
         <div class="card__body">
           <span class="area__num mono">{{ loop.index }} / {{ d.services | length }}</span>
@@ -30,7 +30,7 @@
       {% endfor %}
     </div>
     <p class="center" style="margin-top:28px">
-      <a class="btn btn--ghost" href="{{ get_url(path='/research/', lang=lang) }}">
+      <a class="btn btn--ghost" href="{{ get_url(path='research/', lang=lang, trailing_slash=true) }}">
         {% if lang == 'or' %}ଗବେଷଣା ବିଷୟରେ ଅଧିକ{% else %}More on the research{% endif %} {{ ic::ui(name="arrow") }}
       </a>
     </p>

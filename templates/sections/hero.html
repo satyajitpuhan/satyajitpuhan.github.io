@@ -1,86 +1,37 @@
 {% import 'partials/icons.html' as ic %}
-{%- set d = load_data(path="static/sections/home/" ~ lang ~ ".toml", required=false) -%}
-{%- set stats = load_data(path="static/data/inspire-stats.json", required=false) -%}
-{%- set pubs = get_section(path="portfolio/_index.md", lang=lang) -%}
-
-<section class="hero" id="home">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="hero__grid-lines" aria-hidden="true"></div>
-
-  <div class="wrap hero__inner">
-    <div class="hero__text reveal">
-      <p class="eyebrow eyebrow--plain">{% if lang == 'or' %}ଆକାଡେମିଆ ସିନିକା · ତାଇପେ{% else %}Institute of Physics · Academia Sinica · Taipei{% endif %}</p>
-
-      <h1 class="h-hero">
-        {% if lang == 'or' %}<span class="sr-only">ନମସ୍କାର, ମୁଁ </span>ସତ୍ୟଜିତ <em>ପୁହାଣ</em>
-        {% else %}<span class="sr-only">Hello, I am </span>Satyajit <em>Puhan</em>{% endif %}
-      </h1>
-
-      <p class="hero__role">
-        {% if lang == 'or' %}<strong>ପୋଷ୍ଟଡକ୍ଟୋରାଲ୍ ଗବେଷକ</strong> — ହାଡ୍ରନ୍ ଗଠନ ଓ ଲାଇଟ୍-ଫ୍ରଣ୍ଟ QCD{% else %}<strong>Postdoctoral Researcher</strong> — hadron structure &amp; light-front QCD{% endif %}
-      </p>
-
-      <p class="hero__desc">
-        {% if lang == 'or' %}
-          ମୁଁ ପାଇଅନ୍, କାଅନ୍ ଓ ଭାରୀ ମେସନ୍‌ର ଅନ୍ତର୍ନିହିତ ଗଠନ — TMD, GPD ଓ ଫର୍ମ ଫ୍ୟାକ୍ଟର୍ ମାଧ୍ୟମରେ ଅଧ୍ୟୟନ କରେ। NIT ଜାଲନ୍ଧରରେ ୨ ଏପ୍ରିଲ ୨୦୨୬ରେ ପିଏଚ୍‌ଡି ଡିଫେଣ୍ଡ କରିଛି।
-        {% else %}
-          I map the inside of hadrons — pions, kaons, ρ mesons and quarkonia — using transverse-momentum-dependent and generalized parton distributions, form factors and light-front dynamics. PhD defended at NIT Jalandhar on 2 April 2026; now continuing that work at Academia Sinica.
-        {% endif %}
-      </p>
-
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="{{ get_url(path='/portfolio/', lang=lang) }}">
-          {% if lang == 'or' %}ପ୍ରକାଶନ ଦେଖନ୍ତୁ{% else %}Browse publications{% endif %} {{ ic::ui(name="arrow") }}
-        </a>
-        <a class="btn btn--inspire" href="{{ config.extra.inspire_author_url }}" aria-label="{% if lang == 'or' %}INSPIRE-HEP ପ୍ରୋଫାଇଲ୍ (ନୂଆ ଟ୍ୟାବ୍){% else %}INSPIRE-HEP profile (opens INSPIRE-HEP){% endif %}">
-          {{ ic::social(name="inspire") }}
-          <span>INSPIRE-HEP</span>
-          {{ ic::ui(name="external") }}
-        </a>
-        <a class="btn btn--ghost" href="{{ get_url(path='/contact/', lang=lang) }}">{{ trans(key='contact_me', lang=lang) }}</a>
+{% set od = lang == 'or' %}
+{% set d = load_data(path="static/sections/home/" ~ lang ~ ".toml") %}
+{% set stats = load_data(path="static/data/inspire-stats.json") %}
+<section class="intro" id="home" aria-labelledby="intro-title">
+  <div class="wrap intro__grid">
+    <div class="intro__bio">
+      <p class="intro__field">{% if od %}ତାତ୍ତ୍ୱିକ କଣିକା ପଦାର୍ଥବିଜ୍ଞାନୀ{% else %}Theoretical particle physicist{% endif %}</p>
+      <h1 id="intro-title">{% if od %}ସତ୍ୟଜିତ <em>ପୁହାଣ</em>{% else %}Satyajit <em>Puhan</em>{% endif %}</h1>
+      <p class="intro__role">{% if od %}ପୋଷ୍ଟଡକ୍ଟୋରାଲ୍ ଗବେଷକ{% else %}Postdoctoral Researcher{% endif %}</p>
+      <p class="intro__place">{{ ic::ui(name="pin") }}{% if od %}ପଦାର୍ଥ ବିଜ୍ଞାନ ପ୍ରତିଷ୍ଠାନ, ଆକାଡେମିଆ ସିନିକା, ତାଇପେ{% else %}Institute of Physics, Academia Sinica · Taipei{% endif %}</p>
+      <p class="intro__description">{% if od %}ମୁଁ ଲାଇଟ୍-ଫ୍ରଣ୍ଟ QCD ମାଧ୍ୟମରେ ପାଇଅନ୍, କାଅନ୍ ଓ ଭାରୀ ମେସନ୍‌ରେ କ୍ୱାର୍କ ଓ ଗ୍ଲୁଅନ୍ କିପରି ବିତରିତ ହୁଅନ୍ତି ଓ ଗତି କରନ୍ତି, ତାହା ଅଧ୍ୟୟନ କରେ।{% else %}I use light-front QCD to map how quarks and gluons are distributed and how they move inside pions, kaons and heavy mesons.{% endif %}</p>
+      <div class="intro__actions">
+        <a class="btn btn--primary" href="{{ get_url(path='portfolio/', lang=lang, trailing_slash=true) }}">{% if od %}ପ୍ରକାଶନ ଦେଖନ୍ତୁ{% else %}View publications{% endif %} {{ ic::ui(name="arrow") }}</a>
+        <a class="btn btn--ghost" href="{{ get_url(path='files/CV_Satyajit_Puhan.pdf') }}" download>{{ ic::ui(name="download") }} {% if od %}CV ଡାଉନଲୋଡ୍{% else %}Download CV{% endif %}</a>
       </div>
-
-      <div class="hero__metrics">
-        <div class="stats" id="stats">
-          <div class="stat">
-            <div class="stat__num" data-stat="papers" data-count="{{ stats.papers | default(value=pubs.pages | length) }}">{{ stats.papers | default(value=pubs.pages | length) }}</div>
-            <div class="stat__label">{% if lang == 'or' %}ପ୍ରକାଶନ{% else %}Publications{% endif %}</div>
-          </div>
-          <div class="stat">
-            <div class="stat__num" data-stat="citations" data-count="{{ stats.citations | default(value=0) }}">{{ stats.citations | default(value=0) }}</div>
-            <div class="stat__label">{% if lang == 'or' %}ସାଇଟେସନ୍{% else %}Citations{% endif %}</div>
-          </div>
-          <div class="stat">
-            <div class="stat__num" data-stat="hindex" data-count="{{ stats.hindex | default(value=0) }}">{{ stats.hindex | default(value=0) }}</div>
-            <div class="stat__label">h-index</div>
-          </div>
-        </div>
-
-        {% include "partials/cite-chart.html" %}
-      </div>
-      <p class="stats__note dim mono" id="stats-note">
-        {% if lang == 'or' %}INSPIRE-HEP ରୁ ଦୈନିକ ସିଙ୍କ୍{% else %}Synced daily from INSPIRE-HEP{% endif %}{% if stats.updated %} · {{ stats.updated }}{% endif %}
-      </p>
     </div>
-
-    <div class="hero__visual reveal">
-      <canvas class="hero__hadron" data-hadron aria-hidden="true"></canvas>
-      {%- set laurel = '<svg class="motto__laurel" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M31 36C19 33 11 24 10 8"/><path d="M11 13c-4-1-6-4-6-8 4 0 6 3 6 8zM12 19c-4 0-7-2-8-6 4-1 7 2 8 6zM15 25c-4 1-7-1-9-4 4-2 7 0 9 4zM19 30c-3 2-7 1-9-2 4-2 7-1 9 2z" fill="currentColor" fill-opacity=".22"/><path d="M13 11c3-2 4-6 3-9-3 2-4 5-3 9zM16 18c3-2 5-5 4-9-3 2-5 5-4 9zM20 24c4-1 6-4 6-8-4 1-6 4-6 8z" fill="currentColor" fill-opacity=".22"/></svg>' -%}
-      <div class="motto" lang="la">
-        <p class="motto__line">
-          {{ laurel | safe }}
-          <span class="motto__latin">Veni<i>,</i> vidi<i>,</i> vici</span>
-          {{ laurel | replace(from='class="motto__laurel"', to='class="motto__laurel motto__laurel--r"') | safe }}
-        </p>
-        <p class="motto__en" lang="{{ lang }}">{% if lang == 'or' %}ଆସିଲି · ଦେଖିଲି · ଜୟ କଲି{% else %}I came · I saw · I conquered{% endif %}</p>
-        <span class="motto__rule" aria-hidden="true"></span>
+    {% include "partials/pion.html" %}
+  </div>
+  <div class="wrap">
+    <div class="profile-strip">
+      <a class="intro__profile" href="{{ get_url(path='about/', lang=lang, trailing_slash=true) }}">
+        <img src="{{ get_url(path=d.image) }}" width="62" height="62" alt="">
+        <span><b>{{ config.title }}</b><small>{% if od %}ସହଯୋଗ ପାଇଁ ଉପଲବ୍ଧ{% else %}Open to collaborations{% endif %}</small></span>
+      </a>
+      <div class="record" id="stats">
+        <a href="{{ get_url(path='portfolio/', lang=lang, trailing_slash=true) }}"><strong data-stat="papers">{{ stats.papers }}</strong>{% if od %}ଗବେଷଣା ପତ୍ର{% else %}Papers{% endif %}</a>
+        <a href="{{ config.extra.inspire_author_url }}"><strong data-stat="citations">{{ stats.citations }}</strong>{% if od %}ସାଇଟେସନ୍{% else %}Citations{% endif %}</a>
+        <a href="{{ config.extra.inspire_author_url }}"><strong data-stat="hindex">{{ stats.hindex }}</strong>h-index</a>
       </div>
-      <figure class="hero__portrait">
-        <img src="{{ get_url(path=d.image | default(value='images/hero/portrait.webp')) }}"
-             alt="{% if lang == 'or' %}ସତ୍ୟଜିତ ପୁହାଣ, ଅଫିସରେ ହ୍ୱାଇଟବୋର୍ଡ ସମ୍ମୁଖରେ{% else %}Satyajit Puhan at his desk, in front of a whiteboard of equations{% endif %}"
-             width="520" height="600" fetchpriority="high" decoding="async">
-      </figure>
-      <div class="hero__badge"><span class="dot"></span>{% if lang == 'or' %}ସହଯୋଗ ପାଇଁ ଉପଲବ୍ଧ{% else %}Open to collaborations{% endif %}</div>
+      <a class="intro__inspire" href="{{ config.extra.inspire_author_url }}">
+        <span>INSPIRE-HEP {{ ic::ui(name="external") }}</span>
+        <small id="stats-note">{% if od %}ଅପଡେଟ୍{% else %}Updated{% endif %} {{ stats.updated }}</small>
+      </a>
     </div>
   </div>
 </section>

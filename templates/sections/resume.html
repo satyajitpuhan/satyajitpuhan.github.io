@@ -62,7 +62,7 @@
         {% endfor %}
       </div>
       <p class="center" style="margin-top:28px">
-        <a class="btn btn--ghost" href="{{ get_url(path='/resume/', lang=lang) }}">
+        <a class="btn btn--ghost" href="{{ get_url(path='resume/', lang=lang, trailing_slash=true) }}">
           {% if lang == 'or' %}ପୂରା ବାୟୋଡାଟା{% else %}Full academic CV{% endif %} {{ ic::ui(name="arrow") }}
         </a>
       </p>

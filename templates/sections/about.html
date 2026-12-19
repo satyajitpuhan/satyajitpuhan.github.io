@@ -28,7 +28,7 @@
             {% endif %}
           </p>
           <p style="margin-top:20px">
-            <a class="btn btn--ghost" href="{{ get_url(path='/about/', lang=lang) }}">
+            <a class="btn btn--ghost" href="{{ get_url(path='about/', lang=lang, trailing_slash=true) }}">
               {% if lang == 'or' %}ପୂରା କାହାଣୀ ପଢ଼ନ୍ତୁ{% else %}Read the full story{% endif %} {{ ic::ui(name="arrow") }}
             </a>
           </p>
@@ -53,7 +53,7 @@
       </div>
       {% if gallery_limit > 0 and home.gallery | length > gallery_limit %}
         <p class="center" style="margin-top:22px">
-          <a class="btn btn--ghost btn--sm" href="{{ get_url(path='/about/', lang=lang) }}">
+          <a class="btn btn--ghost btn--sm" href="{{ get_url(path='about/', lang=lang, trailing_slash=true) }}">
             {% if lang == 'or' %}ସବୁ ଫଟୋ{% else %}All {{ home.gallery | length }} photos{% endif %} {{ ic::ui(name="arrow") }}
           </a>
         </p>

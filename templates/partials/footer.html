@@ -29,7 +29,7 @@
           {% for item in config.extra.menus %}
             {%- set url = item.url -%}
             {%- if url is starting_with("#") -%}{%- set url = home_url ~ url -%}
-            {%- elif url is starting_with("/") -%}{%- set url = get_url(path=url, lang=lang) -%}{%- endif -%}
+            {%- elif url is starting_with("/") -%}{%- set url = get_url(path=url | trim_start_matches(pat="/"), lang=lang, trailing_slash=true) -%}{%- endif -%}
             <li><a href="{{ url }}">{{ trans(key=item.name, lang=lang) }}</a></li>
           {% endfor %}
         </ul>
