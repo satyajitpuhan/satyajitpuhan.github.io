@@ -1026,8 +1026,8 @@ html[lang="or"] h1, html[lang="or"] h2 { font-family: var(--font-or); letter-spa
 }
 .life-count[hidden] { display: none; }
 html[lang="or"] .life-count { font-family: var(--font-or); font-size: .86rem; letter-spacing: .02em; text-transform: none; }
-.life-count b {
-  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0; font-variant-numeric: tabular-nums;
+.life-count__digits {
+  font-family: var(--font-mono); font-weight: 600; font-size: 1rem; letter-spacing: .08em; font-variant-numeric: tabular-nums;
   background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
 }
 .life-count__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }

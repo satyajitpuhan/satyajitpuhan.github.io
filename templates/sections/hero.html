@@ -10,22 +10,23 @@
   <div class="wrap hero__inner">
     <div class="hero__text reveal">
       {#- Time lived since 26 Oct 1996, counted in Taiwan's calendar date; filled in by the script below. -#}
-      <p class="life-count" data-life hidden><span class="life-count__dot" aria-hidden="true"></span><span data-life-text></span></p>
+      <p class="life-count" data-life hidden><span class="life-count__dot" aria-hidden="true"></span><span class="life-count__label">{% if lang == 'or' %}ଜୀବନ{% else %}Lived{% endif %}</span><span class="life-count__digits" data-life-text></span></p>
       <script>
       (function(){
         var box=document.querySelector('[data-life]'); if(!box||!window.Intl) return;
         var or=document.documentElement.lang==='or', out=box.querySelector('[data-life-text]');
         var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'numeric',day:'numeric'});
         function part(parts,t){for(var i=0;i<parts.length;i++)if(parts[i].type===t)return +parts[i].value;}
-        function unit(n,one,many){return '<b>'+n+'</b> '+(n===1?one:many);}
+        function pad(n){return ('000'+n).slice(-4);}
         function draw(){
           var p=fmt.formatToParts(new Date()), Y=part(p,'year'), M=part(p,'month'), D=part(p,'day');
           var y=Y-1996, m=M-10, d=D-26;
           if(d<0){ m--; d+=new Date(Date.UTC(Y,M-1,0)).getUTCDate(); }
           if(m<0){ y--; m+=12; }
-          out.innerHTML = or
-            ? 'ଜୀବନର <b>'+y+'</b> ବର୍ଷ · <b>'+m+'</b> ମାସ · <b>'+d+'</b> ଦିନ'
-            : 'Lived '+unit(y,'year','years')+' · '+unit(m,'month','months')+' · '+unit(d,'day','days');
+          out.textContent = pad(y)+'.'+pad(m)+'.'+pad(d);
+          var words = or ? y+' ବର୍ଷ, '+m+' ମାସ, '+d+' ଦିନ'
+            : y+(y===1?' year, ':' years, ')+m+(m===1?' month, ':' months, ')+d+(d===1?' day':' days');
+          box.title = words; box.setAttribute('aria-label',(or?'ଜୀବନ: ':'Lived ')+words);
           box.hidden=false;
         }
         draw(); setInterval(draw,60000);
