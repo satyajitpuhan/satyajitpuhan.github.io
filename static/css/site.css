@@ -1017,6 +1017,27 @@ html[lang="or"] h1, html[lang="or"] h2 { font-family: var(--font-or); letter-spa
 .hero__portrait::before { border-color: transparent; background: var(--grad); opacity: .55; filter: blur(18px); inset: -6px; }
 .hero__portrait img { border-color: color-mix(in srgb, var(--ink) 18%, transparent); }
 
+/* live Taiwan clock above the motto */
+.tw-clock { position: relative; z-index: 3; width: min(100%, 430px); margin: 0 0 14px; text-align: center; }
+.tw-clock[hidden] { display: none; }
+.tw-clock__date {
+  font-family: var(--font-mono); font-size: .66rem; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--ink-3); display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+html[lang="or"] .tw-clock__date { font-family: var(--font-or); font-size: .86rem; letter-spacing: .04em; text-transform: none; }
+.tw-clock__sep { color: var(--accent); }
+.tw-clock__time { margin-top: 4px; display: flex; justify-content: center; align-items: baseline; gap: 10px; }
+.tw-clock__time time {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1;
+  letter-spacing: .02em; font-variant-numeric: tabular-nums;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.tw-clock__zone {
+  font-family: var(--font-mono); font-size: .62rem; letter-spacing: .16em; color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px; padding: 2px 8px;
+  transform: translateY(-.55em);
+}
+
 /* the motto above the portrait */
 .motto { position: relative; z-index: 3; width: min(100%, 430px); margin: 0 0 18px; text-align: center; }
 .motto__line { display: flex; align-items: center; justify-content: center; gap: 14px; }

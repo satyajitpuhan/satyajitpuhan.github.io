@@ -118,7 +118,7 @@ function sync() {
 }
 function size() {
   // Keep fine strands legible at 1x without oversampling large displays.
-  const width = Math.round(Math.min(1410,Math.max(750,canvas.clientWidth*Math.max(1.55,devicePixelRatio))));
+  const width = Math.round(Math.min(1760,Math.max(940,canvas.clientWidth*Math.max(1.55,devicePixelRatio))));
   if (canvas.width !== width) {
     canvas.width = width;
     canvas.height = Math.round(width*halfHeight/halfWidth);

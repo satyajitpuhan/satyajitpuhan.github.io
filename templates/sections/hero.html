@@ -66,6 +66,28 @@
     <div class="hero__visual reveal">
       <canvas class="hero__hadron" data-hadron aria-hidden="true"></canvas>
       {%- set laurel = '<svg class="motto__laurel" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M31 36C19 33 11 24 10 8"/><path d="M11 13c-4-1-6-4-6-8 4 0 6 3 6 8zM12 19c-4 0-7-2-8-6 4-1 7 2 8 6zM15 25c-4 1-7-1-9-4 4-2 7 0 9 4zM19 30c-3 2-7 1-9-2 4-2 7-1 9 2z" fill="currentColor" fill-opacity=".22"/><path d="M13 11c3-2 4-6 3-9-3 2-4 5-3 9zM16 18c3-2 5-5 4-9-3 2-5 5-4 9zM20 24c4-1 6-4 6-8-4 1-6 4-6 8z" fill="currentColor" fill-opacity=".22"/></svg>' -%}
+      {#- Live clock in Taiwan time (Asia/Taipei), filled in by the script just below. -#}
+      <div class="tw-clock" data-tw-clock hidden>
+        <p class="tw-clock__date"><span data-tw-date></span><span class="tw-clock__sep" aria-hidden="true">·</span>{% if lang == 'or' %}ତାଇପେ{% else %}Taipei{% endif %}</p>
+        <p class="tw-clock__time"><time data-tw-time></time><span class="tw-clock__zone">UTC+8</span></p>
+      </div>
+      <script>
+      (function(){
+        var box=document.querySelector('[data-tw-clock]'); if(!box||!window.Intl) return;
+        var or=document.documentElement.lang==='or', tz='Asia/Taipei';
+        var date=new Intl.DateTimeFormat(or?'or-IN':'en-GB',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+        var time=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+        var d=box.querySelector('[data-tw-date]'), t=box.querySelector('[data-tw-time]');
+        function tick(){
+          var now=new Date();
+          d.textContent=date.format(now);
+          t.textContent=time.format(now);
+          t.setAttribute('datetime',now.toISOString());
+          setTimeout(tick,1000-now.getMilliseconds()+10);
+        }
+        tick(); box.hidden=false;
+      })();
+      </script>
       <div class="motto" lang="la">
         <p class="motto__line">
           {{ laurel | safe }}

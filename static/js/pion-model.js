@@ -1,8 +1,9 @@
 // A schematic of the valence content of pi+. Positions, sizes and light are
 // illustrative. The curves do not trace quark orbits or measured field lines.
 export const quarks = [[-.414, -.214, .06], [.414, .214, -.06]];
-export const halfWidth = 1.36;
-export const halfHeight = 1.16;
+// The frame leaves room around the cloud so no strand reaches the canvas edge.
+export const halfWidth = 1.70;
+export const halfHeight = 1.45;
 
 // Interleaved position, emitted RGB, diameter. The same deterministic cloud
 // supplies the WebGL scene and the poster shown without hardware acceleration.
