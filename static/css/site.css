@@ -1285,7 +1285,7 @@ p, li, .card__text { text-wrap: pretty; }
   .feyn__arrow, .feyn__v, .feyn text, .feyn__bar { opacity: 1; }
   .feyn__pulse { display: none; }
 }
-@media print { .feyn, .footer__sig { display: none !important; } }
+@media print { .feyn { display: none !important; } }
 
 /* the first section sits closer to its page header */
 .page-head + .section { padding-top: clamp(26px, 3.4vw, 48px); }
@@ -1382,15 +1382,5 @@ p, li, .card__text { text-wrap: pretty; }
 }
 .btn--primary:hover::after { transform: translateX(110%); }
 
-/* -- footer: readable INSPIRE button, and the name signed across the foot -- */
-.footer { position: relative; overflow: hidden; padding-bottom: 0; }
+/* -- footer: readable INSPIRE button -- */
 .footer .btn--inspire, .footer .btn--inspire:hover { color: #fff; }
-.footer__sig {
-  font-family: var(--font-serif); font-style: italic; font-weight: 400; white-space: nowrap; text-align: center;
-  font-size: clamp(3.2rem, 12.6vw, 11rem); line-height: .9; letter-spacing: -.01em;
-  margin: clamp(14px, 2.4vw, 30px) 0 -.2em; color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 36%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 78%);
-  -webkit-background-clip: text; background-clip: text;
-  user-select: none; pointer-events: none;
-}
