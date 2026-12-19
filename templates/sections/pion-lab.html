@@ -7,7 +7,6 @@
       <h2>{% if od %}ପାଇଅନ୍ ଭିତରେ{% else %}Inside a pion{% endif %}</h2>
       <p>{% if od %}ପାଇଅନ୍‌ର ସ୍ପିନ୍ ଶୂନ୍ୟ। ଏହା ଭିତରେ ଥିବା କ୍ୱାର୍କର ସ୍ପିନ୍ ବଦଳାଇ ବଳର ଦିଗ ଦେଖନ୍ତୁ।{% else %}A pion has zero spin. Its quarks carry spin. What happens to the transverse color force when you reverse the spin of a struck quark?{% endif %}</p>
       <a class="btn btn--primary" href="{{ get_url(path='visualizations/pion-spin/',lang=lang,trailing_slash=true) }}">{% if od %}ସ୍ପିନ୍ ଓ ବଳ{% else %}Explore spin &amp; force{% endif %} {{ ic::ui(name="arrow") }}</a>
-      <a class="ink-link" href="#mesons">{% if od %}ପାଇଅନ୍ ଓ କାଅନ୍ ତୁଳନା{% else %}Compare pion and kaon in 3D{% endif %} ↓</a>
       <a class="ink-link" href="{{ get_url(path='visualizations/',lang=lang,trailing_slash=true) }}">{% if od %}ସମସ୍ତ ଭିଜୁଆଲାଇଜେସନ୍{% else %}All visualizations{% endif %} ↗</a>
     </div>
     {% include "partials/pion.html" %}
