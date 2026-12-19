@@ -1019,11 +1019,14 @@ html[lang="or"] h1, html[lang="or"] h2 { font-family: var(--font-or); letter-spa
 
 /* time lived, above the hero eyebrow */
 .life-count {
-  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 5px 14px 5px 11px;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px;
+  display: inline-flex; align-items: center; flex-wrap: wrap; margin: 0 0 14px; padding: 5px 4px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 18px;
   background: color-mix(in srgb, var(--accent) 7%, transparent);
   font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
 }
+.life-count__group { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; }
+.life-count__group + .life-count__group { border-left: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.life-count__group:first-child { padding-left: 9px; }
 .life-count[hidden] { display: none; }
 html[lang="or"] .life-count { font-family: var(--font-or); font-size: .86rem; letter-spacing: .02em; text-transform: none; }
 .life-count__digits {
