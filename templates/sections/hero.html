@@ -11,7 +11,7 @@
     <div class="hero__text reveal">
       {#- Time lived since 26 Oct 1999, counted in Taiwan's calendar date; filled in by the script below. -#}
       <p class="life-count" data-life hidden>
-        <span class="life-count__group"><span class="life-count__dot" aria-hidden="true"></span><span class="life-count__label">{% if lang == 'or' %}ଜୀବନ{% else %}Lived{% endif %}</span><span class="life-count__digits" data-life-text></span></span>
+        <span class="life-count__group"><span class="life-count__dot" aria-hidden="true"></span><span class="life-count__digits" data-life-text></span></span>
       </p>
       <script>
       (function(){
@@ -29,7 +29,7 @@
           out.textContent = pad(y)+'.'+pad(months)+'.'+pad(days);
           var words = or ? y+' ବର୍ଷ · ମୋଟ '+months+' ମାସ · ମୋଟ '+days+' ଦିନ'
             : y+(y===1?' year':' years')+' · '+months+' months in all · '+days+' days in all';
-          box.title = words; box.setAttribute('aria-label',(or?'ଜୀବନ: ':'Lived ')+words);
+          box.title = words; box.setAttribute('aria-label',words);
           box.hidden=false;
         }
         draw(); setInterval(draw,60000);
