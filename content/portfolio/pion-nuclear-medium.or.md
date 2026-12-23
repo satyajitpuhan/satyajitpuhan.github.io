@@ -14,7 +14,7 @@ categories = ["Journal Article"]
 arxiv = "2409.05394"
 doi = "10.1016/j.physletb.2024.139114"
 inspire = "2826279"
-citations = 13
+citations = 14
 +++
 
 **Authors:** N. Kaur, S. Puhan, A. Kumar, S. Dutt, and H. Dahiya  

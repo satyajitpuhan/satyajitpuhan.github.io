@@ -1,7 +1,27 @@
 {
-  "total": 64,
-  "updated": "2026-12-22",
+  "total": 65,
+  "updated": "2026-12-23",
   "papers": [
+    {
+      "inspire": "3247211",
+      "title": "Pion tomography from generalized parton distributions",
+      "authors": "M. Goharipour et al.",
+      "date": "2026-12-22",
+      "reference": "arXiv:2612.36994",
+      "arxiv": "2612.36994",
+      "doi": "",
+      "cites": [
+        "3096412",
+        "3140657",
+        "2918260",
+        "2873357",
+        "3144150",
+        "3188657",
+        "3227068",
+        "2826279",
+        "2914151"
+      ]
+    },
     {
       "inspire": "3240234",
       "title": "Leading-twist transverse distribution amplitudes of vector ρ, K* and ϕ mesons within QCD sum rules",
@@ -140,18 +160,6 @@
       "doi": "",
       "cites": [
         "3108526"
-      ]
-    },
-    {
-      "inspire": "3191604",
-      "title": "Sensitivity to single vectorlike bottom quark production at 3 TeV CLIC",
-      "authors": "R. Benbrik et al.",
-      "date": "2026-08-15",
-      "reference": "Phys. Rev. D 114",
-      "arxiv": "2608.15134",
-      "doi": "10.1103/hq19-dn7s",
-      "cites": [
-        "2706491"
       ]
     }
   ]

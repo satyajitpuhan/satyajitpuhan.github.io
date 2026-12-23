@@ -14,7 +14,7 @@ categories = ["Journal Article"]
 arxiv = "2512.24921"
 doi = "10.1093/ptep/ptag089"
 inspire = "3096412"
-citations = 5
+citations = 6
 +++
 
 **Authors:** A. Dwivedi, S. Puhan, S. Ghosh, and H. Dahiya  
