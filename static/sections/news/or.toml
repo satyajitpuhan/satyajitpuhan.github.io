@@ -3,7 +3,8 @@ subtitle = "ମୋ ଗବେଷଣା ଯାତ୍ରାର ମୁଖ୍ୟ ମ�
 
 [[items]]
 top_title = "📄 ନୂଆ ଗବେଷଣା ପତ୍ର!"
-image = "images/portfolio/papers/three-dimensional-structure-of-pion-with-one-dynamical-first-page.webp"
+image = "images/news/2611-13805-gpd-gluon-3d.webp"
+figure = true
 title = "Three Dimensional Structure of Pion with One Dynamical Gluon in the Light-Cone Quark Model"
 date = "2026-11-10"
 description = "We study the three-dimensional structure of the pion beyond the leading Fock state by including a dynamical gluon, |π⟩=|qq̄⟩+|qq̄ g⟩."
@@ -27,7 +28,8 @@ We study the three-dimensional structure of the pion beyond the leading Fock sta
 
 [[items]]
 top_title = "🎉 ନୂଆ ପ୍ରକାଶନ!"
-image = "images/portfolio/papers/extraction-of-pion-unpolarized-quark-generalized-parton-first-page.webp"
+image = "images/news/2604-11116-tomo2d-jam21.webp"
+figure = true
 title = "Extraction of the pion unpolarized quark generalized parton distribution at zero skewness from charge form factors"
 date = "2026-11-09"
 description = "Based on a fit to experimental and lattice-QCD measurements of the pion electromagnetic form factor, using three pion parton distribution function (PDF) inputs, JAM21, xFitter and GRV, we report a data-driven…"
@@ -52,7 +54,8 @@ Based on a fit to experimental and lattice-QCD measurements of the pion electrom
 
 [[items]]
 top_title = "🎉 ନୂଆ ପ୍ରକାଶନ!"
-image = "images/portfolio/papers/pseudoscalar-charmonium-bottomonium-light-front-first-page.webp"
+image = "images/news/2606-07073-d-term.webp"
+figure = true
 title = "Mechanical distribution of the pseudoscalar charmonium and bottomonium on the light-front"
 date = "2026-10-26"
 description = "We investigate the energy-momentum tensor of pseudoscalar charmonium and bottomonium within the framework of the self-consistent light-front quark model."
@@ -77,7 +80,8 @@ We investigate the energy-momentum tensor of pseudoscalar charmonium and bottomo
 
 [[items]]
 top_title = "🎉 ନୂଆ ପ୍ରକାଶନ!"
-image = "images/portfolio/papers/charmonia-radiative-transitions.webp"
+image = "images/news/2504-14864-e1-chic0-to-jpsi.webp"
+figure = true
 title = "Radiative transitions for the ground and excited charmonia states"
 date = "2026-10-21"
 description = "In this work, we have investigated the physical properties like decay constants, radiative transitions, decay widths, and branching ratios for the ground and radially excited charmonia states."
@@ -102,7 +106,8 @@ In this work, we have investigated the physical properties like decay constants,
 
 [[items]]
 top_title = "📄 ନୂଆ ଗବେଷଣା ପତ୍ର!"
-image = "images/portfolio/papers/diffractive-vector-meson-production-from-the-light-front-first-page.webp"
+image = "images/news/2609-39647-p6-phi-rho.webp"
+figure = true
 title = "Diffractive Vector-Meson Production from the Light-Front Quark Model"
 date = "2026-09-30"
 description = "We study exclusive diffractive electroproduction of the ρ⁰, ϕ, J/ψ, and ψ(2S) mesons in the color-dipole picture using two spin-orbit light-front wave functions, S-1 and S-2."
@@ -126,7 +131,8 @@ We study exclusive diffractive electroproduction of the ρ⁰, ϕ, J/ψ, and ψ(
 
 [[items]]
 top_title = "📄 ନୂଆ ଗବେଷଣା ପତ୍ର!"
-image = "images/portfolio/papers/leading-neutron-electroproduction-at-hera-and-the-eic-first-page.webp"
+image = "images/news/2609-03368-f2pi-jam21-xfitter-grv-q2-10.webp"
+figure = true
 title = "Leading-Neutron Electroproduction at HERA and the EIC: Sullivan Process, Target Fragmentation, and Pion PDFs"
 date = "2026-09-03"
 description = "Leading-neutron electroproduction measurements from the H1 and ZEUS experiments at HERA have been used to constrain pion parton distribution functions (PDFs) at small momentum fractions within the Sullivan…"
@@ -150,7 +156,8 @@ Leading-neutron electroproduction measurements from the H1 and ZEUS experiments 
 
 [[items]]
 top_title = "📄 ନୂଆ ଗବେଷଣା ପତ୍ର!"
-image = "images/portfolio/papers/extraction-of-pion-unpolarized-quark-and-gluon-generalized-cover.svg"
+image = "images/news/2608-07085-gluon-hg-vs-t-linear.webp"
+figure = true
 title = "Extraction of Pion Unpolarized Quark and Gluon Generalized Parton Distributions using Deep Neural-Networks"
 date = "2026-08-07"
 description = "We present a deep neural-network (DNN) extraction of the pion unpolarized quark and gluon generalized parton distributions (GPDs) using the corresponding parton distribution functions (PDFs) from the JAM21 and…"
@@ -174,7 +181,8 @@ We present a deep neural-network (DNN) extraction of the pion unpolarized quark 
 
 [[items]]
 top_title = "🎉 ନୂଆ ପ୍ରକାଶନ!"
-image = "images/portfolio/papers/rho-meson-nuclear-medium.webp"
+image = "images/news/2601-11082-evolved-da-with-comp.webp"
+figure = true
 title = "Spectroscopy of the ρ meson in a symmetric nuclear medium"
 date = "2026-06-23"
 description = "In this work, we investigate the behavior of the light vector ρ meson in the presence of a symmetric nuclear medium at zero temperature."
@@ -199,7 +207,8 @@ In this work, we investigate the behavior of the light vector ρ meson in the pr
 
 [[items]]
 top_title = "🎉 ନୂଆ ପ୍ରକାଶନ!"
-image = "images/portfolio/papers/analysis-on-the-parton-distribution-functions-of-heavy-cover.svg"
+image = "images/news/2605-17389-compare-c-quark-pdfs.webp"
+figure = true
 title = "Analysis on the parton distribution functions of heavy mesons"
 date = "2026-05-17"
 description = "In this work, we investigate the constituent parton distribution functions (PDFs) of the kaon and heavy pseudoscalar mesons within the light-cone quark model."
@@ -224,7 +233,8 @@ In this work, we investigate the constituent parton distribution functions (PDFs
 
 [[items]]
 top_title = "🎉 ନୂଆ ପ୍ରକାଶନ!"
-image = "images/portfolio/papers/pion-parton-distribution-functions-in-the-light-cone-quark-cover.svg"
+image = "images/news/2604-05762-pion-valence-comparison-with-e615.webp"
+figure = true
 title = "Pion parton distribution functions in the light-cone quark model and experimental constraints"
 date = "2026-04-07"
 description = "In this work, we investigate the valence quark parton distribution functions (PDFs) of the pion within the light-cone quark model."
@@ -249,7 +259,8 @@ In this work, we investigate the valence quark parton distribution functions (PD
 
 [[items]]
 top_title = "📄 New Preprint!"
-image = "images/portfolio/papers/gluon-helicity-title.webp"
+image = "images/news/2605-30945-all-uncertainty-vs-pt-nnpdf31-nlo-y-0-0.webp"
+figure = true
 title = "Moderate-to-Large-x Gluon Helicity from J/ψ Production at √s = 27 GeV"
 date = "May 29, 2026"
 description = "New preprint on arXiv! We present the first projection for constraining the moderate-to-large-x gluon helicity distribution Δg(x) through longitudinal double-spin asymmetry (A_LL) measurements of inclusive J/ψ production in polarized proton-proton collisions at √s = 27 GeV — the center-of-mass energy of the proposed SPD experiment at NICA."
@@ -282,7 +293,8 @@ This work establishes J/ψ production at √s = 27 GeV as a powerful probe for c
 
 [[items]]
 top_title = "🎉 Paper Accepted in PRD!"
-image = "images/gallery/rho-meson-spectroscopy-0.webp"
+image = "images/news/2601-11082-mass-rho-t0-eta0-rho3-without-hyperfine.webp"
+figure = true
 title = "Spectroscopy of ρ-meson in Symmetric Nuclear Medium — Accepted in Physical Review D"
 date = "June, 2026"
 description = "Our paper on the spectroscopy of the ρ-meson in symmetric nuclear medium has been accepted for publication in Physical Review D! This work investigates the mass, decay constant, distribution amplitudes, decay width, and electromagnetic form factors of the ρ meson at finite baryonic density."
@@ -320,6 +332,7 @@ This work provides a comprehensive investigation of the ρ-meson in symmetric nu
 [[items]]
 top_title = "📄 New Preprint!"
 image = "images/portfolio/papers/heavy-mesons-mellin-moments.webp"
+figure = true
 title = "An Analysis on the Parton Distribution Functions of Heavy Mesons"
 date = "May 17, 2026"
 description = "New solo-author preprint on arXiv! We investigate the constituent PDFs of the kaon and heavy pseudoscalar mesons (D, B, Bₛ, Bc, ηc, ηb) within the light-cone quark model, with NLO DGLAP evolution. Predictions include kaon NLO structure functions for the EIC and Drell–Yan cross sections for COMPASS++/AMBER with Carbon, Tungsten, and Aluminum targets."
@@ -354,7 +367,8 @@ This is a comprehensive, solo-author investigation bridging the internal structu
 
 [[items]]
 top_title = "🎉 Paper Accepted!"
-image = "images/portfolio/papers/pion-medium-njl-model.webp"
+image = "images/news/2512-24921-pdf-high-density.webp"
+figure = true
 title = "Valence Quark Distribution of the Pion Inside a Medium with Finite Baryon Density — Accepted in PTEP"
 date = "May, 2026"
 description = "Our paper on the in-medium valence quark distribution of the pion using the light-cone quark model with constituent quark masses from the two-flavor Nambu–Jona-Lasinio model has been accepted for publication in Progress of Theoretical and Experimental Physics (PTEP)."
@@ -426,6 +440,7 @@ This is the second seminar at Prof. C. R. Ji's group. The first seminar (July 20
 [[items]]
 top_title = "📄 New Preprint!"
 image = "images/portfolio/papers/pion-gpd-form-factors.webp"
+figure = true
 title = "Extraction of Pion Unpolarized Quark Generalized Parton Distribution from Charge Form Factors"
 date = "April 13, 2026"
 description = "New preprint on arXiv! We report a data-driven determination of the unpolarized quark GPDs of the pion at zero skewness via a global fit to electromagnetic form factor and PDF data, providing impact-parameter-space interpretations and essential input for EIC, JLab 12 GeV, COMPASS, and AMBER experiments."
@@ -458,6 +473,7 @@ This work provides a unified description of the pion's electromagnetic structure
 [[items]]
 top_title = "📄 arXiv Preprint Available!"
 image = "images/gallery/mpla-pdf-ratio-plot.webp"
+figure = true
 title = "Internal Structure of Light Mesons Using the Power Law Wave Function — Now on arXiv"
 date = "April 8, 2026"
 description = "Our paper on the internal structure of pion and kaon using spin-improved power-law wave functions, published in Modern Physics Letters A (Special Issue), is now available on arXiv as e-Print: 2604.07049 [hep-ph]."
@@ -486,6 +502,7 @@ details = """
 [[items]]
 top_title = "📄 New Preprint!"
 image = "images/portfolio/papers/pion-pdf-lcqm-drellyan.webp"
+figure = true
 title = "Pion Parton Distribution Functions in the Light-Cone Quark Model and Experimental Constraints"
 date = "April 7, 2026"
 description = "New preprint on arXiv! We investigate the valence quark PDFs of the pion in the LCQM with NLO DGLAP evolution, predict the F₂ structure function at NLO accuracy validated against ZEUS and H1 HERA data, and compute Drell-Yan cross-sections with EIC projections."
@@ -606,6 +623,7 @@ description = "A heartfelt group photo after the successful PhD defense with lab
 [[items]]
 top_title = "📄 Paper Accepted!"
 image = "images/gallery/mpla-pdf-ratio-plot.webp"
+figure = true
 title = "Internal Structure of Light Mesons Using the Power Law Wave Function — Accepted in Modern Physics Letters A (Special Issue)"
 date = "1st April, 2026"
 description = "Our paper on the internal structure of pion and kaon using spin-improved power-law wave functions has been accepted for publication in a Special Issue of Modern Physics Letters A (MPLA), guest-edited by Dr. Parada Hutauruk. The work covers DAs, PDFs, TMDs, GPDs, and form factors using LFWFs with ERBL and NLO DGLAP evolution."
@@ -684,7 +702,8 @@ Asmita Mukherjee, Manibrata Sen, Vikram Rentala, Debojit Sarkar
 """
 
 [[items]]
-image = "images/gallery/prd-paper-accepted.webp"
+image = "images/news/2511-10981-f1-3d.webp"
+figure = true
 title = "Recent Paper Published in Physical Review D"
 date = "27 Feb, 2026"
 description = "Our recent paper 'Valence quark distribution of the ρ meson using a light-front quark model' has been published in Phys. Rev. D 113, 036030 (2026)."
@@ -724,7 +743,8 @@ This second edition, "Selected Topics in Effective Field Theories (EFTs)," spann
 """
 
 [[items]]
-image = "images/gallery/rho-meson-spectroscopy-0.webp"
+image = "images/news/2601-11082-gqrho03.webp"
+figure = true
 title = "Spectroscopy of ρ-meson in symmetric nuclear medium — Accepted in PRD"
 date = "Jan 16, 2026"
 description = "Our paper investigating the behavior of the light vector ρ meson in symmetric nuclear medium at zero temperature has been accepted in Physical Review D (e-Print: 2601.11082)."

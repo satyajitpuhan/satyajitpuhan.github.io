@@ -13,9 +13,9 @@
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))">
       {% for item in d.items %}
         {% if limit == 0 or loop.index0 < limit %}
-        <article class="news-item reveal">
-          <div class="news-item__thumb">
-            {% if item.image %}{% if item.image is ending_with(".svg") %}<img src="{{ get_url(path=item.image) }}" alt="" loading="lazy" decoding="async" width="240" height="310">{% else %}{%- set t = resize_image(path=item.image, width=280, op="fit_width", format="webp", quality=80) -%}<img src="{{ t.url }}" alt="" loading="lazy" decoding="async" width="240" height="310">{% endif %}{% endif %}
+        <article class="news-item{% if item.figure %} news-item--fig{% endif %} reveal">
+          <div class="news-item__thumb{% if item.figure %} news-item__thumb--fig{% endif %}">
+            {% if item.image %}{% if item.image is ending_with(".svg") %}<img src="{{ get_url(path=item.image) }}" alt="" loading="lazy" decoding="async" width="240" height="310">{% else %}{%- if item.figure %}{% set thumb_w = 560 %}{% else %}{% set thumb_w = 280 %}{% endif -%}{%- set t = resize_image(path=item.image, width=thumb_w, op="fit_width", format="webp", quality=80) -%}<img src="{{ t.url }}" alt="{% if item.figure %}{% if lang == 'or' %}ଗବେଷଣା ପତ୍ରର ଚିତ୍ର{% else %}Figure from the paper{% endif %}{% endif %}" loading="lazy" decoding="async"{% if item.figure %} width="{{ t.width }}" height="{{ t.height }}"{% else %} width="240" height="310"{% endif %}>{% endif %}{% endif %}
           </div>
           <div style="min-width:0">
             <p class="news-item__date">
