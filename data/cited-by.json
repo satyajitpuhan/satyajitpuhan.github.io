@@ -1,0 +1,166 @@
+{
+  "total": 65,
+  "updated": "2026-12-25",
+  "papers": [
+    {
+      "inspire": "3247211",
+      "title": "Pion tomography from generalized parton distributions",
+      "authors": "M. Goharipour et al.",
+      "date": "2026-12-22",
+      "reference": "arXiv:2612.36994",
+      "arxiv": "2612.36994",
+      "doi": "",
+      "cites": [
+        "3096412",
+        "3140657",
+        "2918260",
+        "2873357",
+        "3144150",
+        "3188657",
+        "3227068",
+        "2826279",
+        "2914151"
+      ]
+    },
+    {
+      "inspire": "3240234",
+      "title": "Leading-twist transverse distribution amplitudes of vector ρ, K* and ϕ mesons within QCD sum rules",
+      "authors": "W. Luo et al.",
+      "date": "2026-12-09",
+      "reference": "arXiv:2612.14503",
+      "arxiv": "2612.14503",
+      "doi": "",
+      "cites": [
+        "3108526"
+      ]
+    },
+    {
+      "inspire": "3230094",
+      "title": "Generalized transverse-momentum-dependent parton distributions of a photon and orbital angular momentum",
+      "authors": "S. Jana, A. Mukherjee, S. Nair",
+      "date": "2026-11-16",
+      "reference": "arXiv:2611.21289",
+      "arxiv": "2611.21289",
+      "doi": "",
+      "cites": [
+        "2818270",
+        "2907230",
+        "2782544"
+      ]
+    },
+    {
+      "inspire": "3227917",
+      "title": "Deeply inelastic scattering as an inverse problem",
+      "authors": "H. Li",
+      "date": "2026-11-11",
+      "reference": "arXiv:2611.15665",
+      "arxiv": "2611.15665",
+      "doi": "",
+      "cites": [
+        "3140657"
+      ]
+    },
+    {
+      "inspire": "3222313",
+      "title": "On-shell constituent approach to the light-front partonic energy-momentum tensor",
+      "authors": "A. J. A, H. Dahiya",
+      "date": "2026-11-02",
+      "reference": "arXiv:2611.02607",
+      "arxiv": "2611.02607",
+      "doi": "",
+      "cites": [
+        "2789229"
+      ]
+    },
+    {
+      "inspire": "3222321",
+      "title": "Strong vertex N N ρ in dense medium",
+      "authors": "M. Shekari Tousi, K. Azizi",
+      "date": "2026-11-02",
+      "reference": "arXiv:2611.02770",
+      "arxiv": "2611.02770",
+      "doi": "",
+      "cites": [
+        "3108526"
+      ]
+    },
+    {
+      "inspire": "3218123",
+      "title": "Parton distribution functions of the proton in a hot isospin-asymmetric nuclear medium and finite nuclei",
+      "authors": "N. Kaur et al.",
+      "date": "2026-10-22",
+      "reference": "arXiv:2610.31122",
+      "arxiv": "2610.31122",
+      "doi": "",
+      "cites": [
+        "3096412",
+        "2818000",
+        "2843133"
+      ]
+    },
+    {
+      "inspire": "3215074",
+      "title": "Constraints on pion parton distributions at small x from leading-neutron electroproduction data",
+      "authors": "C. Yang et al.",
+      "date": "2026-10-14",
+      "reference": "arXiv:2610.19415",
+      "arxiv": "2610.19415",
+      "doi": "",
+      "cites": [
+        "3199506"
+      ]
+    },
+    {
+      "inspire": "3212293",
+      "title": "Medium modification of pseudoscalar meson structure: Distribution amplitudes and parton distribution functions",
+      "authors": "M. Ridwan et al.",
+      "date": "2026-10-06",
+      "reference": "arXiv:2610.08360",
+      "arxiv": "2610.08360",
+      "doi": "",
+      "cites": [
+        "2818000"
+      ]
+    },
+    {
+      "inspire": "3209097",
+      "title": "Twist-4 GTMDs of sea quarks at zero skewness in the light-cone quark model",
+      "authors": "X. Luan, Z. Lu",
+      "date": "2026-09-29",
+      "reference": "arXiv:2609.34937",
+      "arxiv": "2609.34937",
+      "doi": "",
+      "cites": [
+        "2706491"
+      ]
+    },
+    {
+      "inspire": "3209214",
+      "title": "Pion structure in magnetized nuclear medium at finite temperature",
+      "authors": "F. S. N. K et al.",
+      "date": "2026-09-29",
+      "reference": "arXiv:2609.37186",
+      "arxiv": "2609.37186",
+      "doi": "",
+      "cites": [
+        "2818000",
+        "2826279",
+        "2843133",
+        "2873357",
+        "3140657"
+      ]
+    },
+    {
+      "inspire": "3200937",
+      "title": "Electromagnetic structure of strange vector mesons in nuclear medium",
+      "authors": "P. T. P. Hutauruk, T. Mart, K. Tsushima",
+      "date": "2026-09-07",
+      "reference": "arXiv:2609.06938",
+      "arxiv": "2609.06938",
+      "doi": "",
+      "cites": [
+        "3108526"
+      ]
+    }
+  ]
+}

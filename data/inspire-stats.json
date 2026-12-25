@@ -1,0 +1,24 @@
+{
+  "papers": 46,
+  "citations": 261,
+  "hindex": 10,
+  "journal_articles": 26,
+  "proceedings": 12,
+  "preprints": 8,
+  "papers_by_year": {
+    "2023": 2,
+    "2024": 9,
+    "2025": 14,
+    "2026": 21
+  },
+  "updated": "2026-12-25",
+  "exclude": [
+    3168377
+  ],
+  "citations_by_year": {
+    "2023": 2,
+    "2024": 44,
+    "2025": 86,
+    "2026": 129
+  }
+}

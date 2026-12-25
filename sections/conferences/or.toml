@@ -1,0 +1,153 @@
+top_title = "ଶୈକ୍ଷଣିକ"
+title = "ମୁଁ ଯୋଗ ଦେଇଥିବା ସମ୍ମିଳନୀ"
+subtitle = "କର୍ମଶାଳା, ସ୍କୁଲ୍ ଓ ଆନ୍ତର୍ଜାତୀୟ ସମ୍ମିଳନୀ, ଯେଉଁଠାରେ ମୁଁ ବକ୍ତୃତା ବା ପୋଷ୍ଟର ଉପସ୍ଥାପନ କରିଛି କିମ୍ବା ଯୋଗ ଦେଇଛି।"
+
+[[events]]
+title = "EIC-Asia Workshop 2026 — Academia Sinica"
+date = "Apr 29 – May 1, 2026"
+venue = "Institute of Physics, Academia Sinica, Taipei, Taiwan"
+mode = "Participant"
+type = "Workshop"
+description = "QCD ଓ ହାଡ୍ରନ୍ ଗଠନ ଉପରେ EIC-Asia କର୍ମଶାଳାରେ ଯୋଗ ଦେଇଥିଲି।"
+image = "images/blog/posts/eic-asia-2026-group.webp"
+
+[[events]]
+title = "Seminar — Extraction of Pion GPDs (Prof. C. R. Ji's Group, NCSU)"
+date = "Apr 17, 2026"
+venue = "Prof. C. R. Ji's Research Group, NCSU, USA (via Zoom from IOP, Academia Sinica)"
+mode = "Talk"
+type = "Seminar"
+description = "'Extraction of Pion GPDs' ବିଷୟରେ ସେମିନାର୍ ଦେଇଥିଲି।"
+image = "images/blog/posts/crji-seminar.webp"
+
+[[events]]
+title = "IITB-CFNS-CTEQ School 2026 — IIT Bombay"
+date = "Feb 2026"
+venue = "Indian Institute of Technology Bombay, Mumbai"
+mode = "Participant"
+type = "School"
+description = "EIC ପାଇଁ ପର୍ଟର୍ବେଟିଭ୍ QCD ସ୍କୁଲରେ ଯୋଗ ଦେଇଥିଲି।"
+
+[[events]]
+title = "SATPP 2026 — ICTS Bengaluru"
+date = "Jan 2026"
+venue = "International Centre for Theoretical Sciences (ICTS), Bengaluru"
+mode = "Participant"
+type = "School"
+description = "କଣିକା ପଦାର୍ଥ ବିଜ୍ଞାନର ଉନ୍ନତ ବିଷୟ ଉପରେ ସ୍କୁଲରେ ଯୋଗ ଦେଇଥିଲି।"
+
+[[events]]
+title = "Interplay of Gravity and Strong Interactions — BLTP, JINR"
+date = "Aug 2025"
+venue = "Bogoliubov Laboratory of Theoretical Physics, JINR, Dubna, Russia"
+mode = "Talk"
+type = "Conference"
+description = "'Gravitational Form Factors of Pion' ବିଷୟରେ ବକ୍ତୃତା ଦେଇଥିଲି।"
+image = "images/blog/posts/jinr-bltp-2025.webp"
+
+[[events]]
+title = "Seminar — Internal Structure of Light Mesons (Prof. C. R. Ji's Group, NCSU)"
+date = "Jul 4, 2025"
+venue = "Prof. C. R. Ji's Research Group, NCSU, USA (online)"
+mode = "Talk"
+type = "Seminar"
+description = "'Internal Structure of Light Mesons through Distribution Functions' ବିଷୟରେ ସେମିନାର୍ ଦେଇଥିଲି।"
+image = "images/blog/posts/crji-seminar.webp"
+
+[[events]]
+title = "Seminar — Pion, Kaon and ρ Meson (JINR)"
+date = "Mar 28, 2025"
+venue = "JINR, Dubna, Russia (online)"
+mode = "Talk"
+type = "Seminar"
+description = "'Internal structure of pion, kaon, and ρ meson in light front dynamics' ବିଷୟରେ ସେମିନାର୍ ଦେଇଥିଲି।"
+image = "images/blog/posts/jinr-seminar-2025.webp"
+
+[[events]]
+title = "ICFHEP 2025 — IIT Bhilai"
+date = "Feb 13–15, 2025"
+venue = "Indian Institute of Technology Bhilai, Chhattisgarh"
+mode = "In Person"
+type = "Conference"
+description = "ICFHEP ଆନ୍ତର୍ଜାତୀୟ ସମ୍ମିଳନୀରେ ଅଂଶଗ୍ରହଣ କରିଥିଲି।"
+image = "images/blog/posts/icfhep-2025.webp"
+
+[[events]]
+title = "68th DAE SNP 2024 — IIT Roorkee"
+date = "Dec 07–11, 2024"
+venue = "Indian Institute of Technology Roorkee, Uttarakhand"
+mode = "Talk"
+type = "Symposium"
+description = "'Spin-1 unpolarized GPDs in Light-front formalism' ବିଷୟରେ ବକ୍ତୃତା ଦେଇଥିଲି।"
+image = "images/blog/posts/dae-snp-2024.webp"
+
+[[events]]
+title = "HHIQCD 2024 — Kyoto University"
+date = "Oct 14 – Nov 15, 2024"
+venue = "Yukawa Institute for Theoretical Physics, Kyoto University, Japan"
+mode = "Talk"
+type = "Workshop"
+description = "'Structural analysis of Pion and Kaon with distribution functions' ବିଷୟରେ ବକ୍ତୃତା ଦେଇଥିଲି।"
+image = "images/blog/posts/hhiqcd-2024.webp"
+
+[[events]]
+title = "PSI Summer School 2024 — Zuoz"
+date = "Aug 4–10, 2024"
+venue = "Lyceum Alpinum, Zuoz, Switzerland"
+mode = "Participant"
+type = "Summer School"
+description = "PSI କଣିକା ପଦାର୍ଥ ବିଜ୍ଞାନ ଗ୍ରୀଷ୍ମକାଳୀନ ସ୍କୁଲରେ ଯୋଗ ଦେଇଥିଲି।"
+image = "images/blog/posts/psi-zuoz-2024.webp"
+
+[[events]]
+title = "ICTS-TIFR 2024 — Bengaluru"
+date = "Jan 29 – Feb 09, 2024"
+venue = "International Centre for Theoretical Sciences (ICTS-TIFR), Bengaluru, India"
+mode = "Talk"
+type = "School & Workshop"
+description = "'Structural analysis of pion with distribution functions (TMDs, GPDs and GDAs)' ବିଷୟରେ ବକ୍ତୃତା ଦେଇଥିଲି।"
+image = "images/blog/posts/icts-tifr-2024.webp"
+
+[[events]]
+title = "HQL 2023 — TIFR Mumbai"
+date = "Nov 28 – Dec 2, 2023"
+venue = "Tata Institute of Fundamental Research (TIFR), Mumbai, India"
+mode = "Poster"
+type = "Conference"
+description = "HQL 2023 ଆନ୍ତର୍ଜାତୀୟ ସମ୍ମିଳନୀରେ ଏକ ପୋଷ୍ଟର ଉପସ୍ଥାପନ କରିଥିଲି।"
+image = "images/blog/posts/hql-2023-poster.webp"
+
+[[events]]
+title = "Shivalik HEPCATs Meetings 2023"
+date = "Jan 27–28 & May 12, 2023"
+venue = "IIT Mandi & NIT Jalandhar"
+mode = "Participant"
+type = "Meeting"
+description = "IIT ମାଣ୍ଡି ଓ NIT ଜାଲନ୍ଧରରେ ଶିବାଲିକ୍ HEPCATs ବୈଠକରେ ଯୋଗ ଦେଇଥିଲି।"
+image = "images/blog/posts/shivalik-hepcats-2023.webp"
+
+[[events]]
+title = "Workshop on Hadron Physics 2023"
+date = "Jan 16–20, 2023"
+venue = "Dr. B R Ambedkar NIT, Jalandhar"
+mode = "Participant"
+type = "Workshop"
+description = "NIT ଜାଲନ୍ଧରରେ ଆୟୋଜିତ ହାଡ୍ରନ୍ ଫିଜିକ୍ସ କର୍ମଶାଳାରେ ଯୋଗ ଦେଇଥିଲି।"
+image = "images/blog/posts/hadron-physics-2023.webp"
+
+[[events]]
+title = "XXV DAE-BRNS HEP Symposium — IISER Mohali"
+date = "Dec 2022"
+venue = "IISER Mohali, Punjab"
+mode = "Participant"
+type = "Symposium"
+description = "XXV DAE-BRNS ଉଚ୍ଚ ଶକ୍ତି ପଦାର୍ଥ ବିଜ୍ଞାନ ସମ୍ମିଳନୀରେ ଯୋଗ ଦେଇଥିଲି।"
+
+[[events]]
+title = "Celebrating a Decade of the Higgs"
+date = "Jun 6–10, 2022"
+venue = "TIFR, Mumbai (Online)"
+mode = "Online"
+type = "Webinar"
+description = "TIFR ମୁମ୍ବାଇ ଦ୍ୱାରା ଆୟୋଜିତ ଅନଲାଇନ୍ ୱେବିନାରରେ ଅଂଶଗ୍ରହଣ କରିଥିଲି।"
+image = "images/blog/posts/higgs-decade-tifr-2022.webp"
