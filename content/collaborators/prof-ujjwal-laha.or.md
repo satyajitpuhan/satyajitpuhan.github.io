@@ -8,7 +8,7 @@ research_interests = "Quantum Scattering, Coulomb-Distorted Nuclear Scattering, 
 about = "Prof. Ujjwal Laha is a distinguished Professor in the Department of Physics at the National Institute of Technology, Jamshedpur. An expert in Theoretical Physics with an impressive h-index and vast citations, his highly influential work explores quantum scattering, Coulomb-distorted nuclear scattering, and Hamiltonian hierarchies within complex potentials."
 institution = "Professor, NIT Jamshedpur"
 image = ""
-website = "https://scholar.google.com/citations?user=024012060180"
+website = ""
 +++
 
 

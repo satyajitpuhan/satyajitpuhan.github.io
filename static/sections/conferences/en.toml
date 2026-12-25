@@ -3,6 +3,15 @@ title = "Conferences I Have Attended"
 subtitle = "Workshops, summer schools, and international conferences where I presented talks, posters, or participated."
 
 [[events]]
+title = "EIC-Asia Workshop 2026 — Academia Sinica"
+date = "Apr 29 – May 1, 2026"
+venue = "Institute of Physics, Academia Sinica, Taipei, Taiwan"
+mode = "Participant"
+type = "Workshop"
+description = "Attended the EIC-Asia Workshop on QCD and Hadron Structure: lattice QCD, and meson and nucleon structure at the EIC."
+image = "images/blog/posts/eic-asia-2026-group.webp"
+
+[[events]]
 title = "Seminar — Extraction of Pion GPDs (Prof. C. R. Ji's Group, NCSU)"
 date = "Apr 17, 2026"
 venue = "Prof. C. R. Ji's Research Group, NCSU, USA (via Zoom from IOP, Academia Sinica)"
@@ -10,6 +19,49 @@ mode = "Talk"
 type = "Seminar"
 description = "Presented 'Extraction of Pion GPDs' at Prof. C. R. Ji's Research Group meeting. Discussed data-driven extraction of pion unpolarized quark GPDs at zero skewness, form factor fitting, and impact-parameter-space interpretations."
 image = "images/blog/posts/crji-seminar.webp"
+
+[[events]]
+title = "IITB-CFNS-CTEQ School 2026 — IIT Bombay"
+date = "Feb 2026"
+venue = "Indian Institute of Technology Bombay, Mumbai"
+mode = "Participant"
+type = "School"
+description = "School on Perturbative QCD for the EIC: perturbative QCD, recent experimental results and hands-on Monte Carlo tutorials."
+
+[[events]]
+title = "SATPP 2026 — ICTS Bengaluru"
+date = "Jan 2026"
+venue = "International Centre for Theoretical Sciences (ICTS), Bengaluru"
+mode = "Participant"
+type = "School"
+description = "School for Advanced Topics in Particle Physics: low-energy and high-energy effective field theories."
+
+[[events]]
+title = "Interplay of Gravity and Strong Interactions — BLTP, JINR"
+date = "Aug 2025"
+venue = "Bogoliubov Laboratory of Theoretical Physics, JINR, Dubna, Russia"
+mode = "Talk"
+type = "Conference"
+description = "Delivered a talk on 'Gravitational Form Factors of Pion'."
+image = "images/blog/posts/jinr-bltp-2025.webp"
+
+[[events]]
+title = "Seminar — Internal Structure of Light Mesons (Prof. C. R. Ji's Group, NCSU)"
+date = "Jul 4, 2025"
+venue = "Prof. C. R. Ji's Research Group, NCSU, USA (online)"
+mode = "Talk"
+type = "Seminar"
+description = "Presented 'Internal Structure of Light Mesons through Distribution Functions'."
+image = "images/blog/posts/crji-seminar.webp"
+
+[[events]]
+title = "Seminar — Pion, Kaon and ρ Meson (JINR)"
+date = "Mar 28, 2025"
+venue = "JINR, Dubna, Russia (online)"
+mode = "Talk"
+type = "Seminar"
+description = "Presented 'Internal structure of pion, kaon, and ρ meson in light front dynamics'."
+image = "images/blog/posts/jinr-seminar-2025.webp"
 
 [[events]]
 title = "ICFHEP 2025 — IIT Bhilai"
@@ -82,6 +134,14 @@ mode = "Participant"
 type = "Workshop"
 description = "Attended the Workshop on Hadron Physics, 2023 organized by NIT Jalandhar."
 image = "images/blog/posts/hadron-physics-2023.webp"
+
+[[events]]
+title = "XXV DAE-BRNS HEP Symposium — IISER Mohali"
+date = "Dec 2022"
+venue = "IISER Mohali, Punjab"
+mode = "Participant"
+type = "Symposium"
+description = "Attended the XXV DAE-BRNS High Energy Physics Symposium."
 
 [[events]]
 title = "Celebrating a Decade of the Higgs"

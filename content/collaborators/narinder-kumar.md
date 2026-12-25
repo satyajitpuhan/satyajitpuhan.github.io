@@ -47,28 +47,28 @@ address = "Department of Physics, Doaba College Jalandhar, Vidyalaya Marg, Pin-1
 
 - **Generalized Parton Distributions of Pion for Non-Zero Skewness in AdS/QCD**  
   *Navdeep Kaur, Narinder Kumar, Chandan Mondal, Harleen Dahiya* (Jul 3, 2018)  
-  *Nucl.Phys.B 934 (2018) 80-95* | **31 Citations**
+  *Nucl.Phys.B 934 (2018) 80-95* | **41 Citations**
 
 - **Gravitational form factors and angular momentum densities in light-front quark-diquark model**  
   *Narinder Kumar, Chandan Mondal, Neetika Sharma* (Dec 6, 2017)  
-  *Eur.Phys.J.A 53 (2017) 12, 237* | **30 Citations**
+  *Eur.Phys.J.A 53 (2017) 12, 237* | **35 Citations**
 
 - **Tomography of light mesons in the light-cone quark model**  
   *Satvir Kaur, Narinder Kumar, Jiangshan Lan, Chandan Mondal, Harleen Dahiya* (Feb 4, 2020)  
-  *Phys.Rev.D 102 (2020) 1, 014021* | **28 Citations**
+  *Phys.Rev.D 102 (2020) 1, 014021* | **34 Citations**
 
 - **T-even TMDs for the spin-0 pseudo-scalar mesons upto twist-4 using light-front formalism**  
   *Satyajit Puhan, Shubham Sharma, Navpreet Kaur, Narinder Kumar, Harleen Dahiya* (Oct 5, 2023)  
-  *JHEP 02 (2024) 075* | **27 Citations**
+  *JHEP 02 (2024) 075* | **35 Citations**
 
 - **Sivers and Boer–Mulders GTMDs in light-front holographic quark–diquark model**  
   *Dipankar Chakrabarti, Narindar Kumar, Tanmay Maji, Asmita Mukherjee* (Feb 19, 2019)  
-  *Eur.Phys.J.Plus 135 (2020) 6, 496* | **23 Citations**
+  *Eur.Phys.J.Plus 135 (2020) 6, 496* | **29 Citations**
 
 - **Wigner distributions for an electron**  
   *Narinder Kumar, Chandan Mondal* (May 9, 2017)  
-  *Nucl.Phys.B 931 (2018) 226-249* | **21 Citations**
+  *Nucl.Phys.B 931 (2018) 226-249* | **23 Citations**
 
 - **Charge and longitudinal momentum distributions in transverse coordinate space**  
   *Chandan Mondal, Narinder Kumar, Harleen Dahiya, Dipankar Chakrabarti* (Aug 3, 2016)  
-  *Phys.Rev.D 94 (2016) 7, 074028* | **18 Citations**
+  *Phys.Rev.D 94 (2016) 7, 074028* | **20 Citations**

@@ -14,6 +14,14 @@ text = "Code, data and figures for ρ, φ, J/ψ and ψ(2S) production in the col
 text_or = "କଲର-ଡାଇପୋଲ୍ ଚିତ୍ରରେ ρ, φ, J/ψ ଓ ψ(2S) ଉତ୍ପାଦନର କୋଡ୍, ଡାଟା ଓ ଚିତ୍ର (arXiv:2609.39647)।"
 
 [[repo]]
+name = "LN-DIS-Pythia"
+status = "paper"
+title = "Leading neutrons in DIS at HERA and the EIC"
+title_or = "HERA ଓ EIC ରେ DIS ର ଲିଡିଂ ନିଉଟ୍ରନ୍"
+text = "Pythia 8 codes and the codes for the figures of leading-neutron electroproduction at HERA (H1, ZEUS) and the EIC: the Sullivan process, target fragmentation and pion PDFs (arXiv:2609.03368). With Wen-Chen Chang and Chia-Yu Hsieh."
+text_or = "HERA (H1, ZEUS) ଓ EIC ରେ ଲିଡିଂ-ନିଉଟ୍ରନ୍ ଇଲେକ୍ଟ୍ରୋପ୍ରଡକ୍ସନ୍‌ର Pythia 8 କୋଡ୍ ଓ ଚିତ୍ରର କୋଡ୍: ସୁଲିଭାନ୍ ପ୍ରକ୍ରିୟା, ଟାର୍ଗେଟ୍ ଫ୍ରାଗମେଣ୍ଟେସନ୍ ଓ ପାଇଅନ୍ PDF (arXiv:2609.03368)। ୱେନ୍-ଚେନ୍ ଚାଙ୍ଗ ଓ ଚିଆ-ୟୁ ସିଏଙ୍କ ସହ।"
+
+[[repo]]
 name = "Pion-Kaon-Photon-TDAs-LFQM"
 status = "figures"
 title = "Pion- and kaon-to-photon TDAs"
@@ -23,7 +31,7 @@ text_or = "ଲିଡିଂ-ଟ୍ୱିଷ୍ଟ ଭେକ୍ଟର ଓ ଆକ�
 
 [[repo]]
 name = "Deuteron-Light-Front"
-status = "figures"
+status = "private"
 title = "The deuteron on the light front"
 title_or = "ଲାଇଟ୍-ଫ୍ରଣ୍ଟରେ ଡ୍ୟୁଟେରନ୍"
 text = "Twenty deuteron models as light-front wave functions: form factors, structure functions, GPDs and TMDs, compared with data."

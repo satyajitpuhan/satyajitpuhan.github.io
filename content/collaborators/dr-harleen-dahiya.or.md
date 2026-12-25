@@ -9,7 +9,7 @@ inspire = "https://inspirehep.net/authors/1047815"
 github = ""
 scholar = ""
 orcid = ""
-about = "Dr. Harleen Dahiya is an Associate Professor in the Department of Physics at Dr. B R Ambedkar National Institute of Technology Jalandhar. A SERB-POWER Fellow and Distinguished Young Scientist awardee, she has published over 218 papers on INSPIRE-HEP, supervised 11+ PhD scholars, and led 8+ DST/SERB-funded research projects. She served as Head of Department (2019-2021) and Associate Dean Faculty Welfare (2023-2026), and recently convened the prestigious 69th DAE-BRNS Symposium on Nuclear Physics."
+about = "Dr. Harleen Dahiya is an Associate Professor in the Department of Physics at Dr. B R Ambedkar National Institute of Technology Jalandhar. A SERB-POWER Fellow and Distinguished Young Scientist awardee, she has published over 230 papers on INSPIRE-HEP, supervised 11+ PhD scholars, and led 8+ DST/SERB-funded research projects. She served as Head of Department (2019-2021) and Associate Dean Faculty Welfare (2023-2026), and recently convened the prestigious 69th DAE-BRNS Symposium on Nuclear Physics."
 institution = "Dr. B R Ambedkar NIT, Jalandhar"
 image = ""
 website = ""
@@ -47,15 +47,15 @@ email = "dahiyah@nitj.ac.in"
 
 - ** ସ୍ପିନ୍ 1/2 ^ +, ସ୍ପିନ୍ 3/2 ^ + ଏବଂ ନିମ୍ନ ମିଛ ଏବଂ ଚିତ୍ତାକର୍ଷକ ବାରିଅନ୍ ର ଚୁମ୍ବକୀୟ ମୁହୂର୍ତ୍ତ **  
   * ନିତିକା ଶର୍ମା, ହାର୍ଲିନ୍ ଡାହିଆ, ପି। ଚାଟଲି, ମନମୋହନ ଗୁପ୍ତା * (ମାର୍ଚ, 2010)  
-  * Phys.Rev.D 81 (2010) 073001 * | | ** 115 ଉଦ୍ଧୃତି **
+  * Phys.Rev.D 81 (2010) 073001 * | | ** 124 ଉଦ୍ଧୃତି **
 
 - ** ଚିରାଲ୍ କ୍ୱାର୍କ ମଡେଲରେ ଅକ୍ଟେଟ୍ ଏବଂ ଡିକ୍ୟୁପ୍ଲେଟ୍ ବାରିଅନ୍ ଚୁମ୍ବକୀୟ ମୁହୂର୍ତ୍ତ **  
   * ହାର୍ଲିନ୍ ଡାହିୟା, ମନମୋହନ ଗୁପ୍ତା * (ନଭେମ୍ବର, 2002)  
-  * Phys.Rev.D 67 (2003) 114015 * | | ** 88 ଉଦ୍ଧୃତି **
+  * Phys.Rev.D 67 (2003) 114015 * | | ** 91 ଉଦ୍ଧୃତି **
 
 - ** ବିନ୍ୟାସ ମିଶ୍ରଣ ସହିତ ଚିରାଲ୍ କ୍ୱାର୍କ ମଡେଲ୍ **  
   * ହାର୍ଲିନ୍ ଡାହିଆ, ମନମୋହନ ଗୁପ୍ତା * (ଡିସେମ୍ବର, 2000)  
-  * Phys.Rev.D 64 (2001) 014013 * | | ** 69 ଉଦ୍ଧୃତି **
+  * Phys.Rev.D 64 (2001) 014013 * | | ** 70 ଉଦ୍ଧୃତି **
 
 - ** ଅକ୍ଟେଟ୍ ଚୁମ୍ବକୀୟ ମୁହୂର୍ତ୍ତ ଏବଂ ଚିରାଲ୍ କ୍ୱାର୍କ ମଡେଲରେ କୋଲେମାନ୍-ଗ୍ଲାସୋ ରାଶି ନିୟମ ଉଲ୍ଲଂଘନ **  
   * ହାର୍ଲିନ୍ ଦାହିୟା, ମନମୋହନ ଗୁପ୍ତା * (ଅଗଷ୍ଟ, 2002)  
@@ -63,7 +63,7 @@ email = "dahiyah@nitj.ac.in"
 
 - ** ବିନ୍ୟାସ ମିଶ୍ରଣ ସହିତ ଚିରାଲ୍ ଉପାଦାନ କ୍ୱାର୍କ ମଡେଲରେ ଦୁର୍ବଳ ଭେକ୍ଟର ଏବଂ ଅକ୍ଷୀୟ-ଭେକ୍ଟର ଫର୍ମ କାରକ **  
   * ନିତିକା ଶର୍ମା, ହାର୍ଲିନ୍ ଡାହିଆ, ପି। ଚାଟଲି, ମନମୋହନ ଗୁପ୍ତା * (ଏପ୍ରିଲ୍, 2009)  
-  * Phys.Rev.D 79 (2009) 077503 * | | ** 41 ଉଦ୍ଧୃତି **
+  * Phys.Rev.D 79 (2009) 077503 * | | ** 43 ଉଦ୍ଧୃତି **
 
 - ** ନ୍ୟୁକ୍ଲିଅନର ସ୍ପିନ୍ ଏବଂ ସ୍ୱାଦ ଅଜବ କ୍ୱାର୍କ ବିଷୟବସ୍ତୁ **  
   * ହାର୍ଲିନ୍ ଡାହିୟା, ମନମୋହନ ଗୁପ୍ତା * (ଜୁନ୍, 2008)  

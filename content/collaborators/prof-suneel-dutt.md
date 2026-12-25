@@ -29,24 +29,24 @@ website = ""
 
 - **High-charge relativistic electron bunches from a kHz laser-plasma accelerator**  
   *Dominykas Gustas, Diego Guénot, Aline Vernier, Shankar Dutt, Frederik Böhle et al.* (Nov 17, 2017)  
-  *Phys.Rev.Accel.Beams 21 (2018) 1, 013401* | **32 Citations**
+  *Phys.Rev.Accel.Beams 21 (2018) 1, 013401* | **36 Citations**
 
 - **Incomplete fusion in O16+Y89 reactions at energies of ≈7 MeV/nucleon**  
   *Muntazir Gull, Kamal Kumar, Sabir Ali, Tauseef Ahmad, S. Dutt et al.* (Sep 6, 2018)  
-  *Phys.Rev.C 98 (2018) 3, 034603* | **20 Citations**
+  *Phys.Rev.C 98 (2018) 3, 034603* | **21 Citations**
 
 - **Pion valence quark distributions in asymmetric nuclear matter at finite temperature**  
   *Satyajit Puhan, Navpreet Kaur, Arvind Kumar, Suneel Dutt, Harleen Dahiya* (Aug 14, 2024)  
-  *Phys.Rev.D 110 (2024) 5, 054042* | **14 Citations**
+  *Phys.Rev.D 110 (2024) 5, 054042* | **18 Citations**
 
 - **Magnetic moments of decuplet baryons in asymmetric strange hadronic matter at finite temperature**  
   *Arvind Kumar, Suneel Dutt, Harleen Dahiya* (Nov 6, 2023)  
-  *Eur.Phys.J.A 60 (2024) 1, 4* | **14 Citations**
+  *Eur.Phys.J.A 60 (2024) 1, 4* | **18 Citations**
 
 - **Effects of finite volume and magnetic fields on thermodynamic properties of quark matter and fluctuations of conserved charges**  
   *Nisha Chahal, Suneel Dutt, Arvind Kumar* (Mar 29, 2023)  
-  *Phys.Rev.C 107 (2023) 4, 045203* | **13 Citations**
+  *Phys.Rev.C 107 (2023) 4, 045203* | **18 Citations**
 
 - **Does nuclear medium affect the transverse momentum-dependent parton distributions of valence quark of pions?**  
   *Navpreet Kaur, Satyajit Puhan, Reetanshu Pandey, Arvind Kumar, Suneel Dutt et al.* (Sep 9, 2024)  
-  *Phys.Lett.B 859 (2024) 139114* | **11 Citations**
+  *Phys.Lett.B 859 (2024) 139114* | **14 Citations**

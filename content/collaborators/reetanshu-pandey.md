@@ -19,7 +19,7 @@ website = ""
 
 - **Does nuclear medium affect the transverse momentum-dependent parton distributions of valence quark of pions?**  
   *Navpreet Kaur, Satyajit Puhan, Reetanshu Pandey, Arvind Kumar, Suneel Dutt et al.* (Sep 9, 2024)  
-  *Phys.Lett.B 859 (2024) 139114* | **11 Citations**
+  *Phys.Lett.B 859 (2024) 139114* | **14 Citations**
 
 - **Valence quark properties of charged kaons in symmetric nuclear matter**  
   *Reetanshu Pandey, Satyajit Puhan, Navpreet Kaur, Arvind Kumar, Suneel Dutt et al.* (May 2, 2025)  

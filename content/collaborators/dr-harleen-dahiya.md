@@ -9,7 +9,7 @@ inspire = "https://inspirehep.net/authors/1047815"
 github = ""
 scholar = ""
 orcid = ""
-about = "Dr. Harleen Dahiya is an Associate Professor in the Department of Physics at Dr. B R Ambedkar National Institute of Technology Jalandhar. A SERB-POWER Fellow and Distinguished Young Scientist awardee, she has published over 218 papers on INSPIRE-HEP, supervised 11+ PhD scholars, and led 8+ DST/SERB-funded research projects. She served as Head of Department (2019-2021) and Associate Dean Faculty Welfare (2023-2026), and recently convened the prestigious 69th DAE-BRNS Symposium on Nuclear Physics."
+about = "Dr. Harleen Dahiya is an Associate Professor in the Department of Physics at Dr. B R Ambedkar National Institute of Technology Jalandhar. A SERB-POWER Fellow and Distinguished Young Scientist awardee, she has published over 230 papers on INSPIRE-HEP, supervised 11+ PhD scholars, and led 8+ DST/SERB-funded research projects. She served as Head of Department (2019-2021) and Associate Dean Faculty Welfare (2023-2026), and recently convened the prestigious 69th DAE-BRNS Symposium on Nuclear Physics."
 institution = "Dr. B R Ambedkar NIT, Jalandhar"
 image = ""
 website = ""
@@ -46,15 +46,15 @@ email = "dahiyah@nitj.ac.in"
 
 - **Spin 1/2⁺, spin 3/2⁺ and transition magnetic moments of low lying and charmed baryons**  
   *Neetika Sharma, Harleen Dahiya, P.K. Chatley, Manmohan Gupta* (Mar, 2010)  
-  *Phys.Rev.D 81 (2010) 073001* | **115 Citations**
+  *Phys.Rev.D 81 (2010) 073001* | **124 Citations**
 
 - **Octet and decuplet baryon magnetic moments in the chiral quark model**  
   *Harleen Dahiya, Manmohan Gupta* (Nov, 2002)  
-  *Phys.Rev.D 67 (2003) 114015* | **88 Citations**
+  *Phys.Rev.D 67 (2003) 114015* | **91 Citations**
 
 - **Chiral quark model with configuration mixing**  
   *Harleen Dahiya, Manmohan Gupta* (Dec, 2000)  
-  *Phys.Rev.D 64 (2001) 014013* | **69 Citations**
+  *Phys.Rev.D 64 (2001) 014013* | **70 Citations**
 
 - **Octet magnetic moments and the Coleman-Glashow sum rule violation in the chiral quark model**  
   *Harleen Dahiya, Manmohan Gupta* (Aug, 2002)  
@@ -62,7 +62,7 @@ email = "dahiyah@nitj.ac.in"
 
 - **Weak vector and axial-vector form factors in the chiral constituent quark model with configuration mixing**  
   *Neetika Sharma, Harleen Dahiya, P.K. Chatley, Manmohan Gupta* (Apr, 2009)  
-  *Phys.Rev.D 79 (2009) 077503* | **41 Citations**
+  *Phys.Rev.D 79 (2009) 077503* | **43 Citations**
 
 - **Spin and Flavor Strange Quark Content of the Nucleon**  
   *Harleen Dahiya, Manmohan Gupta* (Jun, 2008)  

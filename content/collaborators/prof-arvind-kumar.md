@@ -32,7 +32,7 @@ email = "kumara@nitj.ac.in"
 
 - **D mesons and charmonium states in asymmetric nuclear matter at finite temperatures**  
   *Arvind Kumar, Amruta Mishra* (May, 2010)  
-  *Phys.Rev.C 81 (2010) 065204* | **87 Citations**
+  *Phys.Rev.C 81 (2010) 065204* | **91 Citations**
 
 - **D-mesons and charmonium states in hot isospin asymmetric strange hadronic matter**  
   *Arvind Kumar, Amruta Mishra* (Feb, 2011)  
@@ -40,16 +40,16 @@ email = "kumara@nitj.ac.in"
 
 - **J/ψ and ηc masses in isospin asymmetric hot nuclear matter: A QCD sum rule approach**  
   *Arvind Kumar, Amruta Mishra* (May, 2010)  
-  *Phys.Rev.C 82 (2010) 045207* | **70 Citations**
+  *Phys.Rev.C 82 (2010) 045207* | **73 Citations**
 
 - **Kaon and antikaon optical potentials in isospin asymmetric hyperonic matter**  
   *Amruta Mishra, Arvind Kumar, Sambuddha Sanyal, Stefan Schramm* (Aug, 2008)  
-  *Eur.Phys.J.A 41 (2009) 205-213* | **66 Citations**
+  *Eur.Phys.J.A 41 (2009) 205-213* | **67 Citations**
 
 - **Kaon properties in (proto)neutron stars**  
   *Amruta Mishra, Arvind Kumar, Sambuddha Sanyal, V. Dexheimer, Stefan Schramm* (May, 2009)  
-  *Eur.Phys.J.A 45 (2010) 169-177* | **36 Citations**
+  *Eur.Phys.J.A 45 (2010) 169-177* | **39 Citations**
 
 - **In-medium pseudoscalar D/B mesons and charmonium decay width**  
   *Rahul Chhabra, Arvind Kumar* (Nov 29, 2016)  
-  *Eur.Phys.J.A 53 (2017) 5, 105* | **35 Citations**
+  *Eur.Phys.J.A 53 (2017) 5, 105* | **37 Citations**

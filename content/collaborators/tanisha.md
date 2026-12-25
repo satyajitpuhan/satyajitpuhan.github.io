@@ -20,13 +20,13 @@ website = ""
 **Author Identifier:** Tanisha.1 (INSPIRE-HEP)  
 
 ### Academic Journey
-- **2023-present:** Master, Dr. B R Ambedkar National Institute of Technology, Jalandhar  
+- **2023-2025:** Master, Dr. B R Ambedkar National Institute of Technology, Jalandhar  
 
 ## Selected Papers
 
 - **Valence quark distribution of light ρ and heavy J/ψ vector mesons in a light-cone quark model**  
   *Tanisha, Satyajit Puhan, Anurag Yadav, Harleen Dahiya* (May 14, 2025)  
-  *Phys.Rev.D 112 (2025) 5, 054035* | **6 Citations**
+  *Phys.Rev.D 112 (2025) 5, 054035* | **10 Citations**
 
 - **Quark Distribution Inside π and ρ Mesons**  
   *Tanisha, Navpreet Kaur, Harleen Dahiya* (Feb 3, 2026)  

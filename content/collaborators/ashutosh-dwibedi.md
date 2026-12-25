@@ -33,12 +33,12 @@ website = ""
 
 - **Effect of Coriolis force on the shear viscosity of quark matter: A nonrelativistic description**  
   *Cho Win Aung, Ashutosh Dwibedi, Jayanta Dey, Sabyasachi Ghosh* (Mar 29, 2023)  
-  *Phys.Rev.C 109 (2024) 3, 2024* | **12 Citations**
+  *Phys.Rev.C 109 (2024) 3, 2024* | **13 Citations**
 
 - **Effect of Coriolis force on electrical conductivity tensor for the rotating hadron resonance gas**  
   *Nandita Padhan, Ashutosh Dwibedi, Arghya Chatterjee, Sabyasachi Ghosh* (Mar 25, 2024)  
-  *Phys.Rev.C 110 (2024) 2, 024904* | **11 Citations**
+  *Phys.Rev.C 110 (2024) 2, 024904* | **18 Citations**
 
 - **Dynamics of hot QCD matter 2024 — Bulk properties**  
   *Prabhakar Palni et al.* (Dec 14, 2024)  
-  *Int.J.Mod.Phys.E 34 (2025) 07, 2544002* | **10 Citations**
+  *Int.J.Mod.Phys.E 34 (2025) 07, 2544002* | **13 Citations**

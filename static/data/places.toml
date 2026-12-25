@@ -47,13 +47,13 @@ name = "IIT Bhilai"
 lat = 21.19
 lon = 81.28
 kind = "talk"
-what = "ICFHEP 2025 · visiting fellow 2025"
+what = "ICFHEP 2025 · visiting fellow 2025 and 2026"
 [[place]]
 name = "ICTS-TIFR, Bengaluru"
 lat = 13.07
 lon = 77.48
 kind = "school"
-what = "ICTS 2024 — pion structure"
+what = "ICTS 2024 — pion structure · SATPP school 2026"
 [[place]]
 name = "IIT Bombay"
 lat = 19.13

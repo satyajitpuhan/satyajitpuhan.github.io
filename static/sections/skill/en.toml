@@ -20,7 +20,7 @@ title = "NJL / DS-BSE / Spectator Models"
 percent = "85"
 
 [[skills]]
-title = "LHAPDF / xFitter / DGLAP / CSS / iminuit"
+title = "LHAPDF / HOPPET / xFitter / DGLAP / CSS / iminuit"
 percent = "90"
 
 [[skills]]
@@ -28,7 +28,7 @@ title = "LaTeX / Overleaf / Scientific Writing"
 percent = "95"
 
 [[skills]]
-title = "Neural Networks / ML / Monte Carlo (Pythia)"
+title = "Neural Networks (PyTorch) / Monte Carlo (Pythia 8, Geant4)"
 percent = "75"
 
 [[skills]]
