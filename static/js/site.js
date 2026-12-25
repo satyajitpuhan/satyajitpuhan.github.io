@@ -341,9 +341,8 @@
     if (!slots.papers.length && !slots.citations.length && !slots.hindex.length) return;
 
     var seed = window.INSPIRE_STATS || {};
-    var note = $('#stats-note');
 
-    function paint(s, live) {
+    function paint(s) {
       Object.keys(slots).forEach(function (k) {
         if (s[k] == null) return;
         slots[k].forEach(function (el) {
@@ -351,11 +350,8 @@
           if (el.textContent.trim() !== '0' && el.textContent.trim() !== '') countUp(el, s[k]);
         });
       });
-      if (note && live) note.textContent = document.documentElement.lang === 'or'
-        ? 'INSPIRE-HEP ରୁ ସିଧାସଳଖ · ଏବେ ଅପଡେଟ୍ ହେଲା'
-        : 'Live from INSPIRE-HEP · updated just now';
     }
-    paint(seed, false);
+    paint(seed);
 
     if (!window.fetch) return;
     var url = 'https://inspirehep.net/api/literature?q=a%20Satyajit.Puhan.1&size=250&fields=citation_count,control_number';
@@ -377,7 +373,7 @@
         if (seed.papers    && live.papers    < seed.papers)    live.papers = seed.papers;
         if (seed.citations && live.citations < seed.citations) live.citations = seed.citations;
         if (seed.hindex    && live.hindex    < seed.hindex)    live.hindex = seed.hindex;
-        paint(live, true);
+        paint(live);
       })
       .catch(function () { /* keep the synced figures */ });
   })();

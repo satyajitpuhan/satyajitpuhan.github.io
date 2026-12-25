@@ -20,10 +20,6 @@ details = """
 ### ସାରାଂଶ
 
 We study the three-dimensional structure of the pion beyond the leading Fock state by including a dynamical gluon, |π⟩=|qq̄⟩+|qq̄ g⟩. Within the light-cone quark model, we calculate the pion GPDs, TMDs, and PDFs from light-front wave function overlaps, using a modified Brodsky--Huang--Lepage wave function with the Melosh--Wigner rotation for the valence sector and the light-front quark--gluon vertex for the qq̄ g sector. The quark-number and momentum sum rules are satisfied without additional constraints. We further obtain the electromagnetic form factor and the mass decomposition. After NLO evolution, we compare the PDFs with pion-induced Drell--Yan, J/ψ, Υ, and HERA leading-neutron F₂^π data. The qq̄ g sector contributes little to Drell--Yan but becomes important for gluon-sensitive observables such as J/ψ production and the pion structure function at small x
-
----
-
-*INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି*
 """
 
 [[items]]
@@ -46,10 +42,6 @@ details = """
 ### ସାରାଂଶ
 
 Based on a fit to experimental and lattice-QCD measurements of the pion electromagnetic form factor, using three pion parton distribution function (PDF) inputs, JAM21, xFitter and GRV, we report a data-driven determination of the unpolarized quark generalized parton distributions (GPDs) of the pion in the zero-skewness limit (ξ = 0). The form factor is parameterized using a flexible functional form constrained by data and embedded into a GPD framework constructed from collinear PDFs and a profile function encoding transverse dynamics. Three independent fits are reported, one to the experimental data alone, one to the lattice-QCD data alone and one to the two together, which allows the compatibility of the two sources of information to be assessed directly. The uncertainty of the extracted GPD combines the Δ χ ²=1 region of the profile parameters with the propagated uncertainty of the input PDF error members. We consider two GPD parameterizations, P-1 and P-2, to study the sensitivity of the extracted GPDs to the choice of parameterization and PDF input. This approach provides a unified description of the pion's electromagnetic structure and its spatial parton distributions. We present the extracted pion GPDs and their impact-parameter-space interpretations, offering new insights into the internal structure of the lightest QCD bound state and providing essential input for future studies at the Electron-Ion Collider via the Sullivan process, exclusive π ⁺ electroproduction at the 12 GeV Jefferson Lab program, pion-induced exclusive measurements at COMPASS, proposed pion-beam experiments at AMBER, and phenomenological and lattice investigations for structure of the meson
-
----
-
-*INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି*
 """
 
 [[items]]
@@ -72,10 +64,6 @@ details = """
 ### ସାରାଂଶ
 
 We investigate the energy-momentum tensor of pseudoscalar charmonium and bottomonium within the framework of the self-consistent light-front quark model. The gravitational form factors (GFFs), namely the A and D-terms, are evaluated in terms of the light-front wave functions. The corresponding spatial mechanical distributions in the transverse plane are obtained through the Fourier transform of these GFFs. To examine the sensitivity of the results to the internal quark-antiquark distribution inside the meson, two distinct Gaussian forms are employed for the spatial part of the wave function. We analyze several mechanical properties in the transverse plane, including the momentum density, pressure distribution, shear stress, force density, and internal energy density. The pressure distribution exhibits a node where it changes sign from positive (repulsive) to negative (attractive) with increasing transverse distance. The force distribution remains positive throughout the transverse plane, supporting the stability condition proposed in earlier studies. Most of the spatial distributions, except for the shear stress, are found to be sensitive to the choice of the spatial wave function near the center of the meson, while they become nearly insensitive toward the periphery. In contrast, the shear stress distribution exhibits noticeable sensitivity to the choice of wave function in the intermediate transverse region
-
----
-
-*INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି*
 """
 
 [[items]]
@@ -98,10 +86,6 @@ details = """
 ### ସାରାଂଶ
 
 In this work, we have investigated the physical properties like decay constants, radiative transitions, decay widths, and branching ratios for the ground and radially excited charmonia states. For the numerical calculations, we have adopted the light-front quark model. We have studied χc0→J/ψ+γ and ψ(2S)→χc0+γ, hc(1P)→ηc(1S)+γ, and ηc(2S)→hc(1P)+γ transitions in this work. We have also studied the Q2 dependence of the electric dipole transition form factors (TFFs) for all four transitions and compared them with the available lattice QCD and basis light-front quantization results. Using the TFF results, we have calculated the decay widths and branching ratios for these transitions. The electric dipole matrix element is decomposed into its Lorentz structures and E1(Q2) is extracted from a combination of the longitudinal and transverse plus-current amplitudes canceling the accompanying Coulomb form factor identically. The light-front spin-orbit wave functions of the P-wave states χc0 (P03) and hc (P11) are constructed from the Melosh transformation of the corresponding |(LS)JJz⟩ states, rather than from the S-wave pseudoscalar and vector ones. The charm quark mass and the harmonic scale are fixed by a variational fit to the two 1S masses alone. Our numerical results of decay constants, decay widths, and branching ratios are overall in good agreement with available experimental, theoretical, and lattice simulation data
-
----
-
-*INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି*
 """
 
 [[items]]
@@ -123,10 +107,6 @@ details = """
 ### ସାରାଂଶ
 
 We study exclusive diffractive electroproduction of the ρ⁰, ϕ, J/ψ, and ψ(2S) mesons in the color-dipole picture using two spin-orbit light-front wave functions, S-1 and S-2. S-1 follows from the Melosh--Wigner rotation in the light-front quark model (LFQM), while S-2 is the spin-improved form commonly used in holographic and boosted-Gaussian approaches. Both share the same radial wave function, with their parameters determined from the LFQM Hamiltonian. The color-glass-condensate dipole parameters are fixed from inclusive structure-function data, with no fit to diffractive data. We compare the predictions with measurements of cross sections, R=σ_L/σ_T, t and W dependences, and σ_ϕ/σ_ρ. S-1 gives a better description of the light-meson observables, while S-2 provides a better description of the charmonium ratio σ_ψ(2S)/σ_J/ψ and the J/ψ decay constant. We also present the charge, magnetic, and quadrupole form factors of the four mesons and compare them with available lattice-QCD results
-
----
-
-*INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି*
 """
 
 [[items]]
@@ -148,10 +128,6 @@ details = """
 ### ସାରାଂଶ
 
 Leading-neutron electroproduction measurements from the H1 and ZEUS experiments at HERA have been used to constrain pion parton distribution functions (PDFs) at small momentum fractions within the Sullivan one-pion-exchange (OPE) framework, complementing large-x_π constraints from pion-induced Drell--Yan measurements. Previous analyses have focused primarily on the region of large neutron longitudinal momentum fraction, x_L, where contributions from deep-inelastic scattering (DIS) target fragmentation are suppressed. In this work, we use the Pythia event generator to model the target-fragmentation contribution and show that its combination with the OPE contribution reproduces the main features of the HERA leading-neutron data over the full measured x_L range without introducing additional ad hoc normalization factors. This result demonstrates the potential of incorporating a broader range of leading-neutron data into future global analyses, thereby extending sensitivity to smaller pion momentum fractions x_π. We investigate the model dependence associated with the pion--nucleon vertex form factor and show that the HERA data are sensitive to different target-fragmentation treatments implemented in Pythia. Finally, we present projections for leading-neutron production at the future U.S. Electron-Ion Collider (EIC), identifying beam-energy configurations and kinematic regions that provide enhanced sensitivity to pion structure while suppressing DIS target-fragmentation contributions
-
----
-
-*INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି*
 """
 
 [[items]]
@@ -173,10 +149,6 @@ details = """
 ### ସାରାଂଶ
 
 We present a deep neural-network (DNN) extraction of the pion unpolarized quark and gluon generalized parton distributions (GPDs) using the corresponding parton distribution functions (PDFs) from the JAM21 and xFitter analysis, together with experimental measurements of the pion electromagnetic form factor (EMFF) and lattice quantum chromodynamics (QCD) results. The GPDs are parameterized using a physics-informed neural-network (PINN) that incorporates the known PDF behavior, an exponential momentum-transfer dependence, and a trainable neural network (NN) component. The network parameters are determined by minimizing a χ²-based loss function. For the valence-quark GPDs, the loss function includes contributions from the EMFF, squared EMFF, charge-normalization constraints, and regularization terms. For the gluon GPDs, it incorporates constraints from the gluon gravitational form factors together with regularization. This framework enables a flexible, nonparametric extraction while preserving the essential theoretical and phenomenological constraints. By employing the full ensemble of available PDF replicas, we quantify the uncertainties of the extracted GPDs over a broad kinematic range in the longitudinal momentum fraction and momentum transfer, with the uncertainty bands corresponding to the 1σ confidence interval. The extracted valence-quark GPDs are found to be in good agreement with available lattice-QCD calculations. Our study demonstrates that DNN-based methods provide a flexible and robust framework for extracting pion GPDs and probing the multidimensional internal structure of the pion, offering a promising avenue for future investigations of hadron tomography
-
----
-
-*INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି*
 """
 
 [[items]]
@@ -199,10 +171,6 @@ details = """
 ### ସାରାଂଶ
 
 In this work, we investigate the behavior of the light vector ρ meson in the presence of a symmetric nuclear medium at zero temperature. We calculate the mass, decay constant of the ρ meson, and leading twist distribution amplitudes (DAs) in the light-front quark model in vacuum, which are further investigated at different baryonic densities. We also predict the Mellin moments of the DAs and decay width of the ρ0→e+e- process in both vacuum and medium. The evolution of DAs is carried out by the leading order (LO) Efremov-Radyushkin-Brodsky-Lepage method and compared with available predictions. For better understanding of medium effects on the ρ meson, we have also predicted the in-medium charge [GC(Q2)], magnetic [GM(Q2)], and quadrupole [GQ(Q2)] form factors. The in-medium charge radii, magnetic moment, and quadrupole moment have also been predicted in this work. We have found that the nuclear medium induces appreciable modifications on the mass, weak decay constant, decay width, and distribution amplitudes of the ρ meson. However, the charge radii, magnetic moment, and quadrupole moment are observed to exhibit weaker sensitivity to changes in baryonic density
-
----
-
-*INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି*
 """
 
 [[items]]
@@ -225,10 +193,6 @@ details = """
 ### ସାରାଂଶ
 
 In this work, we investigate the constituent parton distribution functions (PDFs) of the kaon and heavy pseudoscalar mesons within the light-cone quark model. Starting from the initial-scale quark and antiquark PDFs, obtained by evaluating the quark-quark correlation functions for individual mesons, we perform QCD evolution to determine their partonic structure at higher energy scales. The QCD evolution is carried out using the next-to-leading-order (NLO) Dokshitzer-Gribov-Lipatov-Altarelli-Parisi equations. We further compute the average longitudinal momentum fractions carried by the individual constituents at both the model and evolved scales. In addition, we predict the NLO structure functions of the kaon at energy scales relevant to the upcoming Electron-Ion Collider (EIC). For the COMPASS++/AMBER experiment, we also present detailed predictions for the NLO Drell-Yan cross sections induced by both K⁺ and K⁻ beams, using carbon, tungsten, and aluminum as nuclear targets. Finally, we demonstrate the dominance of the heavier constituents over the lighter constituents in heavy mesons in terms of the momentum fractions they carry
-
----
-
-*INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି*
 """
 
 [[items]]
@@ -251,10 +215,6 @@ details = """
 ### ସାରାଂଶ
 
 In this work, we investigate the valence quark parton distribution functions (PDFs) of the pion within the light-cone quark model. The initial quark PDFs are calculated by solving the quark-quark correlation function for the pseudoscalar mesons. The initial quark PDFs have been evolved to higher energy scales through the Dokshitzer-Gribov-Lipatov-Altarelli-Parisi (DGLAP) evolution equations. We also find that our calculated evolved PDFs match experimental and available theoretical extraction data. For the first time, we have also predicted the F2 structure function at next-to-leading (NLO) order accuracy. The calculated F2 structure function has been compared with the available ZEUS and H1 experimental data at DESY-HERA over a wide range of energy scales. Additionally, we display the forward pion production cross-section for the Drell-Yan process caused by pions using the pion PDFs that were calculated and the target nucleon PDFs from the LHAPDF nucleus datasets. The evolved F2 structure function of the pion has been studied at the upcoming electron-ion collider energy kinematics. Overall, it was observed that the quark PDFs of pions computed using the light-cone quark model are consistent with the experimental results
-
----
-
-*INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି*
 """
 
 [[items]]

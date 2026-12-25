@@ -691,7 +691,7 @@ def render_page(rec, slug, thumb, lang):
     return "\n".join(front) + body.format(
         authors=authors, reference=rec["reference"],
         links=link_line(rec),
-        abstract=rec["abstract"] or "_Abstract not yet available from INSPIRE-HEP._")
+        abstract=rec["abstract"] or "_Abstract not yet available._")
 
 
 NEWS_WINDOW_DAYS = 150   # only announce papers this recent
@@ -724,10 +724,6 @@ details = """
 ### {abstract_heading}
 
 {abstract}
-
----
-
-*{footer}*
 """
 
 '''
@@ -784,11 +780,9 @@ def prepend_news(path, rec, thumb, lang, dry, published=False):
     if lang == "or":
         badge = "📄 ନୂଆ ଗବେଷଣା ପତ୍ର!" if rec["category"] == "Preprint" else "🎉 ନୂଆ ପ୍ରକାଶନ!"
         abstract_heading = "ସାରାଂଶ"
-        footer = "INSPIRE-HEP ରୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ାଯାଇଛି"
     else:
         badge = "📄 New preprint!" if rec["category"] == "Preprint" else "🎉 New publication!"
         abstract_heading = "Abstract"
-        footer = "Added automatically from INSPIRE-HEP"
 
     item = NEWS_ITEM.format(
         badge=badge,
@@ -801,7 +795,6 @@ def prepend_news(path, rec, thumb, lang, dry, published=False):
         extra_links="\n".join("- " + link for link in links),
         abstract_heading=abstract_heading,
         abstract=rec["abstract"] or rec["title"],
-        footer=footer,
     )
 
     # in front of the first item that is older than this one
