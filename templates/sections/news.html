@@ -10,20 +10,20 @@
       {% if d.subtitle %}<p>{{ d.subtitle }}</p>{% endif %}
     </div>
 
-    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))">
+    <div class="grid news-grid">
       {% for item in d.items %}
         {% if limit == 0 or loop.index0 < limit %}
         <article class="news-item{% if item.figure %} news-item--fig{% endif %} reveal">
           <div class="news-item__thumb{% if item.figure %} news-item__thumb--fig{% endif %}">
-            {% if item.image %}{% if item.image is ending_with(".svg") %}<img src="{{ get_url(path=item.image) }}" alt="" loading="lazy" decoding="async" width="240" height="310">{% else %}{%- if item.figure %}{% set thumb_w = 560 %}{% else %}{% set thumb_w = 280 %}{% endif -%}{%- set t = resize_image(path=item.image, width=thumb_w, op="fit_width", format="webp", quality=80) -%}<img src="{{ t.url }}" alt="{% if item.figure %}{% if lang == 'or' %}ଗବେଷଣା ପତ୍ରର ଚିତ୍ର{% else %}Figure from the paper{% endif %}{% endif %}" loading="lazy" decoding="async"{% if item.figure %} width="{{ t.width }}" height="{{ t.height }}"{% else %} width="240" height="310"{% endif %}>{% endif %}{% endif %}
+            {% if item.image %}{% if item.image is ending_with(".svg") %}<img src="{{ get_url(path=item.image) }}" alt="" loading="lazy" decoding="async" width="240" height="310">{% else %}{%- if item.figure %}{% set thumb_w = 760 %}{% else %}{% set thumb_w = 640 %}{% endif -%}{%- set t = resize_image(path=item.image, width=thumb_w, op="fit_width", format="webp", quality=80) -%}<img src="{{ t.url }}" alt="{% if item.figure %}{% if lang == 'or' %}ଗବେଷଣା ପତ୍ରର ଚିତ୍ର{% else %}Figure from the paper{% endif %}{% endif %}" loading="lazy" decoding="async"{% if item.figure %} width="{{ t.width }}" height="{{ t.height }}"{% else %} width="240" height="310"{% endif %}>{% endif %}{% endif %}
           </div>
-          <div style="min-width:0">
+          <div class="news-item__body">
             <p class="news-item__date">
               {% if item.top_title %}<span class="chip chip--accent">{{ item.top_title }}</span>{% endif %}
               <span class="news-item__when">{{ item.date }}</span>
             </p>
             <h3 class="news-item__title">{{ item.title }}</h3>
-            <p class="news-item__text">{{ item.description | striptags | truncate(length=175) }}</p>
+            <p class="news-item__text">{{ item.description | striptags | truncate(length=260) }}</p>
             {% if item.details %}
               <details class="disclosure">
                 <summary>{% if lang == 'or' %}ବିବରଣୀ{% else %}Details{% endif %}</summary>

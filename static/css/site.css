@@ -1432,3 +1432,15 @@ p, li, .card__text { text-wrap: pretty; }
 
 /* -- footer: readable INSPIRE button -- */
 .footer .btn--inspire, .footer .btn--inspire:hover { color: #fff; }
+
+/* -- news: three cards in a row, image on top, title and details below ---- */
+.news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+@media (max-width: 980px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .news-grid { grid-template-columns: minmax(0, 1fr); } }
+.news-grid .news-item { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; }
+.news-grid .news-item__thumb { width: 100%; aspect-ratio: 16 / 10; flex: none; border-radius: 0; background: #fff; justify-self: auto; align-self: auto; }
+.news-grid .news-item__thumb:empty { display: none; }
+.news-grid .news-item__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.news-grid .news-item__thumb--fig img { object-fit: contain; object-position: center; padding: 10px; }
+.news-grid .news-item__body { min-width: 0; padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.news-grid .news-item__body .disclosure { margin-top: auto; }
