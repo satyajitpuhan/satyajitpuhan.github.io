@@ -19,17 +19,17 @@
           <div class="prose">{{ d.description | markdown | safe }}</div>
           <div class="prose" style="margin-top:14px">{{ d.content | markdown | safe }}</div>
         {% else %}
-          <h2 class="h-1" style="margin-bottom:14px">{% if lang == 'or' %}ଏକ ଛୋଟ ଗାଁରୁ ଆକାଡେମିଆ ସିନିକା{% else %}From a village in Odisha to Academia Sinica{% endif %}</h2>
+          <h2 class="h-1" style="margin-bottom:14px">{% if lang == 'or' %}ଲାଇଟ୍-ଫ୍ରଣ୍ଟ QCDରେ ହାଡ୍ରନ୍ ଗଠନ{% else %}Hadron structure from light-front QCD{% endif %}</h2>
           <p class="lede">
             {% if lang == 'or' %}
-              ଓଡ଼ିଶାର ବାଲେଶ୍ୱର ଜିଲ୍ଲାର ଛତ୍ରା ଗାଁରେ ଜନ୍ମ। ପଦାର୍ଥ ବିଜ୍ଞାନରେ JAM-ରେ AIR-877 ଓ JEST-ରେ AIR-209। NIT ଜାଲନ୍ଧରରେ ପିଏଚ୍‌ଡି, ବର୍ତ୍ତମାନ ତାଇପେର ଆକାଡେମିଆ ସିନିକାରେ ପୋଷ୍ଟଡକ୍ଟୋରାଲ ଗବେଷକ।
+              ମୁଁ ତାଇପେର ଆକାଡେମିଆ ସିନିକାରେ ପୋଷ୍ଟଡକ୍ଟୋରାଲ ଗବେଷକ। TMD, GPD, PDF ଓ ଫର୍ମ ଫ୍ୟାକ୍ଟର୍ ମାଧ୍ୟମରେ ପାଇଅନ୍, କାଅନ୍ ଓ ଭାରୀ ମେସନ୍‌ର ଗଠନ ଅଧ୍ୟୟନ କରେ। ୨୦୨୬ରେ NIT ଜାଲନ୍ଧରରେ ପିଏଚ୍‌ଡି ଡିଫେଣ୍ଡ କରିଛି।
             {% else %}
-              Born in Chhatara, a small village in Balasore, Odisha, to a family of farmers. Ranked AIR-877 in JAM and AIR-209 in JEST, took an M.Sc. at NIT Jamshedpur and a PhD at NIT Jalandhar under Dr. Harleen Dahiya, with a visiting fellowship at JINR Dubna. Now a postdoctoral researcher at the Institute of Physics, Academia Sinica, Taipei.
+              I am a theoretical physicist at the Institute of Physics, Academia Sinica, Taipei. I study how quarks and gluons build pions, kaons and heavy mesons, and I compare the calculations with experimental data and lattice QCD. I did my PhD at NIT Jalandhar with Dr. Harleen Dahiya and was a visiting fellow at JINR, Dubna.
             {% endif %}
           </p>
           <p style="margin-top:20px">
             <a class="btn btn--ghost" href="{{ get_url(path='/about/', lang=lang) }}">
-              {% if lang == 'or' %}ପୂରା କାହାଣୀ ପଢ଼ନ୍ତୁ{% else %}Read the full story{% endif %} {{ ic::ui(name="arrow") }}
+              {% if lang == 'or' %}ଅଧିକ ପଢ଼ନ୍ତୁ{% else %}More about me{% endif %} {{ ic::ui(name="arrow") }}
             </a>
           </p>
         {% endif %}
@@ -37,8 +37,8 @@
     </div>
 
     {% if home and home.gallery and gallery_limit != -1 %}
-      <h3 class="h-3" style="margin:44px 0 16px">{% if lang == 'or' %}ଯାତ୍ରାର କିଛି ମୁହୂର୍ତ୍ତ{% else %}Moments from the journey{% endif %}</h3>
-      <div class="gallery reveal">
+      <h3 class="h-3" style="margin:28px 0 12px">{% if lang == 'or' %}ଯାତ୍ରାର କିଛି ମୁହୂର୍ତ୍ତ{% else %}Moments from the journey{% endif %}</h3>
+      <div class="gallery{% if gallery_limit > 0 %} gallery--row{% endif %} reveal">
         {% for g in home.gallery %}
           {% if gallery_limit == 0 or loop.index0 < gallery_limit %}
           <a class="gallery__item" href="{{ get_url(path=g.image) }}"

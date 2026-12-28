@@ -13,23 +13,27 @@
     <div class="grid news-grid">
       {% for item in d.items %}
         {% if limit == 0 or loop.index0 < limit %}
-        <article class="news-item{% if item.figure %} news-item--fig{% endif %} reveal">
+        <article class="news-item{% if item.figure %} news-item--fig{% endif %} reveal"{% if limit == 0 %} id="news-{{ loop.index }}"{% endif %}>
           <div class="news-item__thumb{% if item.figure %} news-item__thumb--fig{% endif %}">
             {% if item.image %}{% if item.image is ending_with(".svg") %}<img src="{{ get_url(path=item.image) }}" alt="" loading="lazy" decoding="async" width="240" height="310">{% else %}{%- if item.figure %}{% set thumb_w = 760 %}{% else %}{% set thumb_w = 640 %}{% endif -%}{%- set t = resize_image(path=item.image, width=thumb_w, op="fit_width", format="webp", quality=80) -%}<img src="{{ t.url }}" alt="{% if item.figure %}{% if lang == 'or' %}ଗବେଷଣା ପତ୍ରର ଚିତ୍ର{% else %}Figure from the paper{% endif %}{% endif %}" loading="lazy" decoding="async"{% if item.figure %} width="{{ t.width }}" height="{{ t.height }}"{% else %} width="240" height="310"{% endif %}>{% endif %}{% endif %}
           </div>
           <div class="news-item__body">
+            {#- The homepage shows only the image and the title; the News page adds the date and the details. -#}
+            {% if limit > 0 %}
+            <h3 class="news-item__title news-item__title--line"><a href="{{ get_url(path='/news/', lang=lang) }}#news-{{ loop.index }}" title="{{ item.title }}">{{ item.short | default(value=item.title) }}</a></h3>
+            {% else %}
             <p class="news-item__date">
               {% if item.top_title %}<span class="chip chip--accent">{{ item.top_title }}</span>{% endif %}
               <span class="news-item__when">{{ item.date }}</span>
             </p>
             <h3 class="news-item__title">{{ item.title }}</h3>
-            <p class="news-item__text">{{ item.description | striptags | truncate(length=260) }}</p>
             {% if item.details %}
               <details class="disclosure">
                 <summary>{% if lang == 'or' %}ବିବରଣୀ{% else %}Details{% endif %}</summary>
                 {#- Every item has its own "Abstract" heading, so the heading ids markdown adds would clash: drop them. -#}
                 <div class="disclosure__body">{{ item.details | markdown | replace(from=' id="', to=' data-anchor="') | safe }}</div>
               </details>
+            {% endif %}
             {% endif %}
           </div>
         </article>

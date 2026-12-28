@@ -5,27 +5,21 @@
   <div class="wrap">
     <div class="footer__grid">
       <div>
-        <a class="brand" href="{{ home_url }}" style="margin-bottom:16px">
+        <a class="brand" href="{{ home_url }}" >
           <span class="brand__mark" aria-hidden="true">SP</span>
           <span class="brand__text">
             <span class="brand__name">{{ config.title }}</span>
             <span class="brand__role">{% if lang == 'or' %}ଆକାଡେମିଆ ସିନିକା{% else %}Academia Sinica, Taipei{% endif %}</span>
           </span>
         </a>
-        <p class="muted" style="max-width:44ch;font-size:.9rem;margin-top:14px">
+        <p class="muted" style="max-width:44ch;font-size:.9rem;margin-top:10px">
           {{ config.description | striptags | truncate(length=180) }}
         </p>
-
-        <a class="btn btn--inspire btn--sm" style="margin-top:18px"
-           href="{{ config.extra.inspire_author_url }}">
-          {{ ic::social(name="inspire") }}
-          <span>{% if lang == 'or' %}INSPIRE-HEP ପ୍ରୋଫାଇଲ୍{% else %}INSPIRE-HEP profile{% endif %}</span>
-        </a>
       </div>
 
       <div>
         <h2 class="footer__h">{% if lang == 'or' %}ପୃଷ୍ଠା{% else %}Explore{% endif %}</h2>
-        <ul>
+        <ul class="footer__links">
           {% for item in config.extra.menus %}
             {%- set url = item.url -%}
             {%- if url is starting_with("#") -%}{%- set url = home_url ~ url -%}
@@ -36,23 +30,12 @@
       </div>
 
       <div>
-        <h2 class="footer__h">{% if lang == 'or' %}ଗବେଷଣା ପ୍ରୋଫାଇଲ୍{% else %}Research profiles{% endif %}</h2>
-        <ul>
-          {% for s in config.extra.socials %}
-            {% if s.icon in ["inspire","scholar","orcid","researchgate","github"] %}
-              <li><a href="{{ s.url }}">{{ s.name }} ↗</a></li>
-            {% endif %}
-          {% endfor %}
-        </ul>
-      </div>
-
-      <div>
         <h2 class="footer__h">{{ trans(key='contact', lang=lang) }}</h2>
         <ul>
           <li><a href="mailto:puhansatyajit@gmail.com">puhansatyajit@gmail.com</a></li>
           <li><span class="muted" style="font-size:.89rem">{{ config.extra.address.address }}</span></li>
         </ul>
-        <div class="socials" style="margin-top:16px">
+        <div class="socials" style="margin-top:12px">
           {% for s in config.extra.socials %}
             <a class="social" href="{{ s.url }}" aria-label="{{ s.name }}" title="{{ s.name }}">{{ ic::social(name=s.icon) }}</a>
           {% endfor %}
@@ -62,11 +45,11 @@
 
     <div class="footer__bottom">
       <span>{{ trans(key='copyright', lang=lang) }}</span>
+      <p class="signoff">
+        <span class="signoff__rule" aria-hidden="true"></span>
+        <span class="signoff__text" lang="la">Veni, vidi, vici</span>
+        <span class="signoff__rule" aria-hidden="true"></span>
+      </p>
     </div>
-    <p class="signoff">
-      <span class="signoff__rule" aria-hidden="true"></span>
-      <span class="signoff__text" lang="la">Veni, vidi, vici</span>
-      <span class="signoff__rule" aria-hidden="true"></span>
-    </p>
   </div>
 </footer>

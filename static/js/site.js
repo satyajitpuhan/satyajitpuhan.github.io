@@ -776,17 +776,32 @@
         status.appendChild(document.createTextNode(' ')); status.appendChild(a);
       }
     }
+    // "Write anonymously": the name and email fields are hidden and disabled, so FormData leaves them out
+    var anon = $('[data-anon]', form), note = $('[data-anon-note]', form), who = $$('[data-identity]', form);
+    function identity() {
+      var off = !!(anon && anon.checked);
+      who.forEach(function (f) { f.hidden = off; $$('input', f).forEach(function (i) { i.disabled = off; if (off) i.value = ''; }); });
+      if (note) note.hidden = !off;
+    }
+    if (anon) {
+      $('[data-anon-row]', form).hidden = false;
+      on(anon, 'change', identity); on(form, 'reset', function () { setTimeout(identity, 0); });
+      identity();                                              // the browser may restore a ticked box
+    }
     on(form, 'submit', function (e) {
       e.preventDefault();
+      var secret = !!(anon && anon.checked);
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var data = new FormData(form);
       var honey = data.get('_honey');
       if (honey) { form.reset(); say(form.getAttribute('data-sent'), 'ok'); return; }   // a bot filled the trap
       data.delete('_honey'); data.delete('_captcha');
-      data.append('_url', location.href);
+      data.append('_url', secret ? location.origin + location.pathname : location.href);
+      if (secret) data.set('_subject', 'Website contact — anonymous message');
       var name = String(data.get('Name') || ''), mail = String(data.get('email') || ''), text = String(data.get('Message') || '');
       var mailto = 'mailto:' + to + '?subject=' + encodeURIComponent('Website contact from ' + name) +
                    '&body=' + encodeURIComponent(text + '\n\n— ' + name + ' <' + mail + '>');
+      if (secret) mailto = '';                                 // an email would show the sender's address
       btn.disabled = true; say(form.getAttribute('data-sending'));
       fetch(form.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
         method: 'POST', body: data, headers: { Accept: 'application/json' }
@@ -794,7 +809,7 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           if (!res.ok || String(res.j.success) !== 'true') throw new Error(res.j.message || 'failed');
-          form.reset(); say(form.getAttribute('data-sent'), 'ok');
+          form.reset(); say(form.getAttribute(secret ? 'data-sent-anon' : 'data-sent'), 'ok');
         })
         .catch(function () { say(form.getAttribute('data-failed'), 'err', mailto); })
         .then(function () { btn.disabled = false; });

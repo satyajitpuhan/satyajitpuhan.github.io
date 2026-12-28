@@ -3,6 +3,7 @@ title = "Leading-Neutron Electroproduction at HERA and the EIC: Sullivan Process
 date = 2026-09-03
 
 [extra]
+code = "https://github.com/satyajitpuhan/LN-DIS-Pythia"
 thumbnail = "images/portfolio/papers/leading-neutron-electroproduction-at-hera-and-the-eic-first-page.webp"
 service = "e-Print: 2609.03368 [hep-ph]"
 client = "W. Chang, C. Hsieh, S. Puhan"

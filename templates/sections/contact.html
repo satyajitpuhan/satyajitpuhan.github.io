@@ -8,7 +8,7 @@
       <p>{% if lang == 'or' %}ଗବେଷଣା ସହଯୋଗ, ଆଲୋଚନା କିମ୍ବା ପ୍ରଶ୍ନ ପାଇଁ ଲେଖନ୍ତୁ।{% else %}Questions about a paper, an invitation to speak, or a collaboration — write any time.{% endif %}</p>
     </div>
 
-    <div class="grid" style="grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start">
+    <div class="grid contact-grid">
       <div class="reveal">
         <div class="contact-line">
           <span class="contact-line__icon">{{ ic::ui(name="pin") }}</span>
@@ -22,8 +22,7 @@
           <span>
             <span class="contact-line__label">{{ trans(key='email', lang=lang) }}</span>
             <span class="contact-line__value">
-              <a href="mailto:puhansatyajit@gmail.com">puhansatyajit@gmail.com</a><br>
-              <span class="dim" style="font-size:.82rem">satyajitp.ph.21@nitj.ac.in</span>
+              <a href="mailto:puhansatyajit@gmail.com">puhansatyajit@gmail.com</a>
             </span>
           </span>
         </div>
@@ -55,6 +54,7 @@
       <form class="card reveal" style="padding:24px" action="{{ config.extra.formspree_url }}" method="POST" data-contact-form
             data-sending="{% if lang == 'or' %}ପଠାଯାଉଛି…{% else %}Sending…{% endif %}"
             data-sent="{% if lang == 'or' %}ଧନ୍ୟବାଦ! ଆପଣଙ୍କ ବାର୍ତ୍ତା ପଠାଗଲା। ମୁଁ ଇମେଲରେ ଉତ୍ତର ଦେବି।{% else %}Thank you! Your message has been sent. I will reply by email.{% endif %}"
+            data-sent-anon="{% if lang == 'or' %}ଧନ୍ୟବାଦ! ଆପଣଙ୍କ ବାର୍ତ୍ତା ନାମ ବିନା ପଠାଗଲା।{% else %}Thank you! Your message has been sent without your name or email.{% endif %}"
             data-failed="{% if lang == 'or' %}ବାର୍ତ୍ତାଟି ପଠାଯାଇପାରିଲା ନାହିଁ।{% else %}Sorry, the message could not be sent.{% endif %}"
             data-mail-link="{% if lang == 'or' %}ଏହାକୁ ଇମେଲରେ ପଠାନ୍ତୁ{% else %}Send it by email instead{% endif %}">
         <input type="hidden" name="_subject" value="Website contact — new message">
@@ -64,11 +64,21 @@
 
         <h3 class="h-3" style="margin-bottom:18px">{{ trans(key='form_title', lang=lang) }}</h3>
 
-        <label class="field">
+        {#- Anonymous messages: site.js shows this switch, and when it is on the name and email fields are hidden and not sent. -#}
+        <label class="anon" data-anon-row hidden>
+          <input type="checkbox" data-anon>
+          <span>
+            <strong>{% if lang == 'or' %}ନାମ ନ ଦେଇ ଲେଖନ୍ତୁ{% else %}Write anonymously{% endif %}</strong>
+            <small>{% if lang == 'or' %}ନାମ ଓ ଇମେଲ୍ ଦରକାର ନାହିଁ।{% else %}No name or email needed.{% endif %}</small>
+          </span>
+        </label>
+        <p class="anon__note" data-anon-note hidden>{% if lang == 'or' %}ଆପଣଙ୍କ ନାମ ଓ ଇମେଲ୍ ପଠାଯିବ ନାହିଁ, ତେଣୁ ମୁଁ ଉତ୍ତର ଦେଇପାରିବି ନାହିଁ। ବାର୍ତ୍ତାଟି FormSubmit ସେବା ଦେଇ ଯାଏ, ଯାହା ଆପଣଙ୍କ IP ଠିକଣା ଦେଖିପାରେ।{% else %}Your name and email are not sent, so I cannot reply. The message goes through the FormSubmit service, which can see your IP address.{% endif %}</p>
+
+        <label class="field" data-identity>
           <span>{{ trans(key='form_input_name', lang=lang) }}</span>
           <input type="text" name="Name" required autocomplete="name">
         </label>
-        <label class="field">
+        <label class="field" data-identity>
           <span>{{ trans(key='form_input_email', lang=lang) }}</span>
           <input type="email" name="email" required autocomplete="email">{# lowercase: FormSubmit uses a field named "email" as the Reply-To #}
         </label>
