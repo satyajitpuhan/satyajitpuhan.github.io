@@ -38,7 +38,7 @@
 html[lang="or"] :is(.bench,.lab-spread) .caption { font: 500 .92rem/1.6 var(--font-or); }
 
 /* ---------- Curve Fit Bench --------------------------------------------- */
-.bench { margin-top: clamp(28px,3.5vw,48px); }
+.bench { margin-top: clamp(14px,1.6vw,24px); }
 .bench__link {
   position: relative; display: grid; grid-template-columns: minmax(0,1fr) 45%; gap: 8%; align-items: center;
   padding: clamp(26px,4.25vw,62px); border-radius: 12px;
