@@ -1,6 +1,6 @@
 {
   "total": 65,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "papers": [
     {
       "inspire": "3247211",
@@ -115,11 +115,12 @@
       "title": "Medium modification of pseudoscalar meson structure: Distribution amplitudes and parton distribution functions",
       "authors": "M. Ridwan et al.",
       "date": "2026-10-06",
-      "reference": "arXiv:2610.08360",
+      "reference": "Phys. Rev. D 114",
       "arxiv": "2610.08360",
-      "doi": "",
+      "doi": "10.1103/j67d-3gch",
       "cites": [
-        "2818000"
+        "2818000",
+        "2843133"
       ]
     },
     {
