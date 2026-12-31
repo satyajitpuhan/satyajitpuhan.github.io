@@ -43,7 +43,7 @@ form_input_name = "Name"
 form_input_email = "Email"
 form_input_message = "Message"
 form_input_agreement = "I agree that my submitted data is being collected and stored."
-copyright = "All rights reserved © Satyajit Puhan 2026"
+copyright = "All rights reserved © Satyajit Puhan"
 
 # Menus
 home = "Home"
@@ -95,7 +95,7 @@ form_input_name = "ନାମ"
 form_input_email = "ଇମେଲ୍"
 form_input_message = "ମେସେଜ୍"
 form_input_agreement = "ମୋର ଦାଖଲ ହୋଇଥିବା ଡାଟା ସଂଗ୍ରହ ଓ ସଂରକ୍ଷଣ କରାଯାଉଥିବାରୁ ମୁଁ ସମ୍ମତ ଅଟେ।"
-copyright = "ସର୍ବସତ୍ତ୍ୱ ସଂରକ୍ଷିତ © ସତ୍ୟଜିତ ପୁହାଣ 2026"
+copyright = "ସର୍ବସତ୍ତ୍ୱ ସଂରକ୍ଷିତ © ସତ୍ୟଜିତ ପୁହାଣ"
 
 # Menus
 home = "ମୁଖ୍ୟ ପୃଷ୍ଠା"

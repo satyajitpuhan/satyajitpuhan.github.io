@@ -429,6 +429,11 @@
     on(document, 'keydown', function (e) { if (e.key === 'Escape') panel.classList.remove('is-open'); });
   })();
 
+  /* ---- 11a. the running year in Taiwan (footer, citation chart): changes by itself at
+         midnight of 31 December, also between two builds --------------------------- */
+  function yearNow() { return String(new Date(Date.now() + 8 * 3600e3).getUTCFullYear()); }
+  $$('[data-year-now]').forEach(function (el) { el.textContent = yearNow(); });
+
   /* ---- 11b. citations-per-year chart: refresh live from INSPIRE-HEP's own
          citations-by-year facet (the same numbers as the author profile), so the
          bars agree with the live total above them between daily syncs ---------- */
@@ -441,14 +446,17 @@
       .then(function (d) {
         var v = d && d.aggregations && d.aggregations.citations_by_year && d.aggregations.citations_by_year.value;
         if (!v) throw new Error('no facet');
+        if (!Object.keys(v).length) throw new Error('empty');
+        // the running year in Taiwan, whatever the day of the last build; 0 until its first citation
+        var now = yearNow();
+        if (!(now in v)) v[now] = 0;
         var years = Object.keys(v).sort();
-        if (!years.length) throw new Error('empty');
         var max = Math.max.apply(null, years.map(function (y) { return v[y]; })) || 1;
         charts.forEach(function (ch) {
-          var ol = $('.cite-chart__bars', ch), now = ch.getAttribute('data-this-year'), soFar = ch.getAttribute('data-so-far') || 'so far';
+          var ol = $('.cite-chart__bars', ch), soFar = ch.getAttribute('data-so-far') || 'so far';
           ol.innerHTML = years.map(function (y) {
             var n = v[y], part = y === now;
-            return '<li class="cite-chart__bar' + (part ? ' cite-chart__bar--partial' : '') + '" style="--h:' + Math.round(n * 100 / max) + '%" data-year="' + y + '">' +
+            return '<li class="cite-chart__bar' + (part ? ' cite-chart__bar--partial' : '') + '" style="--p:' + Math.round(n * 100 / max) + '" data-year="' + y + '">' +
               '<span class="cite-chart__n">' + n + '</span><span class="cite-chart__col" aria-hidden="true"></span>' +
               '<span class="cite-chart__y">' + y + (part ? '<small>' + soFar + '</small>' : '') + '</span></li>';
           }).join('');

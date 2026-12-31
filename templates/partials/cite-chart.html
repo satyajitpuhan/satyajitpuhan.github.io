@@ -1,11 +1,13 @@
 {#- Citations-per-year bar chart; expects `stats` (inspire-stats.json) in scope.
     The build draws the synced histogram; site.js then refreshes it live from INSPIRE-HEP's
     own citations-by-year facet. The current calendar year is still running, so it is
-    drawn hatched and labelled "so far". -#}
+    drawn hatched and labelled "so far"; it is shown from 1 January (Taiwan time), with 0
+    until the first citation of the year. -#}
 {% if stats.citations_by_year %}
-{%- set this_year = now() | date(format="%Y") -%}
+{%- set this_year = now(timestamp=true) | date(format="%Y", timezone="Asia/Taipei") -%}
 {%- set_global cmax = 1 -%}
-{%- for y, n in stats.citations_by_year %}{% if n > cmax %}{% set_global cmax = n %}{% endif %}{% endfor -%}
+{%- set_global has_year = false -%}
+{%- for y, n in stats.citations_by_year %}{% if n > cmax %}{% set_global cmax = n %}{% endif %}{% if y == this_year %}{% set_global has_year = true %}{% endif %}{% endfor -%}
 <figure class="cite-chart" data-cite-chart data-this-year="{{ this_year }}"
         data-so-far="{% if lang == 'or' %}ଏପର୍ଯ୍ୟନ୍ତ{% else %}so far{% endif %}"
         aria-label="{% if lang == 'or' %}ବର୍ଷ ଅନୁସାରେ ସାଇଟେସନ୍{% else %}Citations per year{% endif %}">
@@ -15,12 +17,19 @@
   </figcaption>
   <ol class="cite-chart__bars">
     {% for y, n in stats.citations_by_year %}
-    <li class="cite-chart__bar{% if y == this_year %} cite-chart__bar--partial{% endif %}" style="--h:{{ (n * 100 / cmax) | round }}%" data-year="{{ y }}">
+    <li class="cite-chart__bar{% if y == this_year %} cite-chart__bar--partial{% endif %}" style="--p:{{ (n * 100 / cmax) | round }}" data-year="{{ y }}">
       <span class="cite-chart__n">{{ n }}</span>
       <span class="cite-chart__col" aria-hidden="true"></span>
       <span class="cite-chart__y">{{ y }}{% if y == this_year %}<small>{% if lang == 'or' %}ଏପର୍ଯ୍ୟନ୍ତ{% else %}so far{% endif %}</small>{% endif %}</span>
     </li>
     {% endfor %}
+    {% if not has_year %}
+    <li class="cite-chart__bar cite-chart__bar--partial" style="--p:0" data-year="{{ this_year }}">
+      <span class="cite-chart__n">0</span>
+      <span class="cite-chart__col" aria-hidden="true"></span>
+      <span class="cite-chart__y">{{ this_year }}<small>{% if lang == 'or' %}ଏପର୍ଯ୍ୟନ୍ତ{% else %}so far{% endif %}</small></span>
+    </li>
+    {% endif %}
   </ol>
 </figure>
 {% endif %}

@@ -840,12 +840,13 @@ main { counter-reset: sec; }
 /* citations-per-year chart */
 .cite-chart { margin: 0; padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: flex; flex-direction: column; }
 .cite-chart__cap { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .17em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
-.cite-chart__bars { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; align-items: end; min-height: 92px; }
+.cite-chart__bars { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; align-items: end; min-height: 112px; }
 .cite-chart__bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
-.cite-chart__col { width: 100%; max-width: 34px; height: var(--h); min-height: 3px; border-radius: 6px 6px 2px 2px;
+/* --p = percent of the highest bar; 54px are the number above and the two lines (year, so far) below */
+.cite-chart__col { width: 100%; max-width: 34px; flex: none; height: calc((100% - 54px) * var(--p) / 100); min-height: 3px; border-radius: 6px 6px 2px 2px;
   background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 45%, transparent)); transform-origin: bottom; }
-.cite-chart__n { font-family: var(--font-mono); font-size: .68rem; color: var(--ink-2); }
-.cite-chart__y { font-family: var(--font-mono); font-size: .64rem; color: var(--ink-3); }
+.cite-chart__n { font-family: var(--font-mono); font-size: .68rem; line-height: 18px; color: var(--ink-2); }
+.cite-chart__y { font-family: var(--font-mono); font-size: .64rem; line-height: 14px; height: 26px; text-align: center; color: var(--ink-3); }
 .reveal .cite-chart__col { transform: scaleY(.02); transition: transform .9s var(--ease) .2s; }
 .reveal.is-in .cite-chart__col { transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal .cite-chart__col { transform: none; } }
@@ -1089,7 +1090,7 @@ html[lang="or"] .tw-clock__date { font-family: var(--font-or); font-size: .86rem
   background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, transparent) 0 5px, color-mix(in srgb, var(--accent) 45%, transparent) 5px 10px);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
-.cite-chart__y small { display: block; font-size: .56rem; letter-spacing: .06em; color: var(--accent); text-transform: uppercase; }
+.cite-chart__y small { display: block; font-size: .5rem; line-height: 11px; letter-spacing: 0; white-space: nowrap; color: var(--accent); text-transform: uppercase; }
 .cite-chart__cap { display: flex; justify-content: space-between; gap: 10px; }
 .cite-chart__live { color: var(--q-green); letter-spacing: .1em; }
 .cite-chart__live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; }

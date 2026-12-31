@@ -44,7 +44,7 @@
     </div>
 
     <div class="footer__bottom">
-      <span>{{ trans(key='copyright', lang=lang) }}</span>
+      <span>{{ trans(key='copyright', lang=lang) }} <span data-year-now>{{ now(timestamp=true) | date(format="%Y", timezone="Asia/Taipei") }}</span></span>
       <p class="signoff">
         <span class="signoff__rule" aria-hidden="true"></span>
         <span class="signoff__text" lang="la">Veni, vidi, vici</span>
