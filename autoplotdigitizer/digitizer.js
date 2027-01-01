@@ -102,9 +102,10 @@ async function start(img){
     log(`Image ${w}×${h}px`+(S.scale!==1?` (working at ${S.W}×${S.H})`:''));
     render();
     S.panelIdx=0; S.force=false; S.own={x:true,y:true}; $('#notPlot').style.display='none';
-    const cells=findGrid();
+    S.found=null; if(typeof findByModel==='function') try{ S.found=await findByModel(img); }catch(e){ console.warn(e); }
+    let cells=null; if(S.found&&S.found.boxes.length) cells=framesOfModel(); else cells=findGrid();
     if(cells){ await readGrid(img,cells); return; }
-    detectAxes();
+    detectAxes(); if(S.found&&S.found.one) useFrame(S.found.one,0,0);
     if(S.panels&&S.panels.length>1) log(`✓ ${S.panels.length} plot panels found — using the largest (change under Axes)`,'ok');
     else if(S.axes.ok) log('✓ Plot frame / axis lines found','ok'); else log('! Axis lines unclear — using estimated plot area (drag "Set plot area" to fix)','warn');
     buildPanelUI();
@@ -196,7 +197,7 @@ async function readGrid(img,cells){
     prepare(cv,cv.width,cv.height); c.x0=x0; c.y0=y0; S.cellNo=i+1; S.below=below<h||tch.b;
     S.seriesMeta={}; S.series=[]; S.box=null; S.panelIdx=0; S.force=true;
     detectAxes(); S.panels=S.panels.slice(0,1);
-    if(!S.axes.ok||Math.abs(S.box.L/S.scale+x0-c.L)>6||Math.abs(S.box.B/S.scale+y0-c.B)>6||cut&&(Math.abs(S.box.R/S.scale+x0-c.R)>3||Math.abs(S.box.T/S.scale+y0-c.T)>3)){ // trust the box found in the full figure
+    if(!S.axes.ok||Math.abs(S.box.L/S.scale+x0-c.L)>6||Math.abs(S.box.B/S.scale+y0-c.B)>6||(cut||S.found)&&(Math.abs(S.box.R/S.scale+x0-c.R)>3||Math.abs(S.box.T/S.scale+y0-c.T)>3)){ // trust the box found in the full figure
       const s=S.scale,L=Math.round((c.L-x0)*s),R=Math.round((c.R-x0)*s),T=Math.round((c.T-y0)*s),B=Math.round((c.B-y0)*s);
       S.box={L,T,R,B}; S.t=Math.max(1,Math.round(s*(cut?c.th:1))); const u=cut?S.t-1:1; S.axes={left:{c0:L-u,c1:L,a0:T,a1:B},bottom:{c0:B,c1:B+u,a0:L,a1:R},top:null,right:null,ok:true}; }
     try{ await analysePanel(); }catch(e){ console.error(e); log('Error: '+e.message,'err'); }
@@ -232,7 +233,7 @@ function voteAxes(){ // plots of one size with the same tick marks and the same 
       const a=Math.round(c[lo]+0.09*len), b=Math.round(c[hi]-0.09*len), z=Math.round(X?c.B+c.th+out+1:c.L-c.th-out-2), at=(k,i)=>X?ink(i,z+k):ink(z-k,i), any=k=>{ for(let i=a;i<=b;i++) if(at(k,i)) return true; return false; }; let k0=0; while(k0<0.05*h&&!any(k0)) k0++; let k1=k0, gap=0; for(let k=k0;k<k0+(X?0.07*h:0.12*w);k++){ if(any(k)){ k1=k; gap=0; } else if(++gap>=(X?2:7)) break; }
       const P=[]; for(let k=k0;k<=k1;k++) for(let i=a;i<=b;i++) if(at(k,i)) P.push([k-k0,i-Math.round(c[lo])]); return {c,s,len,rel,T:t.map(q=>rel(q.p)),P,on:new Set(P.map(q=>q[0]*8192+q[1])),wd:k1-k0,see:(k,i)=>at(k0+k,i+Math.round(c[lo]))}; });
     const hit=(p,q)=>p.filter(v=>q.some(u=>Math.abs(u-v)<=1.7)).length/p.length, ticks=(a,b)=>Math.abs(a.len-b.len)<=2.5&&Math.min(a.T.length,b.T.length)>=3&&hit(a.T,b.T)>=0.8&&hit(b.T,a.T)>=0.8;
-    const give=(q,use)=>{ const c0=use.c, s1=use.q.s, o1=use.q.c[off]-use.q.c[lo], m=p=>(p/s1+o1+q.c[lo]-q.c[off])*q.s; q.c.st.cal={...q.c.st.cal,[ax]:{mode:c0.mode,a0:m(c0.a0),a1:c0.a1/s1*q.s,pts:c0.pts.map(p=>({...p,p:m(p.p)})),ref:c0.ref.map(r=>({p:round2(m(r.p)),v:r.v}))}}; };
+    const give=(q,use)=>{ const own=q.c.st.cal[ax]; if(own&&own.net&&own.pts.length>=3) return; /* read by the trained reader: stays */ const c0=use.c, s1=use.q.s, o1=use.q.c[off]-use.q.c[lo], m=p=>(p/s1+o1+q.c[lo]-q.c[off])*q.s; q.c.st.cal={...q.c.st.cal,[ax]:{mode:c0.mode,a0:m(c0.a0),a1:c0.a1/s1*q.s,pts:c0.pts.map(p=>({...p,p:m(p.p)})),ref:c0.ref.map(r=>({p:round2(m(r.p)),v:r.v}))}}; };
     const same=(a,b)=>{ if(a.P.length<12||b.P.length<12||Math.abs(a.wd-b.wd)>3||!ticks(a,b)) return false;
       let best=0; for(let u=-1;u<=1;u++) for(let v=-2;v<=2;v++){ const f=(p,q,m)=>{ let n=0; for(const [k,i] of p){ let ok=false; for(let y=-1;y<=1&&!ok;y++) for(let x=-1;x<=1&&!ok;x++) if(q.has((k+m*u+y)*8192+i+m*v+x)) ok=true; if(ok) n++; } return n/p.length; }; best=Math.max(best,Math.min(f(a.P,b.on,1),f(b.P,a.on,-1))); } return best>=0.92; };
     const G=[]; for(const c of H){ const g=G.find(g=>same(g[0],c)); if(g) g.push(c); else G.push([c]); }
@@ -255,7 +256,7 @@ function shareAxes(){ // plots without their own numbers take them from a plot i
       const ref=K.find(q=>!eq(q,c)&&K.filter(r=>eq(q,r)).length>=2); if(!ref||K.some(q=>eq(q,c))) continue; const s=Math.abs(at(ref,len)-at(ref,0)), ok=V(c).filter(([r,v])=>Math.abs(at(ref,r)-v)<0.02*s).length; if(ok===1){ const k=ref.st.cal[ax], s1=ref.st.scale, s2=c.st.scale, m=p=>(p/s1+ref[off]-ref[lo]+c[lo]-c[off])*s2; c.st.cal={...c.st.cal,[ax]:{mode:k.mode,a0:m(k.a0),a1:k.a1/s1*s2,pts:k.pts.map(p=>({...p,p:m(p.p)})),ref:k.ref.map(r=>({p:round2(m(r.p)),v:r.v})),shared:true,far:true,fixed:true}}; } } }
   for(const pass of [0,1]) for(const [ax,lo,hi,off,pick] of [['x','L','R','x0',(a,b)=>b.T-a.T],['y','T','B','y0',(a,b)=>a.L-b.L]]) for(const c of C){ // first the same column or row, then plots of the same size with the same tick marks
     if(c.st.cal[ax]||c.ownInk[ax]) continue; // it has numbers of its own: never guess from a neighbour
-    let src=C.filter(q=>q!==c&&n(q.st.cal[ax])>=2&&(!q.st.cal[ax].shared||q.st.cal[ax].fixed)&&Math.abs(q[lo]-c[lo])<5&&Math.abs(q[hi]-c[hi])<5).sort((a,b)=>Math.abs(pick(c,a))-Math.abs(pick(c,b)))[0], far=false;
+    let src=C.filter(q=>q!==c&&n(q.st.cal[ax])>=2&&(!q.st.cal[ax].shared||q.st.cal[ax].fixed)&&Math.abs(q[lo]-c[lo])<5&&Math.abs(q[hi]-c[hi])<5).sort((a,b)=>{ const w=q=>ax==='x'?q.T<c.T:q.L>c.L; return w(a)-w(b)||Math.abs(pick(c,a))-Math.abs(pick(c,b)); })[0], far=false; // the numbers stand below (x) or on the left (y); the other side only if there are none
     if(!src&&!pass) continue; if(!src){ const rel=q=>(ax==='x'?q.st.ticksX:q.st.ticksY).filter(t=>!t.grid).map(t=>t.p/q.st.scale+q[off]-q[lo]), len=q=>q[hi]-q[lo], T=rel(c), all=C.filter(q=>q!==c&&Math.abs(len(q)-len(c))<=3).flatMap(rel), like=q=>{ const U=rel(q), f=(a,b)=>a.filter(v=>b.some(w=>Math.abs(w-v)<=2)).length/a.length; return Math.abs(len(q)-len(c))<=3&&T.length>=4&&U.length>=4&&(f(T,U)>=0.8&&f(U,T)>=0.4||f(U,T)>=0.8&&f(T,all)>=0.8); };
       let K=C.filter(q=>q!==c&&n(q.st.cal[ax])>=2&&!q.st.cal[ax].far&&like(q)); if(!K.some(q=>n(q.st.cal[ax])>=3)&&K.filter(q=>!q.st.cal[ax].shared).length<2) K=[]; const ends=q=>{ const k=q.st.cal[ax], f=r=>((r+q[lo]-q[off])*q.st.scale-k.a0)/k.a1; return [k.mode,f(0),f(len(q))]; }; if(!K.length) continue; const e=ends(K[0]); if(!K.every(q=>{ const g=ends(q); return g[0]===e[0]&&Math.max(Math.abs(g[1]-e[1]),Math.abs(g[2]-e[2]))<0.015*Math.abs(e[2]-e[1]); })) continue; src=K[0]; far=true; }
     const k=src.st.cal[ax], s1=src.st.scale, s2=c.st.scale, m=p=>(p/s1+src[off]-c[off]+(far?c[lo]-src[lo]:0))*s2;
@@ -276,7 +277,7 @@ async function analysePanel(){
   S.excl=[]; S.autoExcl=[]; S.autoMask=null; S.textRows=[]; S.cal={x:null,y:null}; S.titleX=''; S.titleY='';
   if(S.box&&!(S.box.R-S.box.L>=40&&S.box.B-S.box.T>=40)){ S.check={plot:false}; if(!S.force&&!S.recordOnly){ S.box={L:0,T:0,R:S.W-1,B:S.H-1}; showNotPlot(); return; } }
   detectTicks();
-  S.own=S.grid?ownLabels():{x:true,y:true};
+  S.own=S.grid?ownLabels():{x:true,y:true}; S.byModel=null; if(S.found) try{ S.byModel=axesOfModel(); for(const a of ['x','y']){ if(S.byModel[a].cal) S.own[a]=true; else if(S.grid&&!S.byModel[a].toks.length) S.own[a]=false; } }catch(e){ console.warn(e); }
   render();
   await runOCR();
   S.check=plotCheck();
@@ -460,11 +461,20 @@ function detectTicks(){
     S.ticksX=tickScan(x1-x0+1,k=>{ const x=x0+k; const o=run(x,bottom.c1+1,0,1,TL()); const i=run(x,bottom.c0-1,0,-1,TL()); return Math.max(o, i>=TL()?0:i); }, k=>run(x0+k,bottom.c1+1,0,1,TL())).map(t=>({...t,p:t.p+x0})); }
   if(left){ const y0=Math.max(0,bx.T-3), y1=Math.min(H-1,bx.B+3);
     S.ticksY=tickScan(y1-y0+1,k=>{ const y=y0+k; const o=run(left.c0-1,y,-1,0,TL()); const i=run(left.c1+1,y,1,0,TL()); return Math.max(o, i>=TL()?0:i); }, k=>run(left.c0-1,y0+k,-1,0,TL())).map(t=>({...t,p:t.p+y0})); }
+  // light marks on a dark ground (maps)
+  const light=(n0,n1,at)=>{ const e=[]; for(let z=n0;z<=n1;z+=2) e.push(at(z,4)); const g=median(e); if(!(g<135)) return null; const run=z=>{ let n=0; while(n<TL()&&at(z,n)>g+75) n++; return n>=TL()?0:n; }, T=[]; for(let z=n0;z<=n1;z++){ if(run(z)<2) continue; let u=z,m=0; while(u<=n1&&run(u)>=2){ m=Math.max(m,run(u)); u++; } if(u-z<=2*S.t+5) T.push({p:(z+u-1)/2,len:m,out:0}); z=u; } return T.length>=3?T:null; };
+  if(bottom){ const T=light(bx.L+S.t+2,bx.R-S.t-2,(x,k)=>S.lum[Math.max(0,bottom.c0-2-k)*W+x]); if(T) S.ticksX=T.concat(S.ticksX.filter(t=>t.out>0)); }
+  if(left){ const T=light(bx.T+S.t+2,bx.B-S.t-2,(y,k)=>S.lum[y*W+Math.min(W-1,left.c1+2+k)]); if(T) S.ticksY=T.concat(S.ticksY.filter(t=>t.out>0)); }
+  // marks longer than usual (large figures): at least two inner marks of one length
+  const longer=(T,n0,n1,size,at)=>{ const mx=Math.round(0.07*size), A=[]; if(mx<=TL()) return; for(let z=n0;z<=n1;z++){ const n=at(z,mx); if(n>=TL()&&n<mx) A.push([z,n]); } const R=[]; for(const a of A){ const l=R.at(-1); if(l&&a[0]===l.b+1&&Math.abs(a[1]-l.n)<3) l.b=a[0]; else R.push({a:a[0],b:a[0],n:a[1]}); } const Q=R.filter(q=>q.b-q.a<=2*S.t+3), G=Q.filter(q=>Q.filter(o=>Math.abs(o.n-q.n)<=2).length>=2); for(const q of G){ const p=(q.a+q.b)/2; if(!T.some(t=>Math.abs(t.p-p)<3)) T.push({p,len:q.n,out:0}); } };
+  if(bottom) longer(S.ticksX,bx.L+S.t+2,bx.R-S.t-2,bx.B-bx.T,(x,m)=>run(x,bottom.c0-1,0,-1,m));
+  if(left) longer(S.ticksY,bx.T+S.t+2,bx.B-S.t-2,bx.R-bx.L,(y,m)=>run(left.c1+1,y,1,0,m));
   const lumAt=(x,y)=>S.lum[Math.max(0,Math.min(H-1,y))*W+Math.max(0,Math.min(W-1,x))];
   const spans=(ax,g)=>{ const a0=(ax==='x'?bx.T:bx.L)+S.t+2,a1=(ax==='x'?bx.B:bx.R)-S.t-2,n=a1-a0,z=Math.max(6,Math.round(0.07*n)); const hit=(s,e)=>{ let k=0,t=0; for(let q=s;q<e;q++){ t++; let m=0; for(let d=-2;d<=2;d++) m=Math.max(m,Math.abs((ax==='x'?lumAt(Math.round(g)+d,q):lumAt(q,Math.round(g)+d))-(ax==='x'?lumAt(Math.round(g)+6,q):lumAt(q,Math.round(g)+6)))); if(m>=5) k++; } return k/t; }; let bad=hit(a0,a0+z)<0.12||hit(a1-z,a1)<0.12?9:0; for(let k=0;k<14;k++) if(hit(Math.round(a0+k*n/14),Math.round(a0+(k+1)*n/14))<0.1) bad++; return bad<=1; };
   const gx=gridLines('x').filter(g=>spans('x',g)), gy=gridLines('y').filter(g=>spans('y',g));
   for(const g of gx) if(!S.ticksX.some(t=>Math.abs(t.p-g)<3)) S.ticksX.push({p:g,len:0,out:0,grid:true});
   for(const g of gy) if(!S.ticksY.some(t=>Math.abs(t.p-g)<3)) S.ticksY.push({p:g,len:0,out:0,grid:true});
+  if(S.found&&S.axes) for(const [T,A] of [[S.ticksX,['left','right']],[S.ticksY,['top','bottom']]]) for(const k of A){ const l=S.axes[k]; if(!l||l.c1-l.c0>8) continue; const c=(l.c0+l.c1)/2; for(const t of T) if(Math.abs(t.p-c)<=S.t+2) t.p=c; } // a mark at the corner lies on the middle of the frame line
   S.ticksX.sort((a,b)=>a.p-b.p); S.ticksY.sort((a,b)=>a.p-b.p);
 }
 function gridLines(ax){
@@ -576,6 +586,7 @@ async function runOCR(){
   const oneZero=ws=>{ for(const t of ws) if(t.text==='00'&&ws.some(q=>/^[1-9]\d$/.test(q.text)&&q.w>1.6*t.w)) { t.text='0'; t.cands=[{v:0,kind:'plain'}]; } }; // a round old-style zero taken for two
   const pickX=(ws,ticks)=>{ oneZero(ws); readDots(ws); const n=ws.filter(w=>w.cands.length&&w.cx>bx.L-0.06*W&&w.cx<bx.R+0.06*W); return pickCluster(n,'cy',Math.max(4,0.5*median(n.map(w=>w.h))),'cx',+1,bx.R-bx.L,ticks,g=>median(g.map(w=>w.cy))); };
   const pickY=ws=>{ oneZero(ws); readDots(ws); const n=ws.filter(w=>w.cands.length); return pickCluster(n,'x1',Math.max(6,1.5*median(n.map(w=>w.h))),'cy',-1,bx.B-bx.T,S.ticksY,g=>-median(g.map(w=>w.x1))); };
+  const own0=S.own, MX=S.byModel&&S.byModel.x.cal?S.byModel.x:null, MY=S.byModel&&S.byModel.y.cal?S.byModel.y:null; if(MX||MY) S.own={x:own0.x&&!MX,y:own0.y&&!MY}; // the trained reader comes first
   // 1. built-in reader
   let px=pickX(readLabelStrip(...xRect),S.ticksX), py=pickY(readLabelStrip(...yRect));
   if(!S.own.x) px={toks:[],cal:null}; if(!S.own.y) py={toks:[],cal:null};
@@ -617,13 +628,14 @@ async function runOCR(){
   if(S.own.y&&(!py.cal||(py.cal.mode==='log'&&py.cal.pts.length<=2)||(py.cal.mode==='linear'&&py.cal.pts.length<=2))) try{ const c=await sciLabels(); if(c) py.cal=c; }catch(e){ console.warn(e); }
   if(S.own.y&&py.cal&&py.cal.mode==='log'&&!py.cal.segs&&py.cal.pts.length===2&&!logMajors(S.ticksY,-1)) try{ const o=py.cal, a=o.pts.map(t=>t.p), c=powerVote({D:Math.abs(a[0]-a[1]),M:a}); if(c&&!c.pts.every(t=>Math.abs((t.p-o.a0)/o.a1-t.fv)<0.12)) py.cal=c; }catch(e){ console.warn(e); }
   if(S.own.x) axisReview(px,'x',S.ticksX); if(S.own.y) axisReview(py,'y',S.ticksY);
+  if(MX){ px={toks:MX.toks,cal:MX.cal}; MX.cal.net=true; } if(MY){ py={toks:MY.toks,cal:MY.cal}; MY.cal.net=true; } S.own=own0;
   const xNum=px.toks, yNum=py.toks;
   S.tokens={x:xNum,y:yNum};
   try{ // offset or multiplier printed at the end of the axis
     const hx=median(xNum.map(q=>q.h))||12, hy=median(yNum.map(q=>q.h))||12;
-    if(px.cal&&px.cal.mode==='linear'&&xNum.length){ const y=Math.max(...xNum.map(q=>q.y1)); const tk=readLabelStrip(bx.R-0.3*(bx.R-bx.L),y+1,Math.min(W-1,bx.R+0.1*W),Math.min(H-1,xLim,y+3.2*hx));
+    if(!MX&&px.cal&&px.cal.mode==='linear'&&xNum.length){ const y=Math.max(...xNum.map(q=>q.y1)); const tk=readLabelStrip(bx.R-0.3*(bx.R-bx.L),y+1,Math.min(W-1,bx.R+0.1*W),Math.min(H-1,xLim,y+3.2*hx));
       for(const q of tk){ const o=parseOffset(q.text); if(o&&q.x1>bx.R-0.12*(bx.R-bx.L)){ applyOffset(px.cal,o); log('✓ X axis: offset '+o.text+' applied','ok'); break; } } }
-    if(py.cal&&py.cal.mode==='linear'&&yNum.length){ const tk=readLabelStrip(bx.L-0.06*W,Math.max(0,bx.T-3.2*hy),bx.L+0.3*(bx.R-bx.L),bx.T-S.t-1);
+    if(!MY&&py.cal&&py.cal.mode==='linear'&&yNum.length){ const tk=readLabelStrip(bx.L-0.06*W,Math.max(0,bx.T-3.2*hy),bx.L+0.3*(bx.R-bx.L),bx.T-S.t-1);
       for(const q of tk){ const o=parseOffset(q.text); if(o&&q.x0<bx.L+0.1*(bx.R-bx.L)){ applyOffset(py.cal,o); log('✓ Y axis: offset '+o.text+' applied','ok'); break; } } }
   }catch(e){ console.warn(e); }
   try{ if(S.own.x) onTicks(px.cal,S.ticksX,bx.R-bx.L); if(S.own.y) onTicks(py.cal,S.ticksY,bx.B-bx.T); }catch(e){ console.warn(e); }
@@ -2486,6 +2498,8 @@ function extract(){
       if(s.points.length<=4&&Bd.some(b=>colDist(b.c,s.color)<45&&s.points.filter(p=>{ const l=b.lo(p.px),u=b.hi(p.px); return l!==null&&u!==null&&p.py<=l+0.6*(l-u)+6&&p.py>=u-0.6*(l-u)-6; }).length>=0.6*s.points.length)) out.splice(i,1); } }
   S.series=out.filter(s=>s.limit||s.sample||s.points.length>(s.dark?2:1)&&!(s.dark&&s.kind==='markers'&&w>=400&&s.points.length<=5&&s.points.every(p=>Math.max(p.bw||9,p.bh||9)<=5&&!p.eUp)));
   if(S.model&&S.model.list.length) try{ const M=seriesOfModel(S.model,S.series); if(M.length) S.series=M; }catch(e){ console.warn(e); }
+  else if(S.model&&S.series.length) try{ if(smoothMap(pixelOf(S),S.box)>0.2) S.series=[]; }catch(e){ console.warn(e); } // a coloured map without curves
+  if(S.byModel&&typeof rowsAsAxis==='function') try{ for(const ax of ['x','y']) if(!S.cal[ax]){ const c=rowsAsAxis(ax); if(c){ S.cal[ax]=c; log(`✓ ${ax.toUpperCase()} axis has names, not numbers: its ${c.n} places are numbered 1 to ${c.n}`,'ok'); fillAxisUI(); } } }catch(e){ console.warn(e); }
   if(!S.series.length) log('! No data series found — try raising color sensitivity or check the plot area','warn');
   else log(`✓ ${S.series.length} series: `+S.series.map(s=>`${s.meta.name} (${s.kind}, ${s.points.length} pts)`).join('; '),'ok');
   buildSeriesUI();
@@ -2737,7 +2751,7 @@ function drawCompare(){
     c.font=F(fs); const tx=$('#xTitle').value,ty=$('#yTitle').value; c.textAlign='center'; if(tx&&b.B+fs*3<S.H) c.fillText(tx,(b.L+b.R)/2,b.B+fs*2.4); if(ty&&b.L>fs*5.2){ c.save(); c.translate(b.L-fs*4.6,(b.T+b.B)/2); c.rotate(-Math.PI/2); c.fillText(ty,0,0); c.restore(); } } }
 document.querySelectorAll('[data-cmp]').forEach(q=>q.onclick=()=>{ CMP.mode=q.dataset.cmp; drawCompare(); });
 /* ---------------- page: start screen, result line, examples ---------------- */
-const isBusy=b=>{ $('#resCard').classList.toggle('busy',b); if(b){ $('#resT').textContent='Reading the plot'; $('#resP').textContent='This takes a few seconds.'; $('#attn').textContent=''; $('#exports').style.display='none'; } };
+const isBusy=b=>{ $('#resCard').classList.toggle('busy',b); if(b){ $('#resT').textContent='Reading the plot'; $('#resP').textContent=typeof NET!=='undefined'&&NET.ready&&!NET.series&&!NET.bad?'The first time, the reader is loaded (about 60 MB).':'This takes a few seconds.'; $('#attn').textContent=''; $('#exports').style.display='none'; } };
 function showResult(){
   isBusy(false); const refused=$('#notPlot').style.display==='block'; const cells=S.grid?S.grid.cells.map(c=>c.st).filter(Boolean):[S];
   const all=cells.flatMap(c=>(c.series||[]).filter(s=>s.meta.enabled)), c={markers:0,line:0,band:0}; let pts=0,bars=0;
