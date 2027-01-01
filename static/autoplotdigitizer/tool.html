@@ -1,0 +1,64 @@
+<section id="pdfCard"><div class="card">
+  <div class="toolbar"><button id="pdfPrev" aria-label="Previous page">Previous</button><label for="pdfN">Page</label><input id="pdfN" type="number" min="1" value="1"><span id="pdfOf"></span><button id="pdfNext" aria-label="Next page">Next</button><button class="primary" id="pdfRead" disabled>Read the whole page</button></div>
+  <p class="hint" id="pdfHint" role="status"></p><canvas id="pdfPage"></canvas></div>
+  <button id="pdfToggle"><span class="a">Back to the PDF page</span><span class="b">Hide the PDF page</span></button>
+</section>
+<main id="tool">
+  <div class="leftcol"><section class="card" id="left">
+    <div class="toolbar" id="tools" style="display:none">
+      <button id="bOverlay" class="on">Show what was read</button>
+      <button id="bBox" title="Drag from the top-left to the bottom-right corner of the plot">Set plot area</button>
+      <button id="bExcl" title="Drag over a legend, text or anything that is not data">Ignore a region</button>
+      <button id="bClearExcl">Clear ignored regions</button>
+      <span class="hint" id="modeHint"></span>
+    </div>
+    <canvas id="overview" style="display:none;max-width:100%;margin:0 auto 12px;cursor:pointer" title="Click a plot to see it"></canvas>
+    <div id="viewWrap"><canvas id="view"></canvas><canvas id="loupe" width="130" height="130"></canvas></div>
+  </section>
+  <section class="card" id="cmpCard" style="display:none"><h2>Is the data right? Compare</h2>
+    <div class="toolbar"><button data-cmp="redraw" class="on">Redrawn from the data</button><button data-cmp="over">On top of the original</button><button data-cmp="miss">What was missed</button></div>
+    <p class="hint" id="cmpHint" style="margin:10px 0"></p><canvas id="cmp"></canvas>
+  </section></div>
+  <aside class="side">
+    <div class="card" id="resCard">
+      <div id="result"><span id="spin"></span><div><h2 id="resT">Reading the plot</h2><p id="resP"></p></div></div>
+      <div id="attn"></div>
+      <div id="status"></div>
+      <div id="exports" style="display:none"><button class="primary" id="bCsv">Download CSV</button><button class="primary" id="bPy">Download Python</button><button id="bCopy">Copy data</button><button id="bCsvSep">One CSV per series</button></div>
+    </div>
+    <div class="card" id="notPlot" style="display:none"><h2>Is this a plot?</h2>
+      <p style="margin:0 0 12px">There are no axes with tick marks or numbers in this image. It may be a diagram, a table or a photo.</p>
+      <div class="toolbar"><button id="bForce">It is a plot, continue</button><button id="bOther">Try another image</button></div></div>
+    <div class="card" id="seriesCard" style="display:none"><h2>Series</h2><div id="seriesList"></div></div>
+    <div class="card" id="axesCard" style="display:none"><details id="axD"><summary>Axes and settings</summary>
+      <div class="row" id="panelRow" style="display:none"><label>Plot</label><select id="panelSel" style="flex:1"></select></div>
+      <div class="axisblock">
+        <h3>X axis <span><select id="xMode" style="width:auto"><option value="linear">linear</option><option value="log">log</option></select></span></h3>
+        <div class="row"><label>Title / unit</label><input type="text" id="xTitle" style="flex:1"></div>
+        <div class="grid">
+          
+          <label for="xv1">First number</label><input type="number" id="xp1" hidden><input type="number" id="xv1" step="any"><button class="small" data-pick="x1" title="Click the place of this number on the plot">Mark on plot</button>
+          <label for="xv2">Second number</label><input type="number" id="xp2" hidden><input type="number" id="xv2" step="any"><button class="small" data-pick="x2" title="Click the place of this number on the plot">Mark on plot</button>
+        </div>
+        <div class="hint" id="xInfo"></div>
+      </div>
+      <div class="axisblock">
+        <h3>Y axis <span><select id="yMode" style="width:auto"><option value="linear">linear</option><option value="log">log</option></select></span></h3>
+        <div class="row"><label>Title / unit</label><input type="text" id="yTitle" style="flex:1"></div>
+        <div class="grid">
+          
+          <label for="yv1">First number</label><input type="number" id="yp1" hidden><input type="number" id="yv1" step="any"><button class="small" data-pick="y1" title="Click the place of this number on the plot">Mark on plot</button>
+          <label for="yv2">Second number</label><input type="number" id="yp2" hidden><input type="number" id="yv2" step="any"><button class="small" data-pick="y2" title="Click the place of this number on the plot">Mark on plot</button>
+        </div>
+        <div class="hint" id="yInfo"></div>
+      </div>
+      <details style="margin-top:14px"><summary>Detection settings</summary>
+        <div class="row"><label for="chromaT">Color sensitivity</label><input type="range" id="chromaT" min="20" max="120" value="55"><span id="chromaV" class="count"></span></div>
+        <div class="row"><label for="mergeT">Merge similar hues (°)</label><input type="range" id="mergeT" min="4" max="60" value="12"><span id="mergeV" class="count"></span></div>
+        <div class="row"><label for="dark">Read black and gray data</label><input type="checkbox" id="dark" checked></div>
+        <div class="row"><label for="maxPts">Points per curve</label><input type="number" id="maxPts" value="200" min="5" style="width:96px"></div>
+        <div class="row"><label for="minArea">Smallest marker (px)</label><input type="number" id="minArea" value="6" min="1" style="width:96px"></div>
+      </details></details></div>
+    <div class="card" id="dataCard" style="display:none"><div class="dhead"><h2>Data</h2><button class="small" id="bCopy2">Copy all</button></div><div id="tableWrap"></div></div>
+  </aside>
+</main>

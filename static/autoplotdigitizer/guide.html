@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Guide | Auto Plot Digitizer</title>
+<meta name="description" content="How to read a plot from a picture or a PDF, check the result, correct it and export it, and what the digitizer cannot read.">
+<meta name="author" content="Satyajit Puhan">
+<link rel="canonical" href="https://satyajitpuhan.github.io/autoplotdigitizer/guide.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Auto Plot Digitizer">
+<meta property="og:title" content="Guide | Auto Plot Digitizer">
+<meta property="og:description" content="How to read a plot from a picture or a PDF, check the result, correct it and export it, and what the digitizer cannot read.">
+<meta property="og:url" content="https://satyajitpuhan.github.io/autoplotdigitizer/guide.html">
+<meta property="og:image" content="https://satyajitpuhan.github.io/autoplotdigitizer/assets/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head"><div class="wrap"><a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 2v24h24" fill="none" stroke="var(--accent)" stroke-width="2.4"/><path d="M17 3v18M8 12h18" stroke="var(--hot)" stroke-width="1.8"/><circle cx="17" cy="12" r="4.2" fill="none" stroke="var(--hot)" stroke-width="1.8"/></svg>Auto Plot Digitizer</a><nav aria-label="Main"><a href="guide.html" aria-current="page">Guide</a><a href="examples.html">Examples</a><a href="tests.html">Tests</a><a href="about.html">About</a></nav></div></header>
+<main id="main"><div class="title grid-paper"><div class="wrap"><h1>Guide</h1><p>Most figures need no settings. This page tells you what to do when one does.</p></div></div>
+<div class="body"><div class="wrap doc">
+<nav class="toc" aria-label="On this page"><a href="#begin">Quick start</a><a href="#image">Which image to use</a><a href="#pdf">A plot in a PDF</a><a href="#check">Check the result</a><a href="#correct">Correct it</a><a href="#export">Export</a><a href="#limits">What it cannot read</a><a href="#questions">Questions</a></nav>
+<div class="prose">
+<h2 id="begin">Quick start</h2>
+<ol><li>Drop your figure on the <a href="./">first page</a>, choose a file, or paste a screenshot with Ctrl+V.</li><li>Wait a few seconds. The first time takes longer, because the browser loads the text reader (about 7 MB) and keeps it.</li><li>Compare the marks on your figure and the redrawn plot below it with the original.</li><li>Press <b>Download CSV</b>, <b>Download Python</b> or <b>Copy data</b>.</li></ol>
+<h2 id="image">Which image to use</h2>
+<p>A sharper image gives better numbers. The PDF of the paper is best, then the figure file from the journal page, then a screenshot with the plot as large as possible (800 pixels across or more), then a photo taken from straight above.</p>
+<p>Keep the numbers of both axes in the picture. They set the scale.</p>
+<h2 id="pdf">A plot in a PDF</h2>
+<p>Drop the PDF and go to the page with the figure. Drag a box around the plot, with its axis numbers inside. If the page holds only the figure, press <b>Read the whole page</b>.</p>
+<h2 id="check">Check the result</h2>
+<p>There are three views below your figure.</p>
+<ul><li><b>Redrawn from the data</b> uses only the extracted numbers. It should look like your figure.</li><li><b>On top of the original</b> shows small shifts, for example an axis that is slightly off.</li><li><b>What was missed</b> shows ink that no extracted series explains.</li></ul>
+<p>The green marks on the axes show which numbers were used for the scale. A warning appears when an axis could not be read with certainty.</p>
+<h2 id="correct">Correct it</h2>
+<h3>An axis is wrong or missing</h3><p>Open <b>Axes and settings</b>. Choose linear or log, type two numbers of the axis, and press <b>Mark on plot</b> to click where each one is.</p>
+<h3>A label was taken as data</h3><p>Press <b>Ignore a region</b> and drag over it.</p>
+<h3>The wrong frame was found</h3><p>Press <b>Set plot area</b> and drag from the top left to the bottom right corner of the plot.</p>
+<h3>Points were read as a curve, or a curve as points</h3><p>In the list of series, change <b>auto</b> to <b>markers</b> or <b>line</b>. Untick a series that you do not need.</p>
+<h3>Two colours were joined, or one was split</h3><p>Under <b>Axes and settings</b>, lower <b>Merge similar hues</b> to separate them, or raise it to join them.</p>
+<h2 id="export">Export</h2>
+<p><b>Copy data</b> gives a table with a # header, which NumPy, gnuplot and Origin read directly. The columns are <code>x</code> and <code>y</code>. With error bars or bands they are <code>x</code>, <code>y_mid</code>, <code>y_max</code> and <code>y_min</code>, and horizontal bars add <code>x_max</code> and <code>x_min</code>.</p>
+<pre># run A
+# x       y_mid     y_max     y_min
+0.407891  0.852698  1.10651   0.636958
+0.913043  1.5556    1.84748   1.28275
+1.42203   2.33088   2.64815   2.01362
+1.93361   3.5278    3.85776   3.22323
+2.45206   5.13719   5.44176   4.83896
+2.95279   5.76261   5.99104   5.54687</pre>
+<p>The Python file holds the same numbers as arrays. Run it to draw the plot again, or import it:</p>
+<pre>from points_data import panels
+s = panels[0]["series"][0]
+plt.errorbar(s["x"], s["y"], [s["yerr_minus"], s["yerr_plus"]], fmt="o")</pre>
+<h2 id="limits">What it cannot read</h2>
+<ul><li>Colour maps, contour plots, 3D plots, pie charts and polar plots.</li><li>Filled and stacked histograms. They are often read as bands or only in part.</li><li>A hundred thin curves on top of each other, such as all replicas of a fit.</li><li>Many symbols of one colour that cover each other. A fully hidden point cannot be found.</li><li>A small plot inside another plot. Ignore the inner one and read the outer one, then the other way round.</li><li>Axes with a break, and axes that change from linear to logarithmic.</li><li>Axes with words in place of numbers.</li></ul>
+<h2 id="questions">Questions</h2>
+<details class="q"><summary>Is my figure uploaded?</summary><p>No. Your own browser reads it, and the page is not allowed to connect to any other server.</p></details>
+<details class="q"><summary>May I use the numbers in a paper?</summary><p>Check them first, cite the paper that the figure comes from, and say that the values were read from the figure. If the authors publish a table, for example on HEPData, use that.</p></details>
+<details class="q"><summary>How accurate are they?</summary><p>For a sharp figure, the error is usually a small part of one pixel. Wrong axis numbers are the larger risk, so look at those first.</p></details>
+<details class="q"><summary>It failed on my figure.</summary><p>Try a larger image or the PDF. If that does not help, <a href="https://satyajitpuhan.github.io/">write to me</a>, with the figure if you may share it.</p></details>
+</div></div></div></main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><h2>Auto Plot Digitizer</h2><p>By Satyajit Puhan, Institute of Physics, Academia Sinica, Taipei. Free for everyone. Values are read from an image, so check them before you publish.</p></div>
+    <div><h2>Use it</h2><ul><li><a href="./">Read a plot</a></li><li><a href="guide.html">Guide</a></li><li><a href="examples.html">Examples</a></li><li><a href="guide.html#limits">What it cannot read</a></li></ul></div>
+    <div><h2>More</h2><ul><li><a href="tests.html">Tests</a></li><li><a href="about.html#cite">How to cite</a></li><li><a href="about.html#licence">Licence</a></li><li><a href="https://satyajitpuhan.github.io/">Write to me</a></li></ul></div>
+  </div>
+  <div class="end"><span>© 2027 Satyajit Puhan. Version 2.0.</span><span>To fit the points: <a href="https://curvefitbench.github.io/">Curve Fit Bench</a></span></div>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
